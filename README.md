@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The eleven core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twelve core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -238,3 +238,18 @@ On a new machine, install a suitable PyTorch build and requirements-voice.txt in
 - [Kokoro ONNX v1.0 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) supplies kokoro-v1.0.int8.onnx and voices-v1.0.bin. Place the two files in .aura-local/models/kokoro/ or set AURA_KOKORO_DIR to their folder.
 
 The voice-export checks use NumPy fixtures and mocked synthesis. They verify output mechanics only. Test each installed model separately with an actual line and review pronunciation by ear before publication. Keep private scripts and weights outside tracked paths.
+
+### Offline narration mastering
+
+Use NumPy and FFmpeg with a 1–120 second mono PCM16 WAV at 16–48 kHz.
+
+```sh
+python aura.py master-voice take-vox.wav renders/voice-01 --preset veriova
+python aura.py master-voice take-kokoro.wav renders/voice-02 --preset biz-blitz --keep-pauses
+```
+
+Choose a new output folder. The source stays intact. The CLI applies a high-pass filter, EQ based on spectral balance, compression and oversampled peak limiting. It checks processed.wav against −18 LUFS (±0.5 LU) and a −2 dBTP ceiling. These targets apply to isolated narration. Check the final mix separately.
+
+Veriova shortens internal quiet gaps longer than 630 ms to 550 ms. Biz Blitz uses 480 ms and 400 ms respectively. Detection uses a −40 dB threshold, so use --keep-pauses for quiet delivery, dramatic pauses or synced narration.
+
+In comparison.wav the original plays first, followed by 800 ms of silence and the master. Both sections are gain-matched within 0.2 LU. See report.json for measured levels, timing and EQ. Listen for clipped words, harsh consonants and natural pacing before release.
