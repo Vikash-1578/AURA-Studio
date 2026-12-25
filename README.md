@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The seventeen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The eighteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -341,3 +341,17 @@ Ordinary timelines can use the same controls without the study labels.
   {"kind":"kinetic","text":"AURA","size":164,"color":"#ffecca"}
 ]}]}
 ```
+
+### Biz Blitz editorial graphics
+
+The 32-second fictional ZEST study connects nine shots with one editable story in examples/can-story.json. Its unit selling price and two costs are integer INR. Figures and history are invented for teaching. The remainder excludes any unlisted expenses. Bars start at zero. The ring uses each amount divided by the sale price.
+
+```sh
+python aura.py render examples/can-story.json can.mp4
+python aura.py sound-design examples/can-sound.json . can-mix
+ffmpeg -n -i can.mp4 -i can-mix/master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 224k -movflags +faststart can-final.mp4
+```
+
+The editorial layer supports title, press, timeline, projection, map, chart, breakdown, collage and result. Keep the full story object when rendering just one scene. Reset tear_in to zero for a standalone clip. Adjust the separate audio score after timing changes. The supplied JPGs are stills from our Blender ZEST render. For replacement product art, adapt the silhouette points in cutout() to the new image. The two stills use separate projected planes. The newspaper is a mockup.
+
+City coordinates from GeoNames for [Jaipur](https://www.geonames.org/1269515/) and [New Delhi](https://www.geonames.org/1261481/new-delhi.html) under [GeoNames Creative Commons Attribution terms](https://www.geonames.org/export/), converted to a local equirectangular plot. The straight link is schematic. It shows no roads, boundaries or claimed shipping service. Keep attribution with reused plots. Review labels after changing the data.

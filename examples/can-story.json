@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "story": {
+    "brand": "ZEST",
+    "price": 100,
+    "costs": [
+      [
+        "GOODS",
+        60
+      ],
+      [
+        "DELIVERY",
+        25
+      ]
+    ],
+    "history": [
+      [
+        2019,
+        "First recipe"
+      ],
+      [
+        2022,
+        "Pilot batch"
+      ],
+      [
+        2025,
+        "Two cities"
+      ]
+    ],
+    "route": [
+      [
+        "JAIPUR",
+        26.91962,
+        75.78781
+      ],
+      [
+        "NEW DELHI",
+        28.62137,
+        77.2148
+      ]
+    ],
+    "cover": "zest-cover.jpg",
+    "detail": "zest-tab.jpg"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 0,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "title"
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 10,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "press"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 10,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "timeline"
+        }
+      ]
+    },
+    {
+      "id": "projection",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 0,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "projection"
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 0,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "map"
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 0,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "chart"
+        }
+      ]
+    },
+    {
+      "id": "breakdown",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 0,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "breakdown"
+        }
+      ]
+    },
+    {
+      "id": "collage",
+      "frames": 105,
+      "grain": 7,
+      "tear_in": 10,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "collage"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "frames": 120,
+      "grain": 7,
+      "tear_in": 0,
+      "layers": [
+        {
+          "kind": "editorial",
+          "preset": "result"
+        }
+      ]
+    }
+  ]
+}

@@ -50,8 +50,11 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial"):
                 raise ValueError("Unknown layer")
+            if layer["kind"]=="editorial":
+                from editorial import validate
+                validate(spec["story"],layer["preset"])
             if layer["kind"]=="study":
                 from studies import NAMES
                 if layer["preset"] not in NAMES:
@@ -114,7 +117,10 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind in ("kinetic","particles"):
+        if kind=="editorial":
+            from editorial import draw
+            image = draw(spec["story"],layer["preset"],f/max(1,shot["frames"]-1),folder)
+        elif kind in ("kinetic","particles"):
             from animation import overlay
             start = layer.get("start",0)
             duration = layer.get("end",shot["frames"])-start
