@@ -7,3 +7,4 @@ inbox/*
 *.local.json
 /.aura-local/
 /.venv/
+/renders/

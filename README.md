@@ -93,7 +93,7 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 - `python aura.py verify memory` checks one registered capability.
 - `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning, local video analysis, portrait rendering, motion graphics and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning, skill discovery, offline learning, local video analysis, portrait rendering, motion graphics, product CGI and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The nine core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The ten core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -201,3 +201,22 @@ The editable 405-frame example uses three scenes. All positions use the 720×128
 Text, images and art support mask (wipe, circle or tear), eased reveal from 0 to 1, rotate in degrees and a shadow flag. Text tracking accepts pixel keyframes. Apply these before placing the layer. Snow remains a full-frame overlay. The paper sound cue timings are specific to this demo and must be adjusted in lunar_art.py if the edit changes.
 
 The Moon layer takes phase as the illuminated fraction of the visible disk, with the lit side drawn on the right. This is an illustrative waxing view. The artwork, textures, diagram and synthetic paper effects were generated locally. The opening reverses the reveal for the question. Orientation, timing, terrain, sizes and distances are illustrative. For the underlying geometry see [NASA’s Moon phases explanation](https://science.nasa.gov/moon/moon-phases/).
+
+## Blender product studio
+
+[ZEST](examples/zest.json) is a fictional sparkling drink concept for Biz Blitz. The scene generator builds a cylindrical aluminium can, packed wrap, pull tab, condensation, curved backdrop, podium, animated camera and area lights. The post-production pass adds animated titles and synthetic fizz, impact and movement sounds. It uses no stock media or music.
+
+Use Python with requirements-render.txt installed, Blender (tested with 5.3), FFmpeg and FFprobe on PATH. Run from a trusted checkout. Blender starts with factory settings in a separate background process. Never paste the scene script into an open editing session.
+
+~~~sh
+python aura.py product examples/zest.json renders/zest-preview --preview
+python aura.py product examples/zest.json renders/zest-full
+~~~
+
+Preview produces one 360×640 still per shot, a packed product.blend and a log. The full command retains the Blender file, separate PNG frames and finished reel.mp4. Budget disk space for all intermediates. The scene probes supported Cycles devices. Use --cpu with a new directory if the available GPU fails. Machine-specific output and job details under renders/ are Git-ignored.
+
+The brand, flavour, volume and hex colours control the label. Set headline for custom final text. Keep titles short and inspect fit. Width determines a 9:16 frame. Shots are contiguous, one-based, inclusive [start, end, firstPose, lastPose]. Each pose is [camera azimuth in degrees, horizontal distance, height, target height, can tilt in degrees, can turn in degrees]. Blender interpolates the poses. The default sequence has lid detail, label tracking and a hero shot.
+
+To resume an interrupted render, repeat the same command in the same environment. The renderer checks job inputs, label digest and PNG integrity and dimensions. Never run two writers in one directory. Use a new directory after changing the recipe or generator. Do not mix edited frames with generated ones. An existing reel is preserved. The saved .blend represents the raw CGI pass. Typography overlays and audio are applied separately by product_finish.py. Modifying the saved .blend does not change the CLI generator. Render manual edits from Blender separately.
+
+The product-3d test suite covers input checks, label consistency, restart detection, sound timing and a short encode. Test an actual Blender installation separately with --preview. A successful unit suite alone does not verify GPU support.

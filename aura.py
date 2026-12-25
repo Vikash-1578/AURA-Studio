@@ -220,6 +220,11 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    product = cmd.add_parser("product")
+    product.add_argument("spec")
+    product.add_argument("folder")
+    product.add_argument("--cpu", action="store_true")
+    product.add_argument("--preview", action="store_true")
     render = cmd.add_parser("render")
     render.add_argument("timeline")
     render.add_argument("output")
@@ -274,6 +279,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "product":
+        import product
+        return product.run(a.spec, a.folder, a.cpu, a.preview)
     if a.op == "render":
         import production
         return production.render(a.timeline, a.output, a.frame)
