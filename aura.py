@@ -220,6 +220,11 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    sound = cmd.add_parser("sound-design")
+    sound.add_argument("spec")
+    sound.add_argument("takes")
+    sound.add_argument("folder")
+    sound.add_argument("--bed")
     quality = cmd.add_parser("voice-qa")
     quality.add_argument("source")
     quality.add_argument("folder")
@@ -300,6 +305,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "sound-design":
+        import sound_design
+        return sound_design.mix(a.spec, a.takes, a.folder, a.bed)
     if a.op == "voice-qa":
         import voice_qa
         return voice_qa.review(a.source, a.folder, a.retries, a.trim_tail)

@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The fourteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The fifteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -283,3 +283,17 @@ Read quality.json before using directed.wav. Attempt zero is the source folder t
 Retries default to zero. Set 1–3 per cue to regenerate after large word count differences, empty transcripts, character similarity below 50% or long internal silence. Selection prefers candidates without large mismatches, then fewer long gaps, stable pitch and higher text similarity. Identical retries are possible. Tests use simulated recognition and synthesis. Real output requires listening review.
 
 Optional --trim-tail tries a separate copy if all candidates have major mismatches. It requires an apparent matching prefix of at least four words, three or more extra tokens and a nearby quiet gap of at least 350 ms. It rechecks the shortened audio and always marks a selected trim for listening review. A cut can lose speech if word timing is inaccurate. Compare the ending with the original.
+
+### Cinematic sound design
+
+Use NumPy and FFmpeg. Preview the supplied 13.5 second example with a local Kokoro installation. The optional --bed argument takes a local ambience or licensed music WAV covering the whole timeline. Omit it for narration and procedural effects alone.
+
+```sh
+python aura.py direct-voice kokoro examples/moon-hindi.json renders/moon-voice
+python aura.py sound-design examples/moon-sound.json renders/moon-voice renders/moon-mix
+ffmpeg -n -i moon.mp4 -i renders/moon-mix/master.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart moon-mixed.mp4
+```
+
+Match the video duration to the score before muxing. The mix uses numbered line WAVs in order. Lines are [start seconds, tempo factor] and override the original direction timing. A factor above 1 speeds up a line. Effects are [kind, start seconds, duration seconds, peak dBFS, start pan, end pan]. Choose impact, paper, sweep or riser. Pan ranges from −1 (left) to +1 (right). Quiet windows [start, duration] fade effects and background to silence while keeping speech. Use 1–60 seconds per mix.
+
+Outputs include three stereo stems, a 48 kHz master and report.json with line times, ducking depth, loudness and true peak. Narration reduces the background by up to 9 dB and effects by up to 4.5 dB. The master targets −16 LUFS ±0.5 and a ceiling of −1.5 dBTP. Review the encoded result by ear and check transcription before publishing. Source audio, generated ambience and demo renders stay local.
