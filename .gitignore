@@ -8,3 +8,6 @@ inbox/*
 /.aura-local/
 /.venv/
 /renders/
+*.wav
+*.onnx
+*.safetensors

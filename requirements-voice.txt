@@ -1,0 +1,4 @@
+# Tested together under Python 3.11. Install a suitable PyTorch build first.
+voxcpm==2.0.3
+kokoro-onnx==0.6.1
+numpy>=1.26,<3

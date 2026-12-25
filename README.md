@@ -93,7 +93,7 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 - `python aura.py verify memory` checks one registered capability.
 - `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning, skill discovery, offline learning, local video analysis, portrait rendering, motion graphics, product CGI and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning, skill discovery, offline learning, local video analysis, portrait rendering, motion graphics, product CGI, WAV export and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The ten core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The eleven core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -220,3 +220,21 @@ The brand, flavour, volume and hex colours control the label. Set headline for c
 To resume an interrupted render, repeat the same command in the same environment. The renderer checks job inputs, label digest and PNG integrity and dimensions. Never run two writers in one directory. Use a new directory after changing the recipe or generator. Do not mix edited frames with generated ones. An existing reel is preserved. The saved .blend represents the raw CGI pass. Typography overlays and audio are applied separately by product_finish.py. Modifying the saved .blend does not change the CLI generator. Render manual edits from Blender separately.
 
 The product-3d test suite covers input checks, label consistency, restart detection, sound timing and a short encode. Test an actual Blender installation separately with --preview. A successful unit suite alone does not verify GPU support.
+
+## Local narration
+
+Use the Python environment with the speech packages installed. Both adapters produce new mono 16-bit WAV files and reject silent, nonfinite or very short signals. Peak is normalised to 85% of full scale.
+
+~~~powershell
+python aura.py voice voxcpm2 "हर रात चाँद का आकार अलग क्यों दिखता है?" take-vox.wav --style "Warm male Hindi documentary narrator, clear and curious"
+python aura.py voice kokoro "हर रात चाँद का आकार अलग क्यों दिखता है?" take-kokoro.wav --language hi --speaker hm_psi
+~~~
+
+Use up to 300 characters per take. Kokoro defaults to Hindi hm_psi or am_michael with --language en-us. For VoxCPM2 the text controls language. A voice design description is optional. No reference recording is needed. Voice synthesis is CLI-only.
+
+On a new machine, install a suitable PyTorch build and requirements-voice.txt in a dedicated environment. The tested host used Python 3.11 and CUDA PyTorch 2.11. Provision weights separately.
+
+- [OpenBMB VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) uses the existing Hugging Face cache or AURA_VOXCPM_DIR pointing to a complete local snapshot. The adapter disables denoiser loading and compilation.
+- [Kokoro ONNX v1.0 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) supplies kokoro-v1.0.int8.onnx and voices-v1.0.bin. Place the two files in .aura-local/models/kokoro/ or set AURA_KOKORO_DIR to their folder.
+
+The voice-export checks use NumPy fixtures and mocked synthesis. They verify output mechanics only. Test each installed model separately with an actual line and review pronunciation by ear before publication. Keep private scripts and weights outside tracked paths.

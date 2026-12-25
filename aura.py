@@ -220,6 +220,13 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    voice = cmd.add_parser("voice")
+    voice.add_argument("engine", choices=("voxcpm2", "kokoro"))
+    voice.add_argument("text")
+    voice.add_argument("output")
+    voice.add_argument("--language", choices=("hi", "en-us"), default="hi")
+    voice.add_argument("--speaker")
+    voice.add_argument("--style")
     product = cmd.add_parser("product")
     product.add_argument("spec")
     product.add_argument("folder")
@@ -279,6 +286,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "voice":
+        import voice
+        return voice.narrate(a.engine, a.text, a.output, a.language, a.speaker, a.style)
     if a.op == "product":
         import product
         return product.run(a.spec, a.folder, a.cpu, a.preview)
