@@ -146,10 +146,74 @@ def skills(query):
     return results
 
 
+SCOPES = ("core", "personal", "experience", "channel", "project")
+
+
+def memory_folder(scope, key, channel):
+    if scope not in SCOPES or channel not in CHANNELS:
+        raise ValueError("Invalid memory scope or channel")
+    folder = ROOT / ".aura-local" / scope
+    if scope == "project":
+        folder = project(key) / "memory"
+    elif scope == "channel":
+        folder /= channel
+    if folder.resolve() != folder:
+        raise ValueError("Redirected memory folder")
+    return folder
+
+
+def recall(folder, query=""):
+    active = {}
+    rev = 0
+    for rev, path in enumerate(sorted(folder.glob("*.json")), 1):
+        if path.resolve() != path or path.name != f"{rev:08}.json":
+            raise ValueError("Broken memory sequence or redirected entry")
+        entry = read(path)
+        if (not isinstance(entry, dict) or entry.get("revision") != rev
+                or not isinstance(entry.get("key"), str)
+                or not isinstance(entry.get("source"), str)
+                or "note" not in entry
+                or (entry["note"] is not None and not isinstance(entry["note"], str))):
+            raise ValueError("Invalid memory record")
+        active.pop(entry["key"], None)
+        if entry["note"] is not None:
+            active[entry["key"]] = entry
+    words = query.casefold().split()
+    matches = [e for e in reversed(active.values())
+               if all(w in (e["key"] + " " + e["note"]).casefold() for w in words)]
+    return dict(revision=rev, matches=len(matches), entries=matches[:5])
+
+
+def remember(a):
+    base, _ = state(a.id)
+    folder = memory_folder(a.scope, a.id, base["channel"])
+    if not re.fullmatch("[a-z0-9][a-z0-9-]{0,63}", a.key):
+        raise ValueError("Invalid memory key")
+    if a.rev != recall(folder)["revision"]:
+        raise ValueError("Stale memory revision. Resume before saving.")
+    note = None if a.retire else required(a.note)
+    source = required(a.source)
+    if len(note or "") > 600 or len(source) > 200:
+        raise ValueError("Limit note to 600 and source to 200 characters")
+    entry = dict(revision=a.rev + 1, key=a.key, note=note, source=source, at=now())
+    folder.mkdir(parents=True, exist_ok=True)
+    save(folder / f"{a.rev + 1:08}.json", entry)
+    return dict(scope=a.scope, revision=entry["revision"], key=a.key, retired=a.retire)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
+    mem = cmd.add_parser("remember")
+    mem.add_argument("id")
+    mem.add_argument("scope", choices=SCOPES)
+    mem.add_argument("key")
+    mem.add_argument("--rev", type=int, required=True)
+    mem.add_argument("--source", required=True)
+    choice = mem.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--note")
+    choice.add_argument("--retire", action="store_true")
     for name in ("doctor", "list", "new", "resume", "save"):
         sub = cmd.add_parser(name)
         if name in ("new", "resume", "save"):
@@ -157,11 +221,15 @@ def main():
         if name == "new":
             sub.add_argument("channel", choices=CHANNELS)
             sub.add_argument("brief")
+        if name == "resume":
+            sub.add_argument("--query", default="")
         if name == "save":
             sub.add_argument("--rev", type=int, required=True)
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
     a = parser.parse_args()
+    if a.op == "remember":
+        return remember(a)
     if a.op == "skills":
         return skills(a.query)
     if a.op == "doctor":
@@ -174,7 +242,10 @@ def main():
         return checkpoint(a)
     base, history = state(a.id)
     profile = read(ROOT / "channels" / (base["channel"] + ".json"))
-    return dict(current=summary(a.id), initial=base, profile=profile, recent=history[-3:])
+    memory = {s: recall(memory_folder(s, a.id, base["channel"]), a.query) for s in SCOPES}
+    current = dict(id=a.id, channel=base["channel"], revision=len(history),
+                   next=(history[-1] if history else base)["next"])
+    return dict(current=current, initial=base, profile=profile, recent=history[-3:], memory=memory)
 
 
 if __name__ == "__main__":

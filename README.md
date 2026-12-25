@@ -40,3 +40,27 @@ Planned — automatic installers, full hardware benchmarks, model routing, MCP s
 Run `python aura.py skills` to list local packages or `python aura.py skills "resume"` to find the handoff guide. Search matches every query word across the ID and description, ignoring case. Each skills/ID folder needs skill.json with id and description, plus SKILL.md. Discovery never executes skills. The first guide uses the core CLI and its tests. The full training package format remains on the roadmap.
 
 Run all tests with `python -m unittest discover -v`.
+## Local memory
+
+Resume returns five independent memory scopes. Each shows up to five newest active keys, total matches and a revision. Search older keys with --query. Search matches every word across key and note, ignoring case. It leaves project history unchanged.
+
+| Scope | Visible to | Example |
+|---|---|---|
+| project | One project | Shorten shot 4 |
+| channel | Projects of the same channel | Approved recurring type style |
+| core | All projects | Studio workflow conventions |
+| personal | All projects | Owner-approved global preferences |
+| experience | All projects | Reusable technical lessons without private details |
+
+Example for the surat-01 project above with an empty project memory. Replace the example note and source with real observations.
+
+~~~sh
+python aura.py resume surat-01
+python aura.py remember surat-01 project opening --rev 0 --note "Test the ship close-up" --source "Storyboard draft 1"
+python aura.py resume surat-01 --query ship
+python aura.py remember surat-01 project opening --rev 1 --retire --source "Draft superseded"
+~~~
+
+Use memory.project.revision for this example, independent of current.revision. Reuse a key with a new note to replace its active value. Retirement hides a key while preserving history. Concurrent saves at an old revision fail. Notes are limited to 600 characters and sources to 200. Keep secrets out. Memory cannot change permissions, spending or publishing controls.
+
+Project notes travel with the project folder. Other scopes live in .aura-local/ at the repository root. Both locations are plaintext and Git-ignored. A fresh clone starts without them. Transfer both privately for continuity on a new computer. Anyone with local filesystem access can read them. Scopes filter retrieval and do not enforce access control.

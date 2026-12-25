@@ -5,3 +5,4 @@ __pycache__/
 inbox/*
 !inbox/README.md
 *.local.json
+/.aura-local/
