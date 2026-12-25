@@ -28,16 +28,16 @@ def validate(cues):
             raise ValueError(f"Invalid direction cue {i}")
 
 
-def render(engine, script, folder):
+def render(engine, script, folder, *, selector=None):
     import numpy as np
     dest = Path(folder).absolute()
     if dest.exists() or dest.is_symlink():
         raise ValueError("Choose a new output folder")
-    cues = json.loads(Path(script).read_text(encoding="utf-8-sig"))
+    cues = script if isinstance(script, list) else json.loads(Path(script).read_text(encoding="utf-8-sig"))
     validate(cues)
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     try:
-        model = voice.load_model(engine)
+        model = voice.load_model(engine) if selector is None else None
     except ImportError as exc:
         raise ValueError("Missing speech dependency: " + str(exc)) from exc
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -48,12 +48,15 @@ def render(engine, script, folder):
         for i, cue in enumerate(cues, 1):
             hint, tempo, gain = MODES[cue["delivery"]]
             style = "Warm male Hindi documentary narrator, " + hint if engine == "voxcpm2" else None
-            samples, hz = voice.synth(engine, cue["text"].strip(), "hi", style=style, model=model)
+            raw = out/f"line-{i:02}.wav"
+            if selector is None:
+                samples, hz = voice.synth(engine, cue["text"].strip(), "hi", style=style, model=model)
+                voice.export(samples, hz, raw)
+            else:
+                hz = selector.pick(i, cue, style, raw)
             if rate is not None and rate != hz:
                 raise ValueError("Inconsistent sample rate")
             rate = int(hz)
-            raw = out/f"line-{i:02}.wav"
-            voice.export(samples, rate, raw)
             buf = ff(["-i", str(raw), "-af", f"atempo={tempo}", "-f", "f32le", "-"]).stdout
             audio = np.frombuffer(buf, dtype="<f4").astype(float)
             active = np.flatnonzero(abs(audio) > .004)
@@ -75,6 +78,8 @@ def render(engine, script, folder):
         mix = np.concatenate(chunks)
         write(out/"directed.wav", np.rint(mix*(.85*32767/np.max(abs(mix)))), rate)
         result = dict(engine=engine, rate=rate, seconds=cursor/rate, cues=timeline)
+        if selector is not None:
+            result["quality"] = selector.save(out)
         (out/"timeline.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
         out.rename(dest)
     return result

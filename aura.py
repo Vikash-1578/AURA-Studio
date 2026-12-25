@@ -220,6 +220,11 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    quality = cmd.add_parser("voice-qa")
+    quality.add_argument("source")
+    quality.add_argument("folder")
+    quality.add_argument("--retries", type=int, choices=range(4), default=0)
+    quality.add_argument("--trim-tail", action="store_true")
     direct = cmd.add_parser("direct-voice")
     direct.add_argument("engine", choices=("voxcpm2", "kokoro"))
     direct.add_argument("script")
@@ -295,6 +300,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "voice-qa":
+        import voice_qa
+        return voice_qa.review(a.source, a.folder, a.retries, a.trim_tail)
     if a.op == "direct-voice":
         import direction
         return direction.render(a.engine, a.script, a.folder)

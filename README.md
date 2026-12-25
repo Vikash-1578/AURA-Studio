@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The thirteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The fourteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -264,3 +264,22 @@ python aura.py direct-voice voxcpm2 examples/direction.json renders/moon-v
 Use 1–30 cues, up to 300 characters each and 120 seconds total. Each cue needs text, delivery (neutral, curious, suspense or reveal) and pause_ms (0–5000). Both engines use FFmpeg tempo changes and relative line levels. VoxCPM2 also receives a style prompt. Separately generated takes can vary in speaker identity. Review by ear for consistency, pronunciation and intended emotion.
 
 Keep the original line WAVs. The joined directed.wav has a timeline.json with zero-based sample ranges (end excluded). Pauses add digital silence between padded takes. Use master-voice with --keep-pauses to preserve timing.
+
+### Review Hindi takes offline
+
+Install faster-whisper (tested with 1.2.1) and provision its small model in the local cache. Use a trusted direct-voice output folder containing timeline.json and the original numbered line WAVs. The command never follows filenames from the timeline. It rebuilds the mix from individual lines, so edits made to a combined WAV are excluded.
+
+```sh
+python aura.py voice-qa renders/moon-k renders/moon-k-check
+python aura.py voice-qa renders/moon-v renders/moon-v-check --retries 1
+```
+
+Read quality.json before using directed.wav. Attempt zero is the source folder take. Later attempts are numbered WAVs in the new folder. The selected index is zero-based. Word times are estimates in each raw take. The new timeline describes the joined audio. The original folder stays intact.
+
+- Matched means normalized ASR text agrees with the script and no acoustic warning fired. Check pronunciation and emotion by ear.
+- Review includes small wording or spelling differences, internal quiet gaps of 800 ms or longer and median pitch shifts over 0.4 octaves relative to the first usable pitch. This pitch estimate can reflect emotion, noise or tracking error. It cannot identify a speaker.
+- Unresolved means a large text mismatch remains. Hold the output for correction. Successful export alone does not clear any take for publication.
+
+Retries default to zero. Set 1–3 per cue to regenerate after large word count differences, empty transcripts, character similarity below 50% or long internal silence. Selection prefers candidates without large mismatches, then fewer long gaps, stable pitch and higher text similarity. Identical retries are possible. Tests use simulated recognition and synthesis. Real output requires listening review.
+
+Optional --trim-tail tries a separate copy if all candidates have major mismatches. It requires an apparent matching prefix of at least four words, three or more extra tokens and a nearby quiet gap of at least 350 ms. It rechecks the shortened audio and always marks a selected trim for listening review. A cut can lose speech if word timing is inaccurate. Compare the ending with the original.
