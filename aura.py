@@ -110,10 +110,14 @@ def checkpoint(a):
 
 
 def doctor():
+    import hardware
+    info = hardware.inventory()
     tools = {k: shutil.which(k) for k in ("ffmpeg", "ffprobe", "blender", "node", "git")}
     result = dict(os=platform.platform(), python=platform.python_version(),
                   cpu_threads=os.cpu_count(), free_gib=round(shutil.disk_usage(ROOT).free/2**30, 2),
-                  paths=tools, gpu="unmeasured", ram="unmeasured", smoke="unavailable")
+                  paths=tools, gpu=info["nvidia"], displays=info["displays"],
+                  ram=dict(total_mib=info["ram_mib"], available_mib=info["available_mib"]),
+                  cpu=info["cpu"], warnings=info["warnings"], smoke="unavailable")
     if tools["ffmpeg"] and tools["ffprobe"]:
         with tempfile.TemporaryDirectory() as tmp:
             video = str(Path(tmp) / "probe.mp4")
@@ -214,6 +218,7 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    cmd.add_parser("hardware").add_argument("--benchmark", action="store_true")
     cmd.add_parser("verify").add_argument("target")
     cmd.add_parser("plan").add_argument("id")
     task = cmd.add_parser("task")
@@ -246,6 +251,9 @@ def main():
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
     a = parser.parse_args()
+    if a.op == "hardware":
+        import hardware
+        return hardware.report(a.benchmark)
     if a.op in ("capabilities", "verify"):
         import capabilities as registry
         if a.op == "capabilities":

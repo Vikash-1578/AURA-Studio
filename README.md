@@ -30,7 +30,7 @@ A new assistant can read current.next, current.revision, the channel profile and
 
 ## Release boundary
 
-Working now — environment inventory, optional local encode/decode smoke test, project creation, two channel profiles, save/list/resume across processes, stale-write rejection and common AI instructions. The doctor checks command discovery. Only FFmpeg and FFprobe receive a functional probe. GPU and RAM are unmeasured.
+Working now — environment inventory, optional local encode/decode smoke test, project creation, two channel profiles, save/list/resume across processes, stale-write rejection and common AI instructions. The doctor checks command discovery. Only FFmpeg and FFprobe receive a functional probe. Hardware inventory and optional encoding benchmarks are described below.
 
 Planned — automatic installers, full hardware benchmarks, model routing, MCP server, dashboard, content generation, learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. No real AI client interoperability or end-to-end production claim is made. The starter includes no downloaded reels or private projects.
 
@@ -91,10 +91,18 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 
 - `python aura.py capabilities` inspects local reports, weakest levels first. It does not run tests.
 - `python aura.py verify memory` checks one registered capability.
-- `python aura.py verify all` runs the four registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
+- `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning and skill discovery. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning skill discovery and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
 Each local .aura-local/checks/ID.json contains the latest run, UTC time, suite, test output, platform, Python version and input hashes. Rerunning replaces the previous report. Changed tracked inputs or runtime invalidate a pass. These local reports are editable and do not prove authorship. Keep them out of Git and rerun verification on a fresh clone. The dashboard measures the declared inputs only.
+
+## Hardware and portrait encoding
+
+Run `python aura.py hardware` for a local snapshot. Windows reports CPU name, logical threads, usable and available physical RAM, and display adapters. Linux memory uses /proc/meminfo when present. NVIDIA memory uses nvidia-smi where available. Missing readings remain null or empty. Display enumeration can include integrated GPUs with no dedicated VRAM measurement.
+
+Run `python aura.py hardware --benchmark` to compare FFmpeg libx264 (veryfast) and NVIDIA h264_nvenc (p4) using three synthetic 90-frame portrait clips per available encoder. Each clip targets 1080×1920, 30 fps, H.264 at 8 Mbps. Results include process startup and generation time. FFprobe separately counts decoded frames and checks dimensions and codec. Temporary clips are removed after measurement.
+
+The fastest passing median suggests an encoder. For a simple preview, the initial heuristic requests 1080×1920 with at least 8192 MiB of available RAM and 30 measured fps. Otherwise it suggests a 540×960 proxy. Rerun when system load changes. This does not measure Blender rendering, AI inference or image quality. It never changes final export settings. The hardware verification suite uses fixtures, so run the benchmark separately on each machine.
