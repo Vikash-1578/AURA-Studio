@@ -1,0 +1,111 @@
+"""Evidence-backed local dashboard. Only explicitly registered test suites run."""
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+import platform
+import re
+import subprocess
+from subprocess import run as run_tests
+import sys
+import tempfile
+
+# Each entry names a reviewed unittest module and any extra input files.
+SUITES = {
+    "project-handoff": ("test_aura", ("skills/project-handoff/SKILL.md",
+                                     "skills/project-handoff/skill.json")),
+    "memory": ("test_memory", ("test_aura.py",)),
+    "production-planner": ("test_planner", ("test_aura.py",)),
+    "skill-discovery": ("test_skills", ("skills/project-handoff/skill.json",
+                                      "skills/project-handoff/SKILL.md")),
+}
+
+
+def inputs(root, key):
+    suite, extras = SUITES[key]
+    names = ("aura.py", "planner.py", "capabilities.py", suite + ".py",
+             "channels/veriova.json", "channels/biz-blitz.json") + extras
+    hashes = {}
+    for name in names:
+        path = root / name
+        if path.resolve() != path or not path.is_file():
+            raise ValueError("Missing or redirected input: " + name)
+        hashes[name] = sha256(path.read_bytes()).hexdigest()
+    return dict(files=hashes, python=platform.python_version(),
+                system=platform.system(), architecture=platform.machine())
+
+
+def report_path(root, key):
+    path = root / ".aura-local" / "checks" / (key + ".json")
+    if path.resolve() != path:
+        raise ValueError("Redirected check path")
+    return path
+
+
+def run_suite(root, key):
+    before = inputs(root, key)
+    suite = SUITES[key][0]
+    command = [sys.executable, "-m", "unittest", "-v", suite]
+    try:
+        result = run_tests(command, cwd=root, capture_output=True, timeout=120,
+                                encoding="utf-8", errors="replace")
+        log = result.stderr.strip()
+        passed = result.returncode == 0 and log.endswith("\nOK")
+    except subprocess.TimeoutExpired:
+        log, passed = "Timed out after 120 seconds", False
+    match = re.search(r"^Ran (\d+) tests? in ", log, re.MULTILINE)
+    count = int(match[1]) if match else 0
+    passed = bool(passed and count and before == inputs(root, key))
+    record = dict(id=key, schema=1, inputs=before, passed=passed, tests=count,
+                  at=datetime.now(timezone.utc).isoformat(), suite=suite, log=log)
+    path = report_path(root, key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        name = stream.name
+        stream.write(json.dumps(record, indent=2).encode())
+        stream.flush()
+        os.fsync(stream.fileno())
+    try:
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def inspect(root, key):
+    row = dict(id=key, level="L0", status="unregistered", next="Register a reviewed test suite")
+    if key not in SUITES:
+        return row
+    row.update(next="python aura.py verify " + key)
+    try:
+        current = inputs(root, key)
+    except (ValueError, OSError, RuntimeError) as exc:
+        return dict(row, status="missing-input", detail=str(exc))
+    row.update(level="L2", status="untested")
+    try:
+        path = report_path(root, key)
+        if not path.exists():
+            return row
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (not isinstance(record, dict) or record.get("schema") != 1
+                or record["id"] != key or record["suite"] != SUITES[key][0]
+                or type(record["passed"]) is not bool or type(record["tests"]) is not int
+                or not isinstance(record["log"], str)):
+            raise ValueError("Invalid evidence")
+        datetime.fromisoformat(record["at"])
+        row.update(evidence=path.relative_to(root).as_posix(), checked=record["at"],
+                   tests=record["tests"])
+        if current != record["inputs"]:
+            return dict(row, status="stale")
+        if not record["passed"]:
+            return dict(row, status="failed")
+        if record["tests"] < 1 or not record["log"].endswith("\nOK"):
+            raise ValueError("Incomplete test log")
+        return dict(row, level="L3", status="tested", next="Review real production use")
+    except (ValueError, OSError, TypeError, KeyError, RuntimeError):
+        return dict(row, status="invalid-evidence")
+
+
+def dashboard(root, skills):
+    keys = set(SUITES).union(item["id"] for item in skills)
+    return sorted((inspect(root, key) for key in keys), key=lambda r: (r["level"], r["id"]))

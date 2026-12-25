@@ -213,6 +213,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
+    cmd.add_parser("capabilities")
+    cmd.add_parser("verify").add_argument("target")
     cmd.add_parser("plan").add_argument("id")
     task = cmd.add_parser("task")
     task.add_argument("id")
@@ -244,6 +246,20 @@ def main():
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
     a = parser.parse_args()
+    if a.op in ("capabilities", "verify"):
+        import capabilities as registry
+        if a.op == "capabilities":
+            return registry.dashboard(ROOT, skills(""))
+        if a.target != "all" and a.target not in registry.SUITES:
+            parser.error("Choose all or a registered capability from python aura.py capabilities")
+        targets = registry.SUITES if a.target == "all" else [a.target]
+        for key in targets:
+            registry.run_suite(ROOT, key)
+        rows = [registry.inspect(ROOT, key) for key in targets]
+        if any(row["status"] != "tested" for row in rows):
+            print(json.dumps(rows, indent=2))
+            raise SystemExit(1)
+        return rows
     if a.op == "remember":
         return remember(a)
     if a.op == "skills":

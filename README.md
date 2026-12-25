@@ -86,3 +86,15 @@ python aura.py task pilot research reopen --rev 3 --reason "Source corrected"
 Each task update appends a project checkpoint. Freeform save records notes without completing a task. After the first workflow event, list and resume derive next actions from dependencies. Use plan for full details. Memory revisions remain independent.
 
 Finish records a SHA-256 digest of one nonempty project-relative file. Check the actual content yourself. The digest only checks that file, not references inside it, factual accuracy or owner approval. Reading an active plan rechecks evidence, which may take time for large files. Missing or changed evidence becomes stale. Restore the original or reopen the task to invalidate downstream progress. Independent branches and old files remain. Block, unblock and reopen require a reason. QA completion stops at review, even if a report claims approval.
+
+## Capability dashboard
+
+- `python aura.py capabilities` inspects local reports, weakest levels first. It does not run tests.
+- `python aura.py verify memory` checks one registered capability.
+- `python aura.py verify all` runs the four registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
+
+The built-in mappings cover project handoff, memory, production planning and skill discovery. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+
+A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
+
+Each local .aura-local/checks/ID.json contains the latest run, UTC time, suite, test output, platform, Python version and input hashes. Rerunning replaces the previous report. Changed tracked inputs or runtime invalidate a pass. These local reports are editable and do not prove authorship. Keep them out of Git and rerun verification on a fresh clone. The dashboard measures the declared inputs only.
