@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The fifteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The sixteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -297,3 +297,21 @@ ffmpeg -n -i moon.mp4 -i renders/moon-mix/master.wav -map 0:v:0 -map 1:a:0 -c:v 
 Match the video duration to the score before muxing. The mix uses numbered line WAVs in order. Lines are [start seconds, tempo factor] and override the original direction timing. A factor above 1 speeds up a line. Effects are [kind, start seconds, duration seconds, peak dBFS, start pan, end pan]. Choose impact, paper, sweep or riser. Pan ranges from −1 (left) to +1 (right). Quiet windows [start, duration] fade effects and background to silence while keeping speech. Use 1–60 seconds per mix.
 
 Outputs include three stereo stems, a 48 kHz master and report.json with line times, ducking depth, loudness and true peak. Narration reduces the background by up to 9 dB and effects by up to 4.5 dB. The master targets −16 LUFS ±0.5 and a ceiling of −1.5 dBTP. Review the encoded result by ear and check transcription before publishing. Source audio, generated ambience and demo renders stay local.
+
+### Creative Director
+
+Generate an offline shot plan for a short script. Each nonempty line is one shot. Single paragraphs split on common sentence endings. A direct-voice JSON array also works as a source of text. Existing delivery and timing fields are replanned. Use 1–30 beats, up to 300 characters per beat and 60 seconds overall.
+
+```sh
+python aura.py storyboard biz-blitz examples/margin.txt renders/margin
+python aura.py storyboard veriova examples/moon-hindi.json renders/draft
+python aura.py direct-voice kokoro renders/draft/voice.json renders/takes
+python aura.py storyboard veriova examples/moon-hindi.json renders/measured --takes renders/takes
+python aura.py sound-design renders/measured/sound.json renders/takes renders/mix
+```
+
+Read storyboard.html offline. The file plan.json stores the screenplay, shot list, camera and art notes, asset requests, review flags and production dependencies. Frame ranges use 30 fps with exclusive ends. Estimated timings use word counts. Recorded timing checks the supplied script against timeline.json and measures each numbered raw WAV. Use the resulting sound.json with those same takes. The joined direct-voice mix has its own timing. Recheck sync after editing. The storyboard does not conform an existing video.
+
+For an active project, use a new folder inside its project directory. When the storyboard task is ready and reviewed, use the project-relative plan.json as its evidence. Planning alone never changes project status or approves a claim.
+
+This version uses Hindi and English keyword rules, channel profiles and schematic drawings. Subjects outside the library get generic framing suggestions. Review subject selection, factual accuracy and rights before production. The margin example uses fictional amounts and excludes other expenses.

@@ -220,6 +220,11 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    board = cmd.add_parser("storyboard")
+    board.add_argument("channel", choices=CHANNELS)
+    board.add_argument("script")
+    board.add_argument("folder")
+    board.add_argument("--takes")
     sound = cmd.add_parser("sound-design")
     sound.add_argument("spec")
     sound.add_argument("takes")
@@ -305,6 +310,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "storyboard":
+        import director
+        return director.create(a.channel, a.script, a.folder, a.takes)
     if a.op == "sound-design":
         import sound_design
         return sound_design.mix(a.spec, a.takes, a.folder, a.bed)
