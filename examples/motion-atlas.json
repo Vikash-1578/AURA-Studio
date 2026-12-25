@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "camera",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "camera"
+        }
+      ]
+    },
+    {
+      "id": "curves",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "curves"
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "spring"
+        }
+      ]
+    },
+    {
+      "id": "blur",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "blur"
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "depth"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "type"
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "mask"
+        }
+      ]
+    },
+    {
+      "id": "transition",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "transition"
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "frames": 90,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "particles"
+        }
+      ]
+    }
+  ]
+}

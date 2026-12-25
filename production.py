@@ -8,6 +8,9 @@ import tempfile
 
 
 def value(track, frame, ease=False):
+    from animation import curve, CURVES
+    if type(ease) is not bool and ease not in CURVES:
+        raise ValueError("Unknown easing")
     if type(track) in (int, float) and math.isfinite(track):
         return track
     if not isinstance(track, list) or not track:
@@ -25,7 +28,7 @@ def value(track, frame, ease=False):
         if frame <= b:
             p = (frame-a)/(b-a)
             if ease:
-                p = p*p*(3-2*p)
+                p = curve("smooth" if ease is True else ease,p)
             return x+(y-x)*p
     return track[-1][1]
 
@@ -47,8 +50,13 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles"):
                 raise ValueError("Unknown layer")
+            if layer["kind"]=="study":
+                from studies import NAMES
+                if layer["preset"] not in NAMES:
+                    raise ValueError("Unknown study preset")
+            value(0,0,layer.get("ease",False))
             for key in ("x", "y", "scale", "opacity"):
                 value(layer.get(key, 1), 0)
         for key in ("x", "y", "zoom"):
@@ -69,7 +77,14 @@ def locate(spec, frame):
 def frame_image(spec, frame, folder, previous=None):
     import motion
     shot, f = locate(spec, frame)
-    canvas = compose(spec, frame, folder)
+    if shot.get("shutter"):
+        from animation import shutter
+        span = shot["shutter"]
+        if type(span) not in (int,float) or not 0 < span <= 1:
+            raise ValueError("Shutter must be a fraction of one frame")
+        canvas = shutter(lambda t: compose(spec,frame-f+max(0,min(shot["frames"]-1,t)),folder),f,span,8)
+    else:
+        canvas = compose(spec, frame, folder)
     duration = shot.get("tear_in", 0)
     if f < duration and frame > f:
         old = previous if previous is not None else compose(spec, frame-f-1, folder)
@@ -84,7 +99,7 @@ def compose(spec, frame, folder):
     shot, f = locate(spec, frame)
     canvas = Image.new("RGB", (720, 1280), shot.get("background", "#091828"))
     cam = shot.get("camera", {})
-    zoom = value(cam.get("zoom", 1), f, True)
+    zoom = value(cam.get("zoom", 1), f, cam.get("ease",True))
     if not .25 <= zoom <= 5:
         raise ValueError("Invalid camera zoom")
     for layer in shot["layers"]:
@@ -99,7 +114,15 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind == "moon":
+        if kind in ("kinetic","particles"):
+            from animation import overlay
+            start = layer.get("start",0)
+            duration = layer.get("end",shot["frames"])-start
+            image = overlay(layer,min(1,(f-start)/max(1,duration-1)))
+        elif kind == "study":
+            from studies import illustration
+            image = illustration(layer["preset"],f/max(1,shot["frames"]-1),shot["frames"])
+        elif kind == "moon":
             from lunar_art import moon
             image = moon(value(layer["phase"], f, True))
         elif kind == "print":
@@ -117,11 +140,11 @@ def compose(spec, frame, folder):
         image = motion.decorate(image, layer, f, value)
         depth = layer.get("depth", 0 if kind == "text" else 1)
         z = 1 + depth*(zoom-1)
-        scale = z * value(layer.get("scale", 1), f, True)
+        scale = z * value(layer.get("scale", 1), f, layer.get("scale_ease",True))
         if not .01 <= scale <= 6:
             raise ValueError("Invalid layer scale")
         x, y = [c + (value(layer.get(k, c), f, layer.get("ease", False))-c)*z
-                - depth*value(cam.get(k, 0), f, True) for k, c in (("x", 360), ("y", 640))]
+                - depth*value(cam.get(k, 0), f, cam.get("ease",True)) for k, c in (("x", 360), ("y", 640))]
         left, top = round(x-image.width*scale/2), round(y-image.height*scale/2)
         a, b = max(0, left), max(0, top)
         w, h = min(720, left+round(image.width*scale))-a, min(1280, top+round(image.height*scale))-b

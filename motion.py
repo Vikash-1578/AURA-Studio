@@ -14,6 +14,9 @@ def edge(width, seed=32):
 
 
 def matte(size, kind, amount):
+    if kind=="blinds":
+        from animation import blinds
+        return blinds(size,amount)
     if kind not in ("circle", "tear", "wipe") or not 0 <= amount <= 1:
         raise ValueError("Invalid mask or amount")
     w,h = size

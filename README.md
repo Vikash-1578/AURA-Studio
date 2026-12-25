@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The sixteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The seventeen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -315,3 +315,29 @@ Read storyboard.html offline. The file plan.json stores the screenplay, shot lis
 For an active project, use a new folder inside its project directory. When the storyboard task is ready and reviewed, use the project-relative plan.json as its evidence. Planning alone never changes project status or approves a claim.
 
 This version uses Hindi and English keyword rules, channel profiles and schematic drawings. Subjects outside the library get generic framing suggestions. Review subject selection, factual accuracy and rights before production. The margin example uses fictional amounts and excludes other expenses.
+
+### Motion Atlas
+
+The nine 30 fps portrait studies run three seconds each. The visual render is silent. The optional local effects mix uses NumPy and FFmpeg. Run from the repository root with new output names.
+
+```sh
+python aura.py render examples/motion-atlas.json atlas.mp4
+python aura.py sound-design examples/atlas-sound.json . atlas-mix
+ffmpeg -n -i atlas.mp4 -i atlas-mix/master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 224k -movflags +faststart atlas-final.mp4
+```
+
+To render one study, keep only its scene in a copy of the visual timeline. The 27-second sound file belongs to the complete reel. Use render with --frame 403 for a still of the tracking shot.
+
+Ordinary timelines can use the same controls without the study labels.
+
+- Set camera ease or layer ease (position) and scale_ease to linear, smooth, quint, expo-out or spring. Use spring only where overshoot is safe. Existing boolean easing still works.
+- Set shot shutter to 0.75 for eight temporal samples across three quarters of a frame. Samples stay inside the shot. The split-screen study uses sixteen samples. More samples increase render time.
+- Use mask blinds with keyframed reveal for a staggered wipe. Use depth on layers to vary camera response.
+- Layer kind kinetic takes a short Latin text label, size and color. Layer kind particles accepts seed, count (1–2000) and color. Use start and end to time each burst. Both layers render in a 720 × 1280 local canvas.
+
+```json
+{"schema":1,"fps":30,"scenes":[{"id":"launch","frames":72,"layers":[
+  {"kind":"particles","seed":7,"count":620,"color":"#ff9150"},
+  {"kind":"kinetic","text":"AURA","size":164,"color":"#ffecca"}
+]}]}
+```

@@ -12,6 +12,8 @@ import tempfile
 
 # Each entry names a reviewed unittest module and any extra input files.
 SUITES = {
+    "animation": ("test_animation", ("animation.py", "studies.py", "motion.py", "production.py",
+                                       "night_art.py", "lunar_art.py", "examples/motion-atlas.json", "examples/atlas-sound.json")),
     "creative-director": ("test_director", ("director.py", "board_view.py", "planner.py", "channels/veriova.json", "channels/biz-blitz.json", "examples/margin.txt", "examples/moon-hindi.json")),
     "sound-design": ("test_sound_design", ("sound_design.py", "voice_edit.py", "examples/moon-sound.json", "examples/moon-hindi.json")),
     "voice-quality": ("test_voice_qa", ("voice_qa.py", "voice.py", "direction.py", "voice_edit.py")),
@@ -20,8 +22,8 @@ SUITES = {
     "voice-export": ("test_voice", ("voice.py", "requirements-voice.txt")),
     "product-3d": ("test_product", ("product.py", "blender_product.py", "can_label.py",
                                    "night_art.py", "product_finish.py", "examples/zest.json")),
-    "production": ("test_production", ("production.py", "night_art.py", "motion.py", "examples/night-mail.json")),
-    "motion-graphics": ("test_motion", ("production.py", "night_art.py", "motion.py", "lunar_art.py",
+    "production": ("test_production", ("production.py", "night_art.py", "animation.py", "motion.py", "examples/night-mail.json")),
+    "motion-graphics": ("test_motion", ("production.py", "night_art.py", "animation.py", "motion.py", "lunar_art.py",
                                         "examples/moon-phases.json")),
     "video-analysis": ("test_video_analysis", ("video_analysis.py", "timeline_view.py")),
     "learning": ("test_learning", ("learning.py", "references/index.md")),
