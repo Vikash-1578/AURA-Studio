@@ -1,0 +1,7 @@
+projects/
+__pycache__/
+*.pyc
+.env*
+inbox/*
+!inbox/README.md
+*.local.json
