@@ -93,7 +93,7 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 - `python aura.py verify memory` checks one registered capability.
 - `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning, local video analysis and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning, local video analysis, portrait rendering and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The seven core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The eight core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -172,3 +172,17 @@ Accepted local filenames include MP4, MOV, MKV and WebM. No URLs, subfolders or 
 The first video track is sampled at 8 fps on a 64×36 grid. A mean absolute RGB difference of at least 23% marks a candidate cut. Inside each segment, average frame change excludes the opening cut. A single sample gives no motion estimate. Colours are the four most common quantised RGB groups at the representative sample. Percentages cover only these groups. Audio RMS and peak are measured from the first audio track downmixed to 8 kHz mono. No samples, digital silence and audible signal have separate representations.
 
 Review the source before making edit decisions. Sampling can miss fast cuts, fades and similar colours. Flashes or camera movement can cause false positives. Pixel change does not identify objects or easing curves. Audio measurements are not speech recognition or a loudness compliance check. The module does not download, train on or publish footage. Local clips and analysis exports remain private to this checkout.
+
+## Render a vertical film
+
+The experimental local compositor takes an editable JSON timeline. The original [Night Mail demo](examples/night-mail.json) uses three shots, procedural illustrations and synthesised railway effects. No downloaded media, hosted models or API keys. Install Pillow in the same interpreter. FFmpeg needs libx264 and AAC. Use FFprobe for frame checks.
+
+~~~sh
+python -m pip install -r requirements-render.txt
+python aura.py render examples/night-mail.json still.png --frame 65
+python aura.py render examples/night-mail.json night-mail.mp4
+~~~
+
+Use a new output filename each time. Keep generated files under a local project or outside the checkout. The demo is 720×1280 at 30 fps for 360 frames. Time is zero-based. Scenes play sequentially, with local layer start inclusive and end exclusive. Later layers paint on top. Change a text layer or edit the camera tracks in the example. Use a layer like {"kind":"image","file":"photo.png","x":360,"y":640,"scale":0.5} with an authorised image beside the timeline. Coordinates specify layer centre. A number holds still. Ordered [frame,value] pairs interpolate between keys. Set ease to true for smooth position changes. Camera zoom and translation scale with depth. Text defaults to depth zero. Snow is a screen-space effect. Remove the top-level foley field for silent export.
+
+Use trusted timelines and images. Artwork layers are specific to this example. Text uses locally available Impact, Georgia Italic and Consolas Bold with fallbacks. Appearance can vary across machines. Inspect your own titles for fit. The engine does not yet assemble narration, video layers or arbitrary audio clips. Pillow is optional for other CLI operations. Without it production checks cannot earn L3.

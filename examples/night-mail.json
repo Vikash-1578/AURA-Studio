@@ -1,0 +1,598 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "foley": "rail",
+  "scenes": [
+    {
+      "id": "crossing",
+      "frames": 120,
+      "look": "night",
+      "camera": {
+        "zoom": [
+          [
+            0,
+            1
+          ],
+          [
+            119,
+            1.12
+          ]
+        ],
+        "x": [
+          [
+            0,
+            -34
+          ],
+          [
+            119,
+            50
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "kind": "sky",
+          "x": 360,
+          "y": 640,
+          "scale": 1,
+          "depth": 0.1
+        },
+        {
+          "kind": "ridge",
+          "x": 360,
+          "y": 975,
+          "scale": 1,
+          "depth": 0.55
+        },
+        {
+          "kind": "bridge",
+          "x": 360,
+          "y": 1208,
+          "scale": 1,
+          "depth": 1
+        },
+        {
+          "kind": "train",
+          "x": [
+            [
+              0,
+              -432.99999999999994
+            ],
+            [
+              119,
+              317.00000000000006
+            ]
+          ],
+          "y": 862.08,
+          "scale": 0.58,
+          "depth": 1
+        },
+        {
+          "kind": "forest",
+          "x": [
+            [
+              0,
+              435
+            ],
+            [
+              119,
+              240
+            ]
+          ],
+          "y": 1120,
+          "scale": 1,
+          "depth": 1.35
+        },
+        {
+          "kind": "snow",
+          "count": 120
+        },
+        {
+          "kind": "text",
+          "text": "V E R I O V A",
+          "font": "mono",
+          "color": "#fff2d4",
+          "size": 18,
+          "tracking": 3,
+          "y": [
+            [
+              0,
+              180
+            ],
+            [
+              16,
+              148
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              106,
+              1
+            ],
+            [
+              119,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "NIGHT MAIL",
+          "font": "bold",
+          "color": "#fff2d4",
+          "size": 118,
+          "tracking": 1,
+          "y": [
+            [
+              3,
+              334
+            ],
+            [
+              19,
+              302
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              3,
+              0
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              106,
+              1
+            ],
+            [
+              119,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "A winter crossing",
+          "font": "serif",
+          "color": "#ffb976",
+          "size": 40,
+          "tracking": 1,
+          "y": [
+            [
+              9,
+              445
+            ],
+            [
+              25,
+              413
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              9,
+              0
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              106,
+              1
+            ],
+            [
+              119,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "frames": 105,
+      "look": "night",
+      "camera": {
+        "zoom": [
+          [
+            0,
+            1.13
+          ],
+          [
+            104,
+            1.21
+          ]
+        ],
+        "x": [
+          [
+            0,
+            -34
+          ],
+          [
+            104,
+            50
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "kind": "sky",
+          "x": 360,
+          "y": 640,
+          "scale": 1,
+          "depth": 0.1
+        },
+        {
+          "kind": "ridge",
+          "x": 360,
+          "y": 905,
+          "scale": 1,
+          "depth": 0.55
+        },
+        {
+          "kind": "bridge",
+          "x": 360,
+          "y": 1178,
+          "scale": 1,
+          "depth": 1
+        },
+        {
+          "kind": "train",
+          "x": [
+            [
+              0,
+              -862.5
+            ],
+            [
+              104,
+              327.5
+            ]
+          ],
+          "y": 752.9,
+          "scale": 1.65,
+          "depth": 1
+        },
+        {
+          "kind": "forest",
+          "x": [
+            [
+              0,
+              435
+            ],
+            [
+              104,
+              240
+            ]
+          ],
+          "y": 1120,
+          "scale": 1,
+          "depth": 1.35
+        },
+        {
+          "kind": "snow",
+          "count": 235
+        },
+        {
+          "kind": "text",
+          "text": "V E R I O V A",
+          "font": "mono",
+          "color": "#fff2d4",
+          "size": 18,
+          "tracking": 3,
+          "y": [
+            [
+              0,
+              180
+            ],
+            [
+              16,
+              148
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              91,
+              1
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "11:58 PM",
+          "font": "bold",
+          "color": "#fff2d4",
+          "size": 98,
+          "tracking": 1,
+          "y": [
+            [
+              3,
+              334
+            ],
+            [
+              19,
+              302
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              3,
+              0
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              91,
+              1
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "The valley sleeps.",
+          "font": "serif",
+          "color": "#ffb976",
+          "size": 41,
+          "tracking": 0,
+          "y": [
+            [
+              7,
+              433
+            ],
+            [
+              23,
+              401
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              7,
+              0
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              91,
+              1
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dawn",
+      "frames": 135,
+      "look": "dawn",
+      "camera": {
+        "zoom": [
+          [
+            0,
+            1.16
+          ],
+          [
+            134,
+            1
+          ]
+        ],
+        "x": [
+          [
+            0,
+            -34
+          ],
+          [
+            134,
+            50
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "kind": "sky",
+          "x": 360,
+          "y": 640,
+          "scale": 1,
+          "depth": 0.1
+        },
+        {
+          "kind": "ridge",
+          "x": 360,
+          "y": 1030,
+          "scale": 1,
+          "depth": 0.55
+        },
+        {
+          "kind": "bridge",
+          "x": 360,
+          "y": 1217,
+          "scale": 1,
+          "depth": 1
+        },
+        {
+          "kind": "train",
+          "x": [
+            [
+              0,
+              -411
+            ],
+            [
+              134,
+              679
+            ]
+          ],
+          "y": 879.96,
+          "scale": 0.46,
+          "depth": 1
+        },
+        {
+          "kind": "forest",
+          "x": [
+            [
+              0,
+              435
+            ],
+            [
+              134,
+              240
+            ]
+          ],
+          "y": 1120,
+          "scale": 1,
+          "depth": 1.35
+        },
+        {
+          "kind": "snow",
+          "count": 65
+        },
+        {
+          "kind": "text",
+          "text": "V E R I O V A",
+          "font": "mono",
+          "color": "#fff2d4",
+          "size": 18,
+          "tracking": 3,
+          "y": [
+            [
+              0,
+              180
+            ],
+            [
+              16,
+              148
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              121,
+              1
+            ],
+            [
+              134,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "THE LETTERS",
+          "font": "bold",
+          "color": "#fff2d4",
+          "size": 98,
+          "tracking": 1,
+          "y": [
+            [
+              3,
+              317
+            ],
+            [
+              19,
+              285
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              3,
+              0
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              121,
+              1
+            ],
+            [
+              134,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "TRAVEL ON.",
+          "font": "bold",
+          "color": "#ffba76",
+          "size": 103,
+          "tracking": 1,
+          "y": [
+            [
+              8,
+              440
+            ],
+            [
+              24,
+              408
+            ]
+          ],
+          "ease": true,
+          "opacity": [
+            [
+              8,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              121,
+              1
+            ],
+            [
+              134,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

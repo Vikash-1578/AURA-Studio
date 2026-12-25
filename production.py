@@ -1,0 +1,167 @@
+"""Local frame-based compositor. Data-only timeline, fixed drawing providers."""
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+
+def value(track, frame, ease=False):
+    if type(track) in (int, float) and math.isfinite(track):
+        return track
+    if not isinstance(track, list) or not track:
+        raise ValueError("Expected a number or keyframes")
+    last = -1
+    for pair in track:
+        if (not isinstance(pair, list) or len(pair) != 2 or type(pair[0]) is not int
+                or pair[0] <= last or type(pair[1]) not in (int, float)
+                or not math.isfinite(pair[1])):
+            raise ValueError("Expected increasing [frame, value] pairs")
+        last = pair[0]
+    if frame <= track[0][0]:
+        return track[0][1]
+    for (a, x), (b, y) in zip(track, track[1:]):
+        if frame <= b:
+            p = (frame-a)/(b-a)
+            if ease:
+                p = p*p*(3-2*p)
+            return x+(y-x)*p
+    return track[-1][1]
+
+
+def load(path):
+    spec = json.loads(path.read_text(encoding="utf-8-sig"))
+    if spec["schema"] != 1 or spec["fps"] not in (24, 25, 30, 60):
+        raise ValueError("Unsupported timeline")
+    if not spec["scenes"]:
+        raise ValueError("No scenes")
+    ids = set()
+    for shot in spec["scenes"]:
+        if shot["id"] in ids or type(shot["frames"]) is not int or not 1 <= shot["frames"] <= 3600:
+            raise ValueError("Invalid scene ID or length")
+        ids.add(shot["id"])
+        if not shot["layers"]:
+            raise ValueError("Empty scene")
+        for layer in shot["layers"]:
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest"):
+                raise ValueError("Unknown layer")
+            for key in ("x", "y", "scale", "opacity"):
+                value(layer.get(key, 1), 0)
+        for key in ("x", "y", "zoom"):
+            value(shot.get("camera", {}).get(key, 1), 0)
+    return spec
+
+
+def locate(spec, frame):
+    if frame < 0:
+        raise ValueError("Negative frame")
+    for scene in spec["scenes"]:
+        if frame < scene["frames"]:
+            return scene, frame
+        frame -= scene["frames"]
+    raise ValueError("Frame beyond timeline")
+
+
+def frame_image(spec, frame, folder):
+    from PIL import Image
+    import night_art
+    shot, f = locate(spec, frame)
+    canvas = Image.new("RGB", (720, 1280), shot.get("background", "#091828"))
+    cam = shot.get("camera", {})
+    zoom = value(cam.get("zoom", 1), f, True)
+    if not .25 <= zoom <= 5:
+        raise ValueError("Invalid camera zoom")
+    for layer in shot["layers"]:
+        if not layer.get("start", 0) <= f < layer.get("end", shot["frames"]):
+            continue
+        kind = layer["kind"]
+        alpha = value(layer.get("opacity", 1), f, True)
+        if not 0 <= alpha <= 1:
+            raise ValueError("Invalid opacity")
+        if not alpha:
+            continue
+        if kind == "snow":
+            night_art.snow(canvas, frame, layer.get("count", 130))
+            continue
+        if kind == "image":
+            path = folder / layer["file"]
+            if path.resolve() != path or not path.is_relative_to(folder):
+                raise ValueError("Image must be in the timeline folder")
+            image = night_art.picture(path)
+        else:
+            image = night_art.art(kind, shot.get("look", "night"), layer.get("text", ""),
+                                  layer.get("size", 48), layer.get("color", "#fff3d5"),
+                                  layer.get("font", "bold"), layer.get("tracking", 0))
+        depth = layer.get("depth", 0 if kind == "text" else 1)
+        z = 1 + depth*(zoom-1)
+        scale = z * value(layer.get("scale", 1), f, True)
+        if not .01 <= scale <= 6:
+            raise ValueError("Invalid layer scale")
+        x, y = [c + (value(layer.get(k, c), f, layer.get("ease", False))-c)*z
+                - depth*value(cam.get(k, 0), f, True) for k, c in (("x", 360), ("y", 640))]
+        left, top = round(x-image.width*scale/2), round(y-image.height*scale/2)
+        a, b = max(0, left), max(0, top)
+        w, h = min(720, left+round(image.width*scale))-a, min(1280, top+round(image.height*scale))-b
+        if w <= 0 or h <= 0:
+            continue
+        patch = image.transform((w, h), Image.Transform.AFFINE,
+            (1/scale, 0, (a-left)/scale, 0, 1/scale, (b-top)/scale), Image.Resampling.BILINEAR)
+        mask = patch.getchannel("A")
+        if alpha < 1:
+            mask = mask.point(lambda v: round(v*alpha))
+        canvas.paste(patch, (a, b), mask)
+    return canvas
+
+
+def render(path, output, still=None):
+    try:
+        import night_art
+    except ModuleNotFoundError as exc:
+        raise ValueError("Install requirements-render.txt before rendering") from exc
+    night_art.picture.cache_clear()
+    path, output = Path(path).resolve(), Path(output).absolute()
+    spec = load(path)
+    count = sum(s["frames"] for s in spec["scenes"])
+    if output.exists() or output.is_symlink():
+        raise ValueError("Choose a new output path")
+    if output.suffix.lower() != (".png" if still is not None else ".mp4"):
+        raise ValueError("Use .png for --frame, .mp4 for video")
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        movie = Path(tmp) / output.name
+        if still is not None:
+            frame_image(spec, still, path.parent).save(movie)
+        else:
+            ff, probe = shutil.which("ffmpeg"), shutil.which("ffprobe")
+            if not ff or not probe:
+                raise ValueError("FFmpeg and FFprobe required")
+            args = [ff, "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                    "-s", "720x1280", "-r", str(spec["fps"]), "-i", "pipe:0"]
+            if spec.get("foley") == "rail":
+                from night_art import rail
+                wav = Path(tmp) / "rail.wav"
+                rail(wav, count/spec["fps"])
+                args += ["-i", str(wav), "-c:a", "aac", "-b:a", "160k"]
+            args += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt",
+                     "yuv420p", "-movflags", "+faststart", str(movie)]
+            with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
+                try:
+                    for n in range(count):
+                        proc.stdin.write(frame_image(spec, n, path.parent).tobytes())
+                    proc.stdin.close()
+                    if proc.wait(timeout=90):
+                        raise ValueError("Encoder failed")
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+            decoded = subprocess.check_output([probe, "-v", "error", "-select_streams", "v:0",
+                "-count_frames", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0",
+                str(movie)], timeout=120)
+            if int(decoded) != count:
+                raise ValueError("Incomplete encoded output")
+        import os
+        if os.name == "nt":
+            os.rename(movie, output)
+        else:
+            os.link(movie, output)
+    return dict(output=str(output), frames=count if still is None else 1, fps=spec["fps"])

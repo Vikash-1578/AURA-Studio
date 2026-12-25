@@ -220,6 +220,10 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    render = cmd.add_parser("render")
+    render.add_argument("timeline")
+    render.add_argument("output")
+    render.add_argument("--frame", type=int)
     video = cmd.add_parser("analyze-video")
     video.add_argument("name")
     video.add_argument("--seconds", type=int, default=60)
@@ -270,6 +274,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "render":
+        import production
+        return production.render(a.timeline, a.output, a.frame)
     if a.op == "analyze-video":
         import video_analysis
         return video_analysis.analyze(ROOT, a.name, a.seconds, a.extract)

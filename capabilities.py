@@ -12,6 +12,7 @@ import tempfile
 
 # Each entry names a reviewed unittest module and any extra input files.
 SUITES = {
+    "production": ("test_production", ("production.py", "night_art.py", "examples/night-mail.json")),
     "video-analysis": ("test_video_analysis", ("video_analysis.py", "timeline_view.py")),
     "learning": ("test_learning", ("learning.py", "references/index.md")),
     "hardware": ("test_hardware", ("hardware.py",)),
