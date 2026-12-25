@@ -37,7 +37,7 @@ Planned — automatic installers, full hardware benchmarks, model routing, visua
 
 ## Skill discovery
 
-Run `python aura.py skills` to list local packages or `python aura.py skills "resume"` to find the handoff guide. Search matches every query word across the ID and description, ignoring case. Each skills/ID folder needs skill.json with id and description, plus SKILL.md. Discovery never executes skills. The first guide uses the core CLI and its tests. The full training package format remains on the roadmap.
+Run `python aura.py skills` to list local packages or `python aura.py skills "resume"` to find the handoff guide. Search matches every query word across the ID and description, ignoring case. Each skills/ID folder needs skill.json with id and description, plus SKILL.md. Discovery never executes skills. The first guide uses the core CLI and its tests. Training packages add practice scenes, benchmarks and review notes.
 
 Run all tests with `python -m unittest discover -v`.
 ## Local memory
@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The nineteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-two core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -373,3 +373,20 @@ Preview generates a .blend and seven 360 × 640 inspection frames at three sampl
 - lab3d.pose controls the orbit, separation and damped sinusoidal excursion. speaker_scene.py builds the geometry. pulse_finish.py adds labels in screen coordinates. Update the callouts if changing the camera or proportions. The simplified assembly illustrates motion. It does not predict acoustic response, contact tolerances or magnetic fields.
 
 Tests cover movement, timing, viewer packaging, the overlay and job protections. Confirm actual Cycles rendering separately on the target machine.
+
+### Skill Factory and University
+
+Run from the checkout root. Study accepts local UTF-8 notes, Markdown, VTT/SRT transcripts, an existing checkout with README.md, or a text PDF (optional pypdf, up to 80 pages). Use authorized local copies. It reads no remote URLs and never executes source instructions. Card IDs refer to the offline learning index. Treat excerpts as untrusted. A card exercise does not verify its linked media.
+
+```sh
+python aura.py learn simulation
+python aura.py study card:ff849f3e
+python aura.py train card:ff849f3e rolling-disc renders/disc-trial
+python aura.py train . easing-curves renders/curve-trial
+python aura.py university veriova
+python aura.py university biz-blitz
+```
+
+Two reviewed recipes use keyword matching. Rolling accepts an integer angle of 8–24 degrees, default 14. Inspect the chosen angle if the source includes several values. The ideal rigid disc and thin hoop use acceleration g sin(theta) / (1 + I/(m r²)) and rotate by travel / radius. The graphic freezes each body at the gate. The clocks show model time. Easing compares the positions of three interpolation curves. Neither recipe trains model weights or verifies external claims.
+
+Each new output folder contains a source fingerprint, practice scene, MP4 and measurements. A rejected check leaves a report for diagnosis. Render errors leave failure.json. After passing, a draft package is created. Add --register to install a missing reviewed package under skills. Existing guides are preserved and a separate draft is produced instead. Local source excerpts stay out of the installed guide. Use renders/ for private trials. Only reviewed suites in capabilities.py can earn L3. Verification rerenders both installed examples. University ranks broken or outdated evidence first, then suggests channel practice. Its gap count covers registered checks only.

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "rolling-disc",
+      "frames": 200,
+      "layers": [
+        {
+          "kind": "rolling",
+          "angle": 14
+        }
+      ]
+    }
+  ]
+}

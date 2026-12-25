@@ -1,0 +1,1 @@
+python aura.py verify rolling-disc

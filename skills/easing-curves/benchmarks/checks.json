@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "linear": true,
+    "quint": true,
+    "expo-out": true,
+    "order": true,
+    "frames": true,
+    "motion": true,
+    "repeatable": true
+  },
+  "metrics": {
+    "linear": 0.25,
+    "quint": 0.103515625,
+    "expo-out": 0.7913214458855666,
+    "changed_pixels": 260
+  },
+  "failed": []
+}

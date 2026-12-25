@@ -11,7 +11,18 @@ import sys
 import tempfile
 
 # Each entry names a reviewed unittest module and any extra input files.
+def lesson_files(name):
+    return ("academy.py","rolling.py","production.py","animation.py","studies.py","motion.py","night_art.py",
+            "learning.py","test_practice.py") + tuple("skills/"+name+"/"+f for f in (
+        "SKILL.md","skill.json","scripts/render.py","examples/scene.json","templates/review.json",
+        "benchmarks/checks.json","references/model.md","memory/lessons.md",
+        "troubleshooting/checks.md","tests/verify.txt"))
+
+
 SUITES = {
+    "skill-factory": ("test_academy", ("academy.py","learning.py","production.py","rolling.py")),
+    "rolling-disc": ("test_disc",lesson_files("rolling-disc")),
+    "easing-curves": ("test_easing",lesson_files("easing-curves")),
     "lab-3d": ("test_lab3d", ("lab3d.py", "speaker_scene.py", "pulse_finish.py", "product.py",
                               "sound_design.py", "voice_edit.py", "night_art.py","examples/pulse-sound.json",
                               "pulse_view.py","pulse_view.html")),

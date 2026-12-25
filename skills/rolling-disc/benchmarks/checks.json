@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": {
+    "0.5_finished": true,
+    "1_finished": true,
+    "contact": true,
+    "rolling": true,
+    "times": true,
+    "frames": true,
+    "motion": true,
+    "repeatable": true
+  },
+  "metrics": {
+    "disc_s": 1.7418,
+    "hoop_s": 2.0112,
+    "max_contact_error_m": 1.6653345369377348e-16,
+    "max_slip_m": 8.881784197001252e-16,
+    "changed_pixels": 325
+  },
+  "failed": []
+}

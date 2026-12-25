@@ -220,6 +220,15 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    study = cmd.add_parser("study")
+    study.add_argument("source")
+    train = cmd.add_parser("train")
+    train.add_argument("source")
+    train.add_argument("recipe", choices=("rolling-disc","easing-curves"))
+    train.add_argument("folder")
+    train.add_argument("--register", action="store_true")
+    school = cmd.add_parser("university")
+    school.add_argument("channel", choices=CHANNELS)
     board = cmd.add_parser("storyboard")
     board.add_argument("channel", choices=CHANNELS)
     board.add_argument("script")
@@ -314,6 +323,13 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op in ("study","train","university"):
+        import academy
+        if a.op=="study":
+            return academy.study(ROOT,a.source)
+        if a.op=="train":
+            return academy.train(ROOT,a.source,a.recipe,a.folder,a.register)
+        return academy.curriculum(ROOT,skills(""),a.channel)
     if a.op == "storyboard":
         import director
         return director.create(a.channel, a.script, a.folder, a.takes)

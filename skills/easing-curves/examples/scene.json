@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "easing-curves",
+      "frames": 90,
+      "layers": [
+        {
+          "kind": "study",
+          "preset": "curves"
+        }
+      ]
+    }
+  ]
+}
