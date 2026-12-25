@@ -8,20 +8,26 @@ ROOT = Path(__file__).resolve().parent
 VOICES = {"hi":"hm_psi", "en-us":"am_michael"}
 
 
-def synth(engine, text, language, speaker=None, style=None):
+def load_model(engine):
     if engine == "kokoro":
         from kokoro_onnx import Kokoro
         folder = Path(os.environ.get("AURA_KOKORO_DIR", ROOT/".aura-local/models/kokoro"))
-        model = Kokoro(str(folder/"kokoro-v1.0.int8.onnx"), str(folder/"voices-v1.0.bin"))
+        return Kokoro(str(folder/"kokoro-v1.0.int8.onnx"), str(folder/"voices-v1.0.bin"))
+    if engine != "voxcpm2":
+        raise ValueError("Unsupported voice engine")
+    from voxcpm import VoxCPM
+    return VoxCPM.from_pretrained(os.environ.get("AURA_VOXCPM_DIR","openbmb/VoxCPM2"),
+                                   local_files_only=True, load_denoiser=False, optimize=False)
+
+
+def synth(engine, text, language, speaker=None, style=None, *, model=None):
+    if model is None:
+        model = load_model(engine)
+    if engine == "kokoro":
         voice = speaker or VOICES[language]
         if voice not in model.get_voices():
             raise ValueError("Voice not installed: " + voice)
         return model.create(text, voice=voice, lang=language)
-    if engine != "voxcpm2":
-        raise ValueError("Unsupported voice engine")
-    from voxcpm import VoxCPM
-    model = VoxCPM.from_pretrained(os.environ.get("AURA_VOXCPM_DIR","openbmb/VoxCPM2"),
-                                   local_files_only=True, load_denoiser=False, optimize=False)
     speech = model.generate(text=f"({style}){text}" if style else text,
                             inference_timesteps=10, cfg_value=2.0, max_len=600)
     return speech, model.tts_model.sample_rate

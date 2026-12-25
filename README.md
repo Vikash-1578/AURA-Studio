@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twelve core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The thirteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -253,3 +253,14 @@ Choose a new output folder. The source stays intact. The CLI applies a high-pass
 Veriova shortens internal quiet gaps longer than 630 ms to 550 ms. Biz Blitz uses 480 ms and 400 ms respectively. Detection uses a −40 dB threshold, so use --keep-pauses for quiet delivery, dramatic pauses or synced narration.
 
 In comparison.wav the original plays first, followed by 800 ms of silence and the master. Both sections are gain-matched within 0.2 LU. See report.json for measured levels, timing and EQ. Listen for clipped words, harsh consonants and natural pacing before release.
+
+### Direct Hindi narration
+
+```sh
+python aura.py direct-voice kokoro examples/direction.json renders/moon-k
+python aura.py direct-voice voxcpm2 examples/direction.json renders/moon-v
+```
+
+Use 1–30 cues, up to 300 characters each and 120 seconds total. Each cue needs text, delivery (neutral, curious, suspense or reveal) and pause_ms (0–5000). Both engines use FFmpeg tempo changes and relative line levels. VoxCPM2 also receives a style prompt. Separately generated takes can vary in speaker identity. Review by ear for consistency, pronunciation and intended emotion.
+
+Keep the original line WAVs. The joined directed.wav has a timeline.json with zero-based sample ranges (end excluded). Pauses add digital silence between padded takes. Use master-voice with --keep-pauses to preserve timing.

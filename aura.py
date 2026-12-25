@@ -220,6 +220,10 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    direct = cmd.add_parser("direct-voice")
+    direct.add_argument("engine", choices=("voxcpm2", "kokoro"))
+    direct.add_argument("script")
+    direct.add_argument("folder")
     edit = cmd.add_parser("master-voice")
     edit.add_argument("source")
     edit.add_argument("folder")
@@ -291,6 +295,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "direct-voice":
+        import direction
+        return direction.render(a.engine, a.script, a.folder)
     if a.op == "master-voice":
         import voice_edit
         return voice_edit.master(a.source, a.folder, a.preset, a.keep_pauses)

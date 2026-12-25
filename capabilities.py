@@ -12,6 +12,7 @@ import tempfile
 
 # Each entry names a reviewed unittest module and any extra input files.
 SUITES = {
+    "voice-direction": ("test_direction", ("voice.py", "voice_edit.py", "direction.py", "examples/direction.json")),
     "voice-engineering": ("test_voice_edit", ("voice_edit.py",)),
     "voice-export": ("test_voice", ("voice.py", "requirements-voice.txt")),
     "product-3d": ("test_product", ("product.py", "blender_product.py", "can_label.py",
