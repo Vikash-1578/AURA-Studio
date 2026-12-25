@@ -43,8 +43,11 @@ def load(path):
         ids.add(shot["id"])
         if not shot["layers"]:
             raise ValueError("Empty scene")
+        duration = shot.get("tear_in", 0)
+        if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
+            raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon"):
                 raise ValueError("Unknown layer")
             for key in ("x", "y", "scale", "opacity"):
                 value(layer.get(key, 1), 0)
@@ -63,9 +66,21 @@ def locate(spec, frame):
     raise ValueError("Frame beyond timeline")
 
 
-def frame_image(spec, frame, folder):
+def frame_image(spec, frame, folder, previous=None):
+    import motion
+    shot, f = locate(spec, frame)
+    canvas = compose(spec, frame, folder)
+    duration = shot.get("tear_in", 0)
+    if f < duration and frame > f:
+        old = previous if previous is not None else compose(spec, frame-f-1, folder)
+        canvas = motion.transition(old, canvas, value([[0,0],[duration,1]], f, True))
+    return canvas
+
+
+def compose(spec, frame, folder):
     from PIL import Image
     import night_art
+    import motion
     shot, f = locate(spec, frame)
     canvas = Image.new("RGB", (720, 1280), shot.get("background", "#091828"))
     cam = shot.get("camera", {})
@@ -84,7 +99,13 @@ def frame_image(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind == "image":
+        if kind == "moon":
+            from lunar_art import moon
+            image = moon(value(layer["phase"], f, True))
+        elif kind == "print":
+            from lunar_art import illustration
+            image = illustration(layer["design"])
+        elif kind == "image":
             path = folder / layer["file"]
             if path.resolve() != path or not path.is_relative_to(folder):
                 raise ValueError("Image must be in the timeline folder")
@@ -92,7 +113,8 @@ def frame_image(spec, frame, folder):
         else:
             image = night_art.art(kind, shot.get("look", "night"), layer.get("text", ""),
                                   layer.get("size", 48), layer.get("color", "#fff3d5"),
-                                  layer.get("font", "bold"), layer.get("tracking", 0))
+                                  layer.get("font", "bold"), round(value(layer.get("tracking", 0), f, True)))
+        image = motion.decorate(image, layer, f, value)
         depth = layer.get("depth", 0 if kind == "text" else 1)
         z = 1 + depth*(zoom-1)
         scale = z * value(layer.get("scale", 1), f, True)
@@ -111,7 +133,7 @@ def frame_image(spec, frame, folder):
         if alpha < 1:
             mask = mask.point(lambda v: round(v*alpha))
         canvas.paste(patch, (a, b), mask)
-    return canvas
+    return motion.grain(canvas, shot["grain"]) if shot.get("grain") else canvas
 
 
 def render(path, output, still=None):
@@ -137,8 +159,11 @@ def render(path, output, still=None):
                 raise ValueError("FFmpeg and FFprobe required")
             args = [ff, "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                     "-s", "720x1280", "-r", str(spec["fps"]), "-i", "pipe:0"]
-            if spec.get("foley") == "rail":
-                from night_art import rail
+            if spec.get("foley") in ("rail", "paper"):
+                if spec["foley"] == "rail":
+                    from night_art import rail
+                else:
+                    from lunar_art import paper_sound as rail
                 wav = Path(tmp) / "rail.wav"
                 rail(wav, count/spec["fps"])
                 args += ["-i", str(wav), "-c:a", "aac", "-b:a", "160k"]
@@ -146,8 +171,12 @@ def render(path, output, still=None):
                      "yuv420p", "-movflags", "+faststart", str(movie)]
             with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
                 try:
+                    old = last = None
                     for n in range(count):
-                        proc.stdin.write(frame_image(spec, n, path.parent).tobytes())
+                        if locate(spec,n)[1] == 0:
+                            old = last
+                        last = frame_image(spec, n, path.parent, old)
+                        proc.stdin.write(last.tobytes())
                     proc.stdin.close()
                     if proc.wait(timeout=90):
                         raise ValueError("Encoder failed")

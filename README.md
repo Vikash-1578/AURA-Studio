@@ -93,7 +93,7 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 - `python aura.py verify memory` checks one registered capability.
 - `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning, local video analysis, portrait rendering and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning, local video analysis, portrait rendering, motion graphics and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The eight core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The nine core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -186,3 +186,18 @@ python aura.py render examples/night-mail.json night-mail.mp4
 Use a new output filename each time. Keep generated files under a local project or outside the checkout. The demo is 720×1280 at 30 fps for 360 frames. Time is zero-based. Scenes play sequentially, with local layer start inclusive and end exclusive. Later layers paint on top. Change a text layer or edit the camera tracks in the example. Use a layer like {"kind":"image","file":"photo.png","x":360,"y":640,"scale":0.5} with an authorised image beside the timeline. Coordinates specify layer centre. A number holds still. Ordered [frame,value] pairs interpolate between keys. Set ease to true for smooth position changes. Camera zoom and translation scale with depth. Text defaults to depth zero. Snow is a screen-space effect. Remove the top-level foley field for silent export.
 
 Use trusted timelines and images. Artwork layers are specific to this example. Text uses locally available Impact, Georgia Italic and Consolas Bold with fallbacks. Appearance can vary across machines. Inspect your own titles for fit. The engine does not yet assemble narration, video layers or arbitrary audio clips. Pillow is optional for other CLI operations. Without it production checks cannot earn L3.
+
+## Paper motion graphics
+
+Render [Moon Phases](examples/moon-phases.json) with the same Pillow and FFmpeg setup.
+
+~~~sh
+python aura.py render examples/moon-phases.json moon.mp4
+python aura.py render examples/moon-phases.json transition.png --frame 128
+~~~
+
+The editable 405-frame example uses three scenes. All positions use the 720×1280 canvas. Scenes can set grain (0–48) and tear_in (a frame count shorter than the scene). The tear overlays the incoming shot on a hold of the previous final frame, so it adds no runtime. The incoming local clock starts immediately.
+
+Text, images and art support mask (wipe, circle or tear), eased reveal from 0 to 1, rotate in degrees and a shadow flag. Text tracking accepts pixel keyframes. Apply these before placing the layer. Snow remains a full-frame overlay. The paper sound cue timings are specific to this demo and must be adjusted in lunar_art.py if the edit changes.
+
+The Moon layer takes phase as the illuminated fraction of the visible disk, with the lit side drawn on the right. This is an illustrative waxing view. The artwork, textures, diagram and synthetic paper effects were generated locally. The opening reverses the reveal for the question. Orientation, timing, terrain, sizes and distances are illustrative. For the underlying geometry see [NASA’s Moon phases explanation](https://science.nasa.gov/moon/moon-phases/).

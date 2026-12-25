@@ -1,0 +1,553 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "foley": "paper",
+  "scenes": [
+    {
+      "id": "question",
+      "frames": 120,
+      "background": "#101d30",
+      "grain": 15,
+      "layers": [
+        {
+          "kind": "print",
+          "design": "stars",
+          "y": 640,
+          "x": [
+            [
+              0,
+              380
+            ],
+            [
+              119,
+              335
+            ]
+          ]
+        },
+        {
+          "kind": "print",
+          "design": "orbit",
+          "y": 683,
+          "scale": 0.94,
+          "rotate": [
+            [
+              0,
+              4
+            ],
+            [
+              119,
+              26
+            ]
+          ]
+        },
+        {
+          "kind": "moon",
+          "phase": [
+            [
+              0,
+              0.98
+            ],
+            [
+              119,
+              0.13
+            ]
+          ],
+          "y": 683,
+          "scale": [
+            [
+              0,
+              0.74
+            ],
+            [
+              119,
+              0.93
+            ]
+          ]
+        },
+        {
+          "kind": "print",
+          "design": "ground",
+          "y": 640,
+          "x": [
+            [
+              0,
+              352
+            ],
+            [
+              119,
+              387
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "VERIOVA    /    SKY NOTES     01",
+          "size": 18,
+          "y": 150,
+          "mask": "wipe",
+          "reveal": [
+            [
+              0,
+              0
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "color": "#f6e8c7",
+          "font": "mono",
+          "tracking": 2
+        },
+        {
+          "kind": "text",
+          "text": "WHY DOES THE",
+          "size": 41,
+          "y": 231,
+          "mask": "wipe",
+          "reveal": [
+            [
+              2,
+              0
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "color": "#f6e8c7",
+          "font": "mono",
+          "tracking": [
+            [
+              2,
+              8
+            ],
+            [
+              28,
+              4
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "MOON",
+          "size": 139,
+          "y": 324,
+          "mask": "wipe",
+          "reveal": [
+            [
+              8,
+              0
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          "color": "#f6e8c7"
+        },
+        {
+          "kind": "print",
+          "design": "ribbon",
+          "y": 990,
+          "rotate": -4,
+          "scale": 0.86,
+          "mask": "tear",
+          "reveal": [
+            [
+              18,
+              0
+            ],
+            [
+              32,
+              1
+            ]
+          ],
+          "shadow": true
+        },
+        {
+          "kind": "text",
+          "text": "CHANGE SHAPE?",
+          "size": 62,
+          "y": 990,
+          "mask": "wipe",
+          "reveal": [
+            [
+              23,
+              0
+            ],
+            [
+              36,
+              1
+            ]
+          ],
+          "color": "#f6e8c7",
+          "rotate": -4
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "frames": 120,
+      "background": "#f6e8c7",
+      "grain": 12,
+      "layers": [
+        {
+          "kind": "print",
+          "design": "grid",
+          "y": 640
+        },
+        {
+          "kind": "text",
+          "text": "VERIOVA    /    SKY NOTES     01",
+          "size": 18,
+          "y": 150,
+          "mask": "wipe",
+          "reveal": [
+            [
+              0,
+              0
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "color": "#101d30",
+          "font": "mono",
+          "tracking": 2
+        },
+        {
+          "kind": "text",
+          "text": "THE SUN LIGHTS",
+          "size": 76,
+          "y": 279,
+          "mask": "wipe",
+          "reveal": [
+            [
+              10,
+              0
+            ],
+            [
+              23,
+              1
+            ]
+          ],
+          "color": "#101d30"
+        },
+        {
+          "kind": "text",
+          "text": "HALF THE MOON.",
+          "size": 76,
+          "y": 364,
+          "mask": "wipe",
+          "reveal": [
+            [
+              17,
+              0
+            ],
+            [
+              30,
+              1
+            ]
+          ],
+          "color": "#e24b31"
+        },
+        {
+          "kind": "print",
+          "design": "sun",
+          "y": 703,
+          "x": [
+            [
+              8,
+              533
+            ],
+            [
+              43,
+              367
+            ]
+          ],
+          "ease": true
+        },
+        {
+          "kind": "moon",
+          "phase": 0.5,
+          "y": 703,
+          "scale": 0.75,
+          "x": 285,
+          "shadow": true,
+          "mask": "circle",
+          "reveal": [
+            [
+              12,
+              0
+            ],
+            [
+              35,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "SUNLIGHT",
+          "size": 21,
+          "y": 955,
+          "mask": "wipe",
+          "reveal": [
+            [
+              32,
+              0
+            ],
+            [
+              45,
+              1
+            ]
+          ],
+          "color": "#e24b31",
+          "font": "mono",
+          "tracking": 4
+        },
+        {
+          "kind": "text",
+          "text": "A side view",
+          "size": 45,
+          "y": 1066,
+          "mask": "wipe",
+          "reveal": [
+            [
+              37,
+              0
+            ],
+            [
+              50,
+              1
+            ]
+          ],
+          "color": "#101d30",
+          "font": "serif"
+        }
+      ],
+      "tear_in": 16
+    },
+    {
+      "id": "earth-view",
+      "frames": 165,
+      "background": "#101d30",
+      "grain": 15,
+      "layers": [
+        {
+          "kind": "print",
+          "design": "stars",
+          "y": 640,
+          "x": [
+            [
+              0,
+              330
+            ],
+            [
+              164,
+              393
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "VERIOVA    /    SKY NOTES     01",
+          "size": 18,
+          "y": 150,
+          "mask": "wipe",
+          "reveal": [
+            [
+              0,
+              0
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "color": "#f6e8c7",
+          "font": "mono",
+          "tracking": 2
+        },
+        {
+          "kind": "text",
+          "text": "AS THE MOON ORBITS EARTH,",
+          "size": 39,
+          "y": 216,
+          "mask": "wipe",
+          "reveal": [
+            [
+              10,
+              0
+            ],
+            [
+              23,
+              1
+            ]
+          ],
+          "color": "#f6e8c7"
+        },
+        {
+          "kind": "text",
+          "text": "WE SEE MORE OR LESS",
+          "size": 52,
+          "y": 282,
+          "mask": "wipe",
+          "reveal": [
+            [
+              18,
+              0
+            ],
+            [
+              31,
+              1
+            ]
+          ],
+          "color": "#ff7455"
+        },
+        {
+          "kind": "print",
+          "design": "orbit",
+          "y": 657,
+          "scale": 0.8,
+          "rotate": [
+            [
+              0,
+              -18
+            ],
+            [
+              164,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "moon",
+          "phase": [
+            [
+              0,
+              0.04
+            ],
+            [
+              52,
+              0.21
+            ],
+            [
+              82,
+              0.5
+            ],
+            [
+              112,
+              0.79
+            ],
+            [
+              143,
+              1
+            ]
+          ],
+          "y": 657,
+          "scale": 0.78
+        },
+        {
+          "kind": "print",
+          "design": "phases",
+          "y": 1012,
+          "mask": "wipe",
+          "reveal": [
+            [
+              23,
+              0
+            ],
+            [
+              95,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "CRESCENT",
+          "size": 18,
+          "y": 1110,
+          "mask": "wipe",
+          "reveal": [
+            [
+              45,
+              0
+            ],
+            [
+              58,
+              1
+            ]
+          ],
+          "color": "#f6e8c7",
+          "font": "mono",
+          "tracking": 2,
+          "x": 127
+        },
+        {
+          "kind": "text",
+          "text": "FULL",
+          "size": 18,
+          "y": 1110,
+          "mask": "wipe",
+          "reveal": [
+            [
+              95,
+              0
+            ],
+            [
+              108,
+              1
+            ]
+          ],
+          "color": "#f6e8c7",
+          "font": "mono",
+          "tracking": 2,
+          "x": 597
+        },
+        {
+          "kind": "text",
+          "text": "FROM EARTH",
+          "size": 17,
+          "y": 1110,
+          "mask": "wipe",
+          "reveal": [
+            [
+              70,
+              0
+            ],
+            [
+              83,
+              1
+            ]
+          ],
+          "color": "#ff7958",
+          "font": "mono",
+          "tracking": 2
+        },
+        {
+          "kind": "text",
+          "text": "OF ITS SUNLIT HALF.",
+          "size": 52,
+          "y": 343,
+          "mask": "wipe",
+          "reveal": [
+            [
+              24,
+              0
+            ],
+            [
+              36,
+              1
+            ]
+          ],
+          "color": "#ff7455"
+        }
+      ],
+      "tear_in": 16
+    }
+  ]
+}
