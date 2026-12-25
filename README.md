@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The eighteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The nineteen core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -355,3 +355,21 @@ ffmpeg -n -i can.mp4 -i can-mix/master.wav -map 0:v -map 1:a -c:v copy -c:a aac 
 The editorial layer supports title, press, timeline, projection, map, chart, breakdown, collage and result. Keep the full story object when rendering just one scene. Reset tear_in to zero for a standalone clip. Adjust the separate audio score after timing changes. The supplied JPGs are stills from our Blender ZEST render. For replacement product art, adapt the silhouette points in cutout() to the new image. The two stills use separate projected planes. The newspaper is a mockup.
 
 City coordinates from GeoNames for [Jaipur](https://www.geonames.org/1269515/) and [New Delhi](https://www.geonames.org/1261481/new-delhi.html) under [GeoNames Creative Commons Attribution terms](https://www.geonames.org/export/), converted to a local equirectangular plot. The straight link is schematic. It shows no roads, boundaries or claimed shipping service. Keep attribution with reused plots. Review labels after changing the data.
+
+### 3D Lab · PULSE loudspeaker
+
+This original example needs Blender on PATH (tested with 5.3), Pillow, NumPy, FFmpeg and FFprobe. Blender runs in a fresh background process. Cycles tries OptiX, CUDA, HIP and Metal before CPU fallback. Use --cpu to force CPU rendering. Quality settings are explicit and independent of the selected device.
+
+```sh
+python aura.py lab3d renders/pulse-preview --preview
+python aura.py lab3d renders/pulse-final
+```
+
+Preview generates a .blend and seven 360 × 640 inspection frames at three samples. Final uses 720 × 1280 at eight samples. Inspect blender.log for the selected device. Repeat the same command after interruption to reuse verified PNGs. Use separate folders for preview, final or changed scene code. Only use one writer per folder. Preserve the source frames until the export finishes. An existing reel or viewer stays untouched. Use a new folder after editorial changes.
+
+- Pulse.blend contains the editable 192-frame Cycles animation at 24 fps. The five component groups are parented to a turntable. Markers identify the close-up, separation, return and cone motion. The scene includes raised lettering, machined edges, copper windings, an illuminated cyclorama and a scattering volume.
+- reel.mp4 uses the same animation with a two-second labelled hold at frame 90, timed stereo effects and explanatory captions. The edit runs ten seconds. The raw Blender scene runs eight seconds.
+- parts.png labels five groups. explore.html embeds 44 JPEG views and an offline Hindi component guide. Open locally in a browser and scrub the assembly with the slider. The camera follows a fixed path.
+- lab3d.pose controls the orbit, separation and damped sinusoidal excursion. speaker_scene.py builds the geometry. pulse_finish.py adds labels in screen coordinates. Update the callouts if changing the camera or proportions. The simplified assembly illustrates motion. It does not predict acoustic response, contact tolerances or magnetic fields.
+
+Tests cover movement, timing, viewer packaging, the overlay and job protections. Confirm actual Cycles rendering separately on the target machine.

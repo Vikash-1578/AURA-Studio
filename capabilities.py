@@ -12,6 +12,9 @@ import tempfile
 
 # Each entry names a reviewed unittest module and any extra input files.
 SUITES = {
+    "lab-3d": ("test_lab3d", ("lab3d.py", "speaker_scene.py", "pulse_finish.py", "product.py",
+                              "sound_design.py", "voice_edit.py", "night_art.py","examples/pulse-sound.json",
+                              "pulse_view.py","pulse_view.html")),
     "editorial-graphics": ("test_editorial", ("editorial.py", "production.py", "motion.py", "night_art.py",
                             "animation.py", "examples/can-story.json", "examples/can-sound.json",
                             "examples/zest-cover.jpg", "examples/zest-tab.jpg")),

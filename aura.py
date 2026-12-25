@@ -251,6 +251,10 @@ def main():
     voice.add_argument("--language", choices=("hi", "en-us"), default="hi")
     voice.add_argument("--speaker")
     voice.add_argument("--style")
+    lab = cmd.add_parser("lab3d")
+    lab.add_argument("folder")
+    lab.add_argument("--preview", action="store_true")
+    lab.add_argument("--cpu", action="store_true")
     product = cmd.add_parser("product")
     product.add_argument("spec")
     product.add_argument("folder")
@@ -328,6 +332,9 @@ def dispatch(a):
     if a.op == "voice":
         import voice
         return voice.narrate(a.engine, a.text, a.output, a.language, a.speaker, a.style)
+    if a.op == "lab3d":
+        import lab3d
+        return lab3d.run(a.folder,a.preview,a.cpu)
     if a.op == "product":
         import product
         return product.run(a.spec, a.folder, a.cpu, a.preview)

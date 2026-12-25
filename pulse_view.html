@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>PULSE · AURA Sound Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b121d;color:#f2f3ed;font:16px/1.45 'Segoe UI',sans-serif}
+main{max-width:1020px;margin:auto;display:grid;grid-template-columns:48% 52%;align-items:center;min-height:100vh}
+figure{position:relative;margin:0;aspect-ratio:9/16;width:100%;max-height:94vh;max-width:52.875vh;justify-self:center}
+img{width:100%;display:block;border-radius:14px}section{padding:30px 8%}small,output,.tag{font:600 13px/1.5 Consolas,monospace;letter-spacing:1.4px;color:#ff9361}
+h1{font:900 clamp(62px,8vw,102px)/1 'Arial Black',sans-serif;margin:16px 0 4px;letter-spacing:-.07em}p{margin:8px 0;color:#cad5e3}
+.controls{margin:26px 0 22px}label{display:flex;justify-content:space-between;font-weight:600}input{width:100%;accent-color:#ff7639;margin:14px 0;cursor:ew-resize}nav{display:flex;gap:7px;flex-wrap:wrap}
+button{font:600 14px 'Segoe UI',sans-serif;background:#1b2a3e;color:#fff;border:1px solid #304662;border-radius:7px;padding:10px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#ff8952;color:#0d1320;border-color:#ff8952}h2{font-size:27px;margin:20px 0 0}
+#note{font:18px/1.7 'Nirmala UI',sans-serif;min-height:97px}#pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;background:#ff7232;border:3px solid white;border-radius:50%;box-shadow:0 0 0 7px #f9552c55}
+footer{border-top:1px solid #304662;padding-top:14px;color:#92a7bd;font-size:13px}
+@media(max-width:680px){main{display:flex;flex-direction:column;align-items:center;padding-top:14px}figure{max-width:27vh}section{width:100%;padding:12px 6%}h1{font-size:40px;margin:3px 0}.controls{margin:14px 0}button{padding:9px 12px}#note{min-height:0}}
+</style>
+<main><figure><img alt="PULSE loudspeaker assembly"><span id="pin" hidden></span></figure>
+<section><small>AURA  /  SOUND LAB  01</small><h1>PULSE</h1><p>Inside a loudspeaker</p>
+<div class="controls"><label for="spread">Assembly <output id="amount"></output></label>
+<input type="range" id="spread" min="0" max="43" value="43" aria-label="Separate speaker parts">
+<nav><button id="close">Assemble</button><button id="open">Explode</button></nav></div>
+<nav id="parts" aria-label="Explore a component"></nav>
+<div aria-live="polite"><h2 id="name"></h2><p id="note" lang="hi"></p></div>
+<footer>Illustrative cutaway · 44 rendered views · Select a part to open the assembly.</footer></section></main>
+<script>
+const frames=__FRAMES__;
+const parts=[
+["Trim","ऊपर की रिंग किनारे को ढकती है और स्पीकर को साफ़ फ़िनिश देती है।",23,18],
+["Cone","कॉइल के साथ यह शंकु आगे और पीछे हिलता है। इससे हवा में दबाव बदलता है और ध्वनि तरंगें बनती हैं।",67,29],
+["Voice coil","ताँबे की इस कॉइल में ऑडियो सिग्नल की धारा बहती है। चुंबकीय क्षेत्र में इस पर बल लगता है और यह कोन को हिलाती है।",50,48],
+["Basket","यह ढाँचा मैग्नेट और सस्पेंशन को सही जगह पर थामता है ताकि कॉइल अपनी धुरी पर चल सके।",74,59],
+["Magnet","यह स्थायी चुंबक कॉइल के आसपास चुंबकीय क्षेत्र बनाता है। उस क्षेत्र में धारा की दिशा बदलने पर कॉइल पर लगने वाले बल की दिशा भी बदलती है।",42,79]
+];
+const el=id=>document.getElementById(id), range=el("spread"), pin=el("pin");
+let active=2, timer=0;
+function paint(n){
+ range.value=n;document.querySelector("img").src="data:image/jpeg;base64,"+frames[n];
+ el("amount").textContent=n===0?"ASSEMBLED":n===43?"EXPLODED":(n+1)+" / 44";
+ pin.hidden=n!==43;pin.style.left=parts[active][2]+"%";pin.style.top=parts[active][3]+"%";
+}
+function go(n){
+ clearInterval(timer);
+ if(Number(range.value)===n){paint(n);return}
+ timer=setInterval(()=>{let i=Number(range.value);i+=Math.sign(n-i);paint(i);if(i===n)clearInterval(timer)},28);
+}
+function select(i){
+ active=i;el("name").textContent=parts[i][0];el("note").textContent=parts[i][1];
+ Array.from(el("parts").children).forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));go(43)
+}
+parts.forEach((p,i)=>{let b=document.createElement("button");b.textContent=p[0];b.onclick=()=>select(i);el("parts").append(b)});
+el("close").onclick=()=>go(0);el("open").onclick=()=>go(43);range.oninput=()=>{clearInterval(timer);paint(Number(range.value))};select(2)
+</script></html>
