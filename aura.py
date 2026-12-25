@@ -220,6 +220,10 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    video = cmd.add_parser("analyze-video")
+    video.add_argument("name")
+    video.add_argument("--seconds", type=int, default=60)
+    video.add_argument("--extract", action="store_true")
     learn = cmd.add_parser("learn")
     learn.add_argument("query", nargs="?", default="")
     learn.add_argument("--channel", choices=("all", "shared", *CHANNELS), default="all")
@@ -266,6 +270,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "analyze-video":
+        import video_analysis
+        return video_analysis.analyze(ROOT, a.name, a.seconds, a.extract)
     if a.op == "learn":
         import learning
         return learning.search(ROOT, a.query, a.channel, a.limit,

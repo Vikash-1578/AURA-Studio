@@ -32,7 +32,7 @@ A new assistant can read current.next, current.revision, the channel profile and
 
 Working now — environment inventory, optional local encode/decode smoke test, project creation, two channel profiles, save/list/resume across processes, stale-write rejection and common AI instructions. The doctor checks command discovery. Only FFmpeg and FFprobe receive a functional probe. Hardware inventory and optional encoding benchmarks are described below.
 
-Planned — automatic installers, full hardware benchmarks, model routing, visual dashboard, content generation, automated media learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. The optional local MCP bridge is tested with the official Python client. Individual AI applications and end-to-end production remain unverified. The starter includes no downloaded reels or private projects.
+Planned — automatic installers, full hardware benchmarks, model routing, visual dashboard, content generation, automated media learning, speech analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. The optional local MCP bridge is tested with the official Python client. Individual AI applications and end-to-end production remain unverified. The starter includes no downloaded reels or private projects.
 
 
 ## Skill discovery
@@ -93,7 +93,7 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 - `python aura.py verify memory` checks one registered capability.
 - `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning, local video analysis and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The six core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The seven core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -158,3 +158,17 @@ Every search rebuilds the index in memory from references/index.md plus top-leve
 All words must match across the URL, ID, channel, tags and notes. Results default to 10 cards, maximum 50. Each card previews up to three notes of 600 characters each and ten source locations. Whitespace-normalised identical notes merge. Instagram reel variants and tracking links merge by canonical URL. Removed notes disappear on the next search. The shared filter selects general leads only.
 
 The first 16 sources have curated practice prompts and acceptance checks. New items get a general exercise. Tags use keyword matching. All cards are unverified. No network requests, media analysis, execution, model training or automatic promotion occur. Inspect the original evidence and run the exercise before incorporating a technique.
+
+## Local video analysis
+
+Place an authorised clip directly in inbox/. With FFmpeg and FFprobe on PATH run the following from this folder.
+
+~~~sh
+python aura.py analyze-video "reference.mp4" --seconds 30 --extract
+~~~
+
+Accepted local filenames include MP4, MOV, MKV and WebM. No URLs, subfolders or network downloads. This command is CLI-only. The default window is the first 60 seconds, adjustable from 1 to 120 seconds. Without --extract the JSON goes to stdout. With --extract a new Git-ignored .aura-local/analysis/clip-*/ folder contains report.json, timeline.html and JPEG previews for up to 12 scenes. Open timeline.html locally and keep its images alongside it.
+
+The first video track is sampled at 8 fps on a 64×36 grid. A mean absolute RGB difference of at least 23% marks a candidate cut. Inside each segment, average frame change excludes the opening cut. A single sample gives no motion estimate. Colours are the four most common quantised RGB groups at the representative sample. Percentages cover only these groups. Audio RMS and peak are measured from the first audio track downmixed to 8 kHz mono. No samples, digital silence and audible signal have separate representations.
+
+Review the source before making edit decisions. Sampling can miss fast cuts, fades and similar colours. Flashes or camera movement can cause false positives. Pixel change does not identify objects or easing curves. Audio measurements are not speech recognition or a loudness compliance check. The module does not download, train on or publish footage. Local clips and analysis exports remain private to this checkout.
