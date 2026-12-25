@@ -34,3 +34,9 @@ Working now — environment inventory, optional local encode/decode smoke test, 
 
 Planned — automatic installers, full hardware benchmarks, model routing, MCP server, dashboard, content generation, learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. No real AI client interoperability or end-to-end production claim is made. The starter includes no downloaded reels or private projects.
 
+
+## Skill discovery
+
+Run `python aura.py skills` to list local packages or `python aura.py skills "resume"` to find the handoff guide. Search matches every query word across the ID and description, ignoring case. Each skills/ID folder needs skill.json with id and description, plus SKILL.md. Discovery never executes skills. The first guide uses the core CLI and its tests. The full training package format remains on the roadmap.
+
+Run all tests with `python -m unittest discover -v`.

@@ -122,9 +122,34 @@ def doctor():
     return result
 
 
+def skills(query):
+    """Discover local skill metadata without executing or loading skill code."""
+    root = ROOT / "skills"
+    if root.resolve() != root:
+        raise ValueError("Redirected skills path")
+    results = []
+    for path in sorted(root.glob("*/skill.json")):
+        guide = path.with_name("SKILL.md")
+        if path.resolve() != path or guide.resolve() != guide or not guide.is_file():
+            raise ValueError("Missing or redirected skill file")
+        item = read(path)
+        slug = path.parent.name
+        if (not isinstance(item, dict) or item.get("id") != slug
+                or not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", slug)
+                or not isinstance(item.get("description"), str)
+                or not item["description"].strip()):
+            raise ValueError(f"Invalid skill metadata in {slug}")
+        description = item["description"]
+        if all(word in (slug + " " + description).casefold() for word in query.casefold().split()):
+            results.append(dict(id=slug, description=description,
+                                guide=guide.relative_to(ROOT).as_posix()))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmd = parser.add_subparsers(dest="op", required=True)
+    cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     for name in ("doctor", "list", "new", "resume", "save"):
         sub = cmd.add_parser(name)
         if name in ("new", "resume", "save"):
@@ -137,6 +162,8 @@ def main():
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
     a = parser.parse_args()
+    if a.op == "skills":
+        return skills(a.query)
     if a.op == "doctor":
         return doctor()
     if a.op == "list":
