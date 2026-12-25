@@ -32,7 +32,7 @@ A new assistant can read current.next, current.revision, the channel profile and
 
 Working now — environment inventory, optional local encode/decode smoke test, project creation, two channel profiles, save/list/resume across processes, stale-write rejection and common AI instructions. The doctor checks command discovery. Only FFmpeg and FFprobe receive a functional probe. Hardware inventory and optional encoding benchmarks are described below.
 
-Planned — automatic installers, full hardware benchmarks, model routing, MCP server, dashboard, content generation, learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. No real AI client interoperability or end-to-end production claim is made. The starter includes no downloaded reels or private projects.
+Planned — automatic installers, full hardware benchmarks, model routing, visual dashboard, content generation, learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. The optional local MCP bridge is tested with the official Python client. Individual AI applications and end-to-end production remain unverified. The starter includes no downloaded reels or private projects.
 
 
 ## Skill discovery
@@ -106,3 +106,39 @@ Run `python aura.py hardware` for a local snapshot. Windows reports CPU name, lo
 Run `python aura.py hardware --benchmark` to compare FFmpeg libx264 (veryfast) and NVIDIA h264_nvenc (p4) using three synthetic 90-frame portrait clips per available encoder. Each clip targets 1080×1920, 30 fps, H.264 at 8 Mbps. Results include process startup and generation time. FFprobe separately counts decoded frames and checks dimensions and codec. Temporary clips are removed after measurement.
 
 The fastest passing median suggests an encoder. For a simple preview, the initial heuristic requests 1080×1920 with at least 8192 MiB of available RAM and 30 measured fps. Otherwise it suggests a 540×960 proxy. Rerun when system load changes. This does not measure Blender rendering, AI inference or image quality. It never changes final export settings. The hardware verification suite uses fixtures, so run the benchmark separately on each machine.
+
+## Optional local MCP server
+
+The CLI remains standard-library only. For the bridge, install the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk) in a separate environment. Tested on Windows with Python 3.11 and mcp 1.30.0.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
+.\.venv\Scripts\python.exe -m unittest test_mcp -v
+~~~
+
+Configure a trusted client's stdio launcher with absolute paths. This example uses JSON for clients that accept mcpServers. Replace both paths for your checkout. On Linux or macOS use .venv/bin/python.
+
+~~~json
+{
+  "mcpServers": {
+    "aura": {
+      "command": "C:/path/to/AURA-Studio/.venv/Scripts/python.exe",
+      "args": ["C:/path/to/AURA-Studio/aura_mcp.py"]
+    }
+  }
+}
+~~~
+
+The client starts the server as a child process. No network listener, credentials or global config changes are required. Tool responses can reach the client provider. Connect only an authorised client. Read access includes all local project summaries and relevant memory. Never store secrets in notes.
+
+| Default tools | Purpose |
+|---|---|
+| aura_list_projects, aura_resume_project | Inspect local work and handoff context |
+| aura_plan | Read the project dependency graph and evidence status |
+| aura_skills, aura_capabilities | Discover skills and inspect existing results |
+| aura_hardware | Read local inventory without benchmarking |
+
+Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
+
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The five core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.

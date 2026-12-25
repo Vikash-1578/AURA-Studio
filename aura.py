@@ -17,6 +17,8 @@ CHANNELS = ("veriova", "biz-blitz")
 
 
 def read(path):
+    if path.resolve() != path:
+        raise ValueError("Redirected record path")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -251,6 +253,15 @@ def main():
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
     a = parser.parse_args()
+    if a.op == "verify":
+        import capabilities as registry
+        if a.target != "all" and a.target not in registry.SUITES:
+            parser.error("Choose all or a registered capability from python aura.py capabilities")
+    return dispatch(a)
+
+
+def dispatch(a):
+    """Shared execution path for CLI and allowlisted MCP operations."""
     if a.op == "hardware":
         import hardware
         return hardware.report(a.benchmark)
@@ -258,8 +269,6 @@ def main():
         import capabilities as registry
         if a.op == "capabilities":
             return registry.dashboard(ROOT, skills(""))
-        if a.target != "all" and a.target not in registry.SUITES:
-            parser.error("Choose all or a registered capability from python aura.py capabilities")
         targets = registry.SUITES if a.target == "all" else [a.target]
         for key in targets:
             registry.run_suite(ROOT, key)
