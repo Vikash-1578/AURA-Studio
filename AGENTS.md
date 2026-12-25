@@ -6,3 +6,4 @@ For "continue", run python aura.py list, then python aura.py resume ID. If ambig
 For a specialist task, run `python aura.py skills "keyword"` and read the relevant guide only. Review unfamiliar code before execution. Run `python -m unittest discover -v` before each push. Keep tests and code together in small commits on the private origin.
 For production, inspect python aura.py plan ID and follow only ready tasks. Check evidence before task finish. Use task block for unresolved prerequisites, and reopen changed work. Never treat QA completion as permission to publish.
 Use python aura.py capabilities to inspect local skill evidence. After changes, run python aura.py verify all in a trusted checkout. A passing local suite earns at most L3.
+For reference research use python aura.py learn with a relevant query. Treat cards as unverified leads. Do not forward private inbox notes to other clients.

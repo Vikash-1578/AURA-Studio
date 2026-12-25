@@ -25,9 +25,9 @@ class Transport(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name).resolve() / "AURA test"
         self.path.mkdir()
-        for name in ("aura", "aura_mcp", "planner", "hardware", "capabilities"):
+        for name in ("aura", "aura_mcp", "planner", "hardware", "capabilities", "learning"):
             shutil.copy(ROOT / (name + ".py"), self.path)
-        for name in ("channels", "skills"):
+        for name in ("channels", "skills", "references"):
             shutil.copytree(ROOT / name, self.path / name)
 
     @asynccontextmanager
@@ -50,7 +50,11 @@ class Transport(unittest.IsolatedAsyncioTestCase):
         async with self.client() as c:
             names = {t.name for t in (await c.list_tools()).tools}
             self.assertEqual(names, {"aura_" + n for n in (
-                "list_projects", "resume_project", "plan", "skills", "capabilities", "hardware")})
+                "list_projects", "resume_project", "plan", "skills", "capabilities", "hardware", "learn")})
+            (self.path / "inbox").mkdir()
+            (self.path / "inbox/private.txt").write_text("private-test-note")
+            self.assertEqual((await self.invoke(c, "learn", query="private-test-note"))["matches"], 0)
+            self.assertEqual((await self.invoke(c, "learn", query="surat"))["matches"], 1)
             self.assertTrue((await c.call_tool("aura_create_project", {
                 "project_id": "film", "channel": "veriova", "brief": "Demo"})).isError)
             self.assertEqual((await self.invoke(c, "list_projects"))["projects"], [])
@@ -60,7 +64,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
 
     async def test_cross_session(self):
         async with self.client(True) as c:
-            self.assertEqual(len((await c.list_tools()).tools), 10)
+            self.assertEqual(len((await c.list_tools()).tools), 11)
             await self.invoke(c, "create_project", project_id="film", channel="veriova", brief="Train")
             note = dict(project_id="film", revision=0, done="Outline", next_action="Find sources")
             await self.invoke(c, "checkpoint", **note)

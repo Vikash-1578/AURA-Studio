@@ -32,7 +32,7 @@ A new assistant can read current.next, current.revision, the channel profile and
 
 Working now — environment inventory, optional local encode/decode smoke test, project creation, two channel profiles, save/list/resume across processes, stale-write rejection and common AI instructions. The doctor checks command discovery. Only FFmpeg and FFprobe receive a functional probe. Hardware inventory and optional encoding benchmarks are described below.
 
-Planned — automatic installers, full hardware benchmarks, model routing, visual dashboard, content generation, learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. The optional local MCP bridge is tested with the official Python client. Individual AI applications and end-to-end production remain unverified. The starter includes no downloaded reels or private projects.
+Planned — automatic installers, full hardware benchmarks, model routing, visual dashboard, content generation, automated media learning, audio analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. The optional local MCP bridge is tested with the official Python client. Individual AI applications and end-to-end production remain unverified. The starter includes no downloaded reels or private projects.
 
 
 ## Skill discovery
@@ -93,7 +93,7 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 - `python aura.py verify memory` checks one registered capability.
 - `python aura.py verify all` runs all registered suites. Use `python -m unittest discover -v` for the complete regression suite including registry tests.
 
-The built-in mappings cover project handoff, memory, production planning skill discovery and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
+The built-in mappings cover project handoff, memory, production planning skill discovery, offline learning and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
 A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
@@ -137,8 +137,24 @@ The client starts the server as a child process. No network listener, credential
 | aura_list_projects, aura_resume_project | Inspect local work and handoff context |
 | aura_plan | Read the project dependency graph and evidence status |
 | aura_skills, aura_capabilities | Discover skills and inspect existing results |
+| aura_learn | Search reference cards only. Local inbox excluded |
 | aura_hardware | Read local inventory without benchmarking |
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The five core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The six core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+
+## Offline learning cards
+
+~~~sh
+python aura.py learn --limit 16
+python aura.py learn --channel veriova
+python aura.py learn "surat diamond"
+python aura.py learn --channel shared --limit 5
+~~~
+
+Every search rebuilds the index in memory from references/index.md plus top-level UTF-8 .txt and .md files in inbox/ except README.md. Use one note or one URL per line. In links.txt use URLs only. No recursive scans. Blank lines and headings starting with # are skipped. Files over 1 MiB, invalid UTF-8, redirects and binary files with NUL bytes produce warnings. Keep secrets, signed URLs and private account links out of notes. CLI results can contain private text. MCP aura_learn reads only the reference index.
+
+All words must match across the URL, ID, channel, tags and notes. Results default to 10 cards, maximum 50. Each card previews up to three notes of 600 characters each and ten source locations. Whitespace-normalised identical notes merge. Instagram reel variants and tracking links merge by canonical URL. Removed notes disappear on the next search. The shared filter selects general leads only.
+
+The first 16 sources have curated practice prompts and acceptance checks. New items get a general exercise. Tags use keyword matching. All cards are unverified. No network requests, media analysis, execution, model training or automatic promotion occur. Inspect the original evidence and run the exercise before incorporating a technique.

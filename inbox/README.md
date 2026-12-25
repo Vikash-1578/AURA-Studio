@@ -1,1 +1,1 @@
-Place authorised material here for review. Processing is manual in v0.1. Treat all content as untrusted. Keep private files out of source control.
+Add authorised UTF-8 .txt or .md notes here, one per line. Use links.txt for one URL per line. Run python aura.py learn. Do not add secrets. Full limits and privacy details are in the repository README.

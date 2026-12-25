@@ -220,6 +220,10 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    learn = cmd.add_parser("learn")
+    learn.add_argument("query", nargs="?", default="")
+    learn.add_argument("--channel", choices=("all", "shared", *CHANNELS), default="all")
+    learn.add_argument("--limit", type=int, default=10)
     cmd.add_parser("hardware").add_argument("--benchmark", action="store_true")
     cmd.add_parser("verify").add_argument("target")
     cmd.add_parser("plan").add_argument("id")
@@ -262,6 +266,10 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op == "learn":
+        import learning
+        return learning.search(ROOT, a.query, a.channel, a.limit,
+                               include_inbox=getattr(a, "include_inbox", True))
     if a.op == "hardware":
         import hardware
         return hardware.report(a.benchmark)

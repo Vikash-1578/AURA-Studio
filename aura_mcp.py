@@ -53,6 +53,11 @@ def build(writable=False):
         """Read the local hardware snapshot without running render benchmarks."""
         return call("hardware", benchmark=False)
 
+    @server.tool()
+    def aura_learn(query: str = "", channel: str = "all", limit: int = 10) -> dict[str, Any]:
+        """Find unverified reference notes and exercises. Private inbox excluded."""
+        return call("learn", query=query, channel=channel, limit=limit, include_inbox=False)
+
     if not writable:
         return server
 
