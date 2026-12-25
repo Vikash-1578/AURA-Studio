@@ -64,3 +64,25 @@ python aura.py remember surat-01 project opening --rev 1 --retire --source "Draf
 Use memory.project.revision for this example, independent of current.revision. Reuse a key with a new note to replace its active value. Retirement hides a key while preserving history. Concurrent saves at an old revision fail. Notes are limited to 600 characters and sources to 200. Keep secrets out. Memory cannot change permissions, spending or publishing controls.
 
 Project notes travel with the project folder. Other scopes live in .aura-local/ at the repository root. Both locations are plaintext and Git-ignored. A fresh clone starts without them. Transfer both privately for continuity on a new computer. Anyone with local filesystem access can read them. Scopes filter retrieval and do not enforce access control.
+
+## Production planner
+
+Run `python aura.py plan ID` on any project. This offline planner includes the project brief and channel in a fixed workflow. It proposes the next ready task and lists prerequisites, assigned roles and blockers. The operator or a connected assistant performs the creative work. No model, renderer or publisher runs automatically.
+
+Research → script → storyboard and voice. Storyboard unlocks assets. Assets and voice unlock scenes → mix → edit → QA → owner review. Roles can work independently, but saves must be serialised.
+
+Example for a new project at revision 0. Before finishing research, create and check a real sources.md inside projects/pilot.aura/. Substitute the latest project revision if other checkpoints exist.
+
+~~~sh
+python aura.py new pilot veriova "How night trains work"
+python aura.py plan pilot
+python aura.py task pilot research block --rev 0 --reason "Waiting for archival data"
+python aura.py task pilot research unblock --rev 1 --reason "Archive received"
+python aura.py task pilot research finish --rev 2 --evidence sources.md
+python aura.py resume pilot
+python aura.py task pilot research reopen --rev 3 --reason "Source corrected"
+~~~
+
+Each task update appends a project checkpoint. Freeform save records notes without completing a task. After the first workflow event, list and resume derive next actions from dependencies. Use plan for full details. Memory revisions remain independent.
+
+Finish records a SHA-256 digest of one nonempty project-relative file. Check the actual content yourself. The digest only checks that file, not references inside it, factual accuracy or owner approval. Reading an active plan rechecks evidence, which may take time for large files. Missing or changed evidence becomes stale. Restore the original or reopen the task to invalidate downstream progress. Independent branches and old files remain. Block, unblock and reopen require a reason. QA completion stops at review, even if a report claims approval.

@@ -16,6 +16,7 @@ class Studio(unittest.TestCase):
         self.path = Path(tmp.name) / "portable studio"
         self.path.mkdir()
         shutil.copy(ROOT / "aura.py", self.path)
+        shutil.copy(ROOT / "planner.py", self.path)
         shutil.copytree(ROOT / "channels", self.path / "channels")
 
     def cli(self, *args, fail=False):

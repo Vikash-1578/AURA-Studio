@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import planner
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
@@ -86,8 +87,15 @@ def state(key):
 
 def summary(key):
     base, history = state(key)
+    if any("workflow" in row for row in history):
+        return workflow_summary(planner.plan(project(key), base, history))
     return dict(id=key, channel=base["channel"], revision=len(history),
                 next=(history[-1] if history else base)["next"])
+
+
+def workflow_summary(plan):
+    return {field: plan[field] for field in
+            ("id", "channel", "revision", "status", "ready", "issues", "next")}
 
 
 def checkpoint(a):
@@ -205,6 +213,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
+    cmd.add_parser("plan").add_argument("id")
+    task = cmd.add_parser("task")
+    task.add_argument("id")
+    task.add_argument("task", choices=planner.STEPS)
+    task.add_argument("action", choices=("finish", "block", "unblock", "reopen"))
+    task.add_argument("--rev", type=int, required=True)
+    task.add_argument("--evidence", default="")
+    task.add_argument("--reason", default="")
     mem = cmd.add_parser("remember")
     mem.add_argument("id")
     mem.add_argument("scope", choices=SCOPES)
@@ -241,10 +257,19 @@ def main():
     if a.op == "save":
         return checkpoint(a)
     base, history = state(a.id)
+    if a.op == "task":
+        row, after = planner.transition(project(a.id), base, history, a)
+        row["at"] = now()
+        save(project(a.id) / "checkpoints" / f"{row['revision']:08}.json", row)
+        return workflow_summary(after)
+    if a.op == "plan":
+        return planner.plan(project(a.id), base, history)
     profile = read(ROOT / "channels" / (base["channel"] + ".json"))
     memory = {s: recall(memory_folder(s, a.id, base["channel"]), a.query) for s in SCOPES}
     current = dict(id=a.id, channel=base["channel"], revision=len(history),
                    next=(history[-1] if history else base)["next"])
+    if any("workflow" in row for row in history):
+        current = workflow_summary(planner.plan(project(a.id), base, history))
     return dict(current=current, initial=base, profile=profile, recent=history[-3:], memory=memory)
 
 
