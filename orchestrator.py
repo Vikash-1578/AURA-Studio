@@ -88,6 +88,16 @@ def execute(stage, data, prev, out):
         import creative
         lines = director.parse(prev["script"]/"script.json")
         board, voice, _ = director.plan(data["channel"], lines)
+        import direction
+        for cue,beat in zip(voice,beats,strict=True):
+            for key in ("delivery","pause_ms"):
+                if key in beat:
+                    cue[key] = beat[key]
+            for word,spoken in data.get("pronunciations",{}).items():
+                if not word.strip() or not isinstance(spoken,str) or not spoken.strip():
+                    raise ValueError("Invalid pronunciation entry")
+                cue["text"] = cue["text"].replace(word,spoken)
+        direction.validate(voice)
         creative.direct(board, beats)
         import field_media
         field_media.plan(board,beats)
@@ -117,7 +127,7 @@ def finish(stage, data, prev, out):
             origin = documentary.prepare(aura.ROOT/"inbox",out,layers)
         aura.save(out/"assets.json", dict(layers=layers, origin=origin))
     elif stage == "scenes":
-        lines = director.parse(prev["script"]/"script.json")
+        lines = [cue["text"].strip() for cue in aura.read(prev["storyboard"]/"voice.json")]
         board, _, score = director.plan(data["channel"], lines, takes)
         layers = aura.read(prev["assets"]/"assets.json")["layers"]
         ideas = aura.read(prev["storyboard"]/"board.json")

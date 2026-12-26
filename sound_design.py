@@ -98,7 +98,19 @@ def mix(spec, takes, dest, bed=None):
     fx = np.zeros((n,2))
     previous = 0
     timings = []
-    for i,(start,tempo) in enumerate(config["lines"],1):
+    if "directed" in config:
+        track = config["directed"]
+        x = read(Path(takes)/"directed.wav",61,1).ravel()
+        if any(tempo!=1 for _,tempo in config["lines"]) or np.max(abs(x))<.001:
+            raise ValueError("Silent directed audio or double tempo processing")
+        loc = region(track["offset"],len(x),n)
+        voice[loc] = x*.68/np.max(abs(x))
+        for (start,_),end in zip(config["lines"],track["ends"],strict=True):
+            if not previous<=start<end<=(loc.stop+1)/RATE:
+                raise ValueError("Invalid directed line range")
+            timings.append([start,end])
+            previous=end
+    for i,(start,tempo) in enumerate([] if "directed" in config else config["lines"],1):
         x = read(Path(takes)/f"line-{i:02}.wav",61,1,tempo).ravel()
         loc = region(start,len(x),n)
         if loc.start<previous or np.max(abs(x))<.001:
@@ -154,6 +166,7 @@ def mix(spec, takes, dest, bed=None):
             if w.getnframes()!=n:
                 raise ValueError("Mix duration changed")
         report = dict(seconds=n/RATE,lines=timings,master=stats,rate=RATE,
+                      dialogue_source="directed.wav" if "directed" in config else "raw lines",
                       max_duck_db=round(float(-20*np.log10(gain.min())),2))
         (out/"report.json").write_text(json.dumps(report,indent=2),encoding="utf8")
         out.rename(target)

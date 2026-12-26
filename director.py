@@ -99,13 +99,41 @@ def timings(takes, lines):
     return lengths
 
 
+def directed_track(takes, lines):
+    if takes is None:
+        return None
+    root = Path(takes)
+    info = json.loads((root/"timeline.json").read_text(encoding="utf8"))
+    path = root/"directed.wav"
+    if not path.exists() and not any("end_frame" in c for c in info["cues"]):
+        return None  # Legacy line-only session
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Missing or redirected directed.wav")
+    with wave.open(str(path),"rb") as w:
+        rate = w.getframerate()
+        if (rate!=info["rate"] or not 16000<=rate<=48000 or w.getnchannels()!=1
+                or w.getsampwidth()!=2 or w.getnframes()>60*rate):
+            raise ValueError("Invalid directed audio format or length")
+        cursor = 0
+        for c,line in zip(info["cues"],lines,strict=True):
+            if (c["text"].strip()!=line or c["start_frame"]!=cursor or
+                    not cursor<c["end_frame"]<=w.getnframes() or not 0<=c["pause_ms"]<=5000):
+                raise ValueError("Inconsistent directed cue timing")
+            cursor = c["end_frame"]+round(rate*c["pause_ms"]/1000)
+        if cursor!=w.getnframes() or len(w.readframes(cursor))!=2*cursor:
+            raise ValueError("Directed track length mismatch")
+    return info
+
+
 def plan(channel, lines, takes=None):
     if channel not in ("biz-blitz","veriova"):
         raise ValueError("Unknown channel")
     profile = json.loads((ROOT/"channels"/(channel+".json")).read_text(encoding="utf8"))
     doc = channel=="veriova"
     cursor, shots, voice, effects, quiet, starts = 0, [], [], [], [], []
-    for i,(line,length) in enumerate(zip(lines,timings(takes,lines))):
+    lengths = timings(takes,lines)
+    track = directed_track(takes,lines)
+    for i,(line,length) in enumerate(zip(lines,lengths)):
         ask = "?" in line or bool(re.search(r"क्यों|कैसे|\bwhy\b",line,re.I))
         last = i==len(lines)-1
         role = "hook" if i==0 else "finish" if last else "explain"
@@ -120,12 +148,26 @@ def plan(channel, lines, takes=None):
         delivery = "curious" if ask else "reveal" if last else "neutral"
         voice.append(dict(text=line,delivery=delivery,pause_ms=round(1000*(tail+(0 if last else lead))/FPS)))
         starts.append([round((cursor+lead)/FPS,5),1])
+        if track:
+            cue = track["cues"][i]
+            rate = track["rate"]
+            starts[-1][0] = lead/FPS + cue["start_frame"]/rate
+            voice[-1] = {k:cue[k] for k in ("text","delivery","pause_ms")}
+            stop = cue["end_frame"] + round(rate*cue["pause_ms"]/1000)
+            boundary = lead+math.ceil(stop*FPS/rate)
+            if not last:
+                boundary -= min(lead, (stop-cue["end_frame"])*FPS//rate)
+            frames = boundary-cursor
+            end = boundary/FPS
+            if frames<1:
+                raise ValueError("Directed shot shorter than one frame")
         effect = ("paper" if doc else "sweep") if i==0 else "impact" if last else "sweep" if doc else "paper"
         fx_time = round(begin,5)
         effects.append([effect,fx_time,.38 if effect!="impact" else .6,-18 if doc else -15,
                         0 if effect=="impact" else -.5,0 if effect=="impact" else .5])
         if ask and not last:
-            quiet.append([round(end-.38,5),.34])
+            if not track or cue["pause_ms"]>=650:
+                quiet.append([round(end-.38,5),.34])
         flags = [profile["review"]]
         if re.search(r"[0-9₹%]",line):
             flags.append("Verify value, unit, scope and arithmetic or label as illustrative.")
@@ -141,6 +183,15 @@ def plan(channel, lines, takes=None):
     if cursor>60*FPS:
         raise ValueError("Split into sections of at most 60 seconds for the sound engine")
     score = dict(seconds=round(cursor/FPS,6),lines=starts,effects=effects,quiet=quiet)
+    if track:
+        score["directed"] = dict(offset=starts[0][0],ends=[
+            starts[0][0]+c["end_frame"]/track["rate"] for c in track["cues"]])
+        score["seconds"] = max(score["seconds"],math.ceil(max(
+            start+duration for _,start,duration,*_ in effects)*FPS)/FPS)
+        cursor = round(score["seconds"]*FPS)
+        if cursor>60*FPS:
+            raise ValueError("Split the directed section at 60 seconds")
+        shots[-1]["end_frame"] = cursor
     board = dict(channel=channel,profile=profile,fps=FPS,frames=cursor,
                  timing="recorded" if takes else "estimated",shots=shots,
                  production=[dict(task=k,requires=d,owner=o,action=a) for k,(d,o,a) in STEPS.items()])
