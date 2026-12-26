@@ -1,0 +1,141 @@
+"""Local production from an operator-reviewed brief, with immutable stage evidence."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import aura
+import planner
+
+
+def run(key, spec, until="qa"):
+    root = aura.project(key)
+    raw = Path(spec).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    data = json.loads(raw.decode("utf-8-sig"))
+    base, history = aura.state(key)
+    if (base["channel"], base["brief"]) != (data["channel"], data["brief"]):
+        raise ValueError("Project and brief differ")
+    if data["engine"] not in ("kokoro", "voxcpm2") or until not in planner.STEPS:
+        raise ValueError("Unsupported engine or stop point")
+    outputs, executed = {}, []
+    for stage in planner.STEPS:
+        plan = planner.plan(root, base, history)
+        task = plan["tasks"][stage]
+        if plan["issues"]:
+            raise ValueError("Resolve planner issues: " + ", ".join(plan["issues"]))
+        if task["status"] == "done":
+            evidence = root / task["evidence"]
+            record = aura.read(evidence)
+            if record.get("spec") != digest or record.get("stage") != stage:
+                raise ValueError("Different production spec or manual task. Use a new project.")
+            folder = evidence.parent
+            if not record["files"] or inventory(root, folder) != record["files"]:
+                raise ValueError("Reopen changed stage: " + stage)
+        elif task["status"] == "ready":
+            folder = Path(tempfile.mkdtemp(prefix=stage+"-", dir=root))
+            try:
+                execute(stage, data, outputs, folder)
+                files = inventory(root, folder)
+                if not files:
+                    raise ValueError("No output")
+                evidence = folder / "evidence.json"
+                aura.save(evidence, dict(stage=stage, spec=digest, files=files))
+                args = SimpleNamespace(task=stage, action="finish", rev=len(history),
+                                       reason="Local preview", evidence=evidence.relative_to(root).as_posix())
+                row, plan = planner.transition(root, base, history, args)
+                row["at"] = aura.now()
+                aura.save(root/"checkpoints"/f"{row['revision']:08}.json", row)
+                history.append(row)
+                executed.append(stage)
+            except Exception as exc:
+                raise ValueError(f"{stage} failed. Check plan and retry. {exc}") from exc
+        else:
+            raise ValueError("Stage unavailable: " + stage)
+        outputs[stage] = folder
+        if stage == until:
+            break
+    return dict(id=key, executed=executed, revision=len(history), next=plan["next"],
+                preview=str(outputs["edit"]/"preview.mp4") if "edit" in outputs else None,
+                publish=False)
+
+
+def inventory(root, folder):
+    return {p.relative_to(folder).as_posix(): planner.fingerprint(root, p.relative_to(root).as_posix())
+            for p in folder.rglob("*") if p.is_file() and p != folder/"evidence.json"}
+
+
+def execute(stage, data, prev, out):
+    import director
+    beats = data["beats"]
+    if stage == "research":
+        if not isinstance(beats, list) or not 1 <= len(beats) <= 30:
+            raise ValueError("Expected 1–30 beats")
+        for beat in beats:
+            if not data["sources"].get(beat["source"], "").startswith("https://"):
+                raise ValueError("Missing source")
+        aura.save(out/"ledger.json", data)
+    elif stage == "script":
+        aura.save(out/"script.json", beats)
+        director.parse(out/"script.json")
+    elif stage == "storyboard":
+        import studies
+        lines = director.parse(prev["script"]/"script.json")
+        board, voice, _ = director.plan(data["channel"], lines)
+        for shot, beat in zip(board["shots"], beats):
+            visual = beat["visual"]
+            if visual not in studies.NAMES and visual not in ("eclipse","new-moon","tilt","miss","aligned"):
+                raise ValueError("Unknown visual")
+            for name in ("subject","title","action","view","camera","medium","asset","lighting","transition"):
+                shot.pop(name, None)
+            shot.update(visual=visual, source=beat["source"])
+        aura.save(out/"board.json", board)
+        aura.save(out/"voice.json", voice)
+    elif stage == "voice":
+        import direction
+        direction.render(data["engine"], prev["storyboard"]/"voice.json", out/"takes")
+    else:
+        finish(stage, data, prev, out)
+
+
+def finish(stage, data, prev, out):
+    import subprocess
+    import director
+    import production
+    import studies
+    import sound_design
+    import voice_edit
+    takes = prev["voice"]/"takes"
+    if stage == "assets":
+        layers = [dict(kind="study" if b["visual"] in studies.NAMES else "eclipse",
+                       preset=b["visual"]) for b in data["beats"]]
+        aura.save(out/"assets.json", dict(layers=layers, origin="AURA procedural illustrations"))
+    elif stage == "scenes":
+        lines = director.parse(prev["script"]/"script.json")
+        board, _, score = director.plan(data["channel"], lines, takes)
+        layers = aura.read(prev["assets"]/"assets.json")["layers"]
+        scenes = [dict(id=s["id"], frames=s["end_frame"]-s["start_frame"], layers=[layer])
+                  for s, layer in zip(board["shots"], layers, strict=True)]
+        aura.save(out/"timeline.json", dict(schema=1, fps=board["fps"], scenes=scenes))
+        aura.save(out/"sound.json", score)
+        production.render(out/"timeline.json", out/"silent.mp4")
+    elif stage == "mix":
+        sound_design.mix(prev["scenes"]/"sound.json", takes, out/"mix")
+    elif stage == "edit":
+        subprocess.run(["ffmpeg","-v","error","-n","-i",prev["scenes"]/"silent.mp4",
+                        "-i",prev["mix"]/"mix"/"master.wav","-map","0:v","-map","1:a",
+                        "-c:v","copy","-c:a","aac","-b:a","224k","-movflags","+faststart",
+                        out/"preview.mp4"], check=True)
+    elif stage == "qa":
+        clip = prev["edit"]/"preview.mp4"
+        streams = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams",
+                                                     "-of","json",clip]))["streams"]
+        video, audio = streams
+        expected = aura.read(prev["scenes"]/"sound.json")["seconds"]
+        stats = voice_edit.measure(clip)
+        if ((video["width"], video["height"], audio["sample_rate"]) != (720,1280,"48000")
+                or any(abs(float(s["duration"])-expected)>.05 for s in streams)
+                or abs(stats["lufs"]+16)>1 or stats["true_peak_dbtp"]>0):
+            raise ValueError("Preview failed technical checks")
+        aura.save(out/"review.json", dict(seconds=expected, audio=stats, publish=False,
+                  pending=["Watch visuals and listen to narration", "Confirm claims and rights"]))

@@ -329,7 +329,14 @@ def main():
             sub.add_argument("--rev", type=int, required=True)
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
+    produce = cmd.add_parser("produce")
+    produce.add_argument("id")
+    produce.add_argument("spec", type=Path)
+    produce.add_argument("--until", choices=planner.STEPS, default="qa")
     a = parser.parse_args()
+    if a.op == "produce":
+        import orchestrator
+        return orchestrator.run(a.id, a.spec, a.until)
     if a.op == "verify":
         import capabilities as registry
         if a.target != "all" and a.target not in registry.SUITES:

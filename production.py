@@ -50,7 +50,7 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse"):
                 raise ValueError("Unknown layer")
             if layer["kind"]=="editorial":
                 from editorial import validate
@@ -117,7 +117,10 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind=="rolling":
+        if kind=="eclipse":
+            from eclipse import frame as eclipse_frame
+            image = eclipse_frame(layer["preset"], f/max(1,shot["frames"]-1))
+        elif kind=="rolling":
             import rolling
             image = rolling.frame(f*30/spec["fps"],layer.get("angle",14))
         elif kind=="editorial":

@@ -20,6 +20,9 @@ def lesson_files(name):
 
 
 SUITES = {
+    "orchestrator": ("test_orchestrator", ("orchestrator.py","eclipse.py","examples/eclipse.json",
+                      "production.py","director.py","direction.py","sound_design.py","voice_edit.py",
+                      "voice.py","studies.py","night_art.py","motion.py","animation.py")),
     "experiment-lab": ("test_experiments", ("experiments.py","experiment_view.py","video_analysis.py",
                                           "research.py","examples/cut-experiment.json")),
     "research": ("test_research", ("research.py","research_view.py","video_analysis.py","academy.py","learning.py")),

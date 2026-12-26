@@ -3,6 +3,24 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
+## Master Orchestrator • local preview
+
+Start with a reviewed JSON brief. Match its channel and brief exactly when creating the project. Use the Python environment with the render and voice dependencies, cached Kokoro Hindi model, FFmpeg and FFprobe.
+
+```sh
+python aura.py new eclipse-demo veriova "Why not every new moon?"
+python aura.py plan eclipse-demo
+python aura.py produce eclipse-demo examples/eclipse.json --until voice
+python aura.py resume eclipse-demo
+python aura.py produce eclipse-demo examples/eclipse.json
+```
+
+Omit the stop point for a single run. The nine planner stages save a source ledger, validate the supplied narration, plan shots, generate voice takes, register procedural art, render against recorded durations, mix effects and speech, mux a portrait MP4 and check timing, dimensions, loudness and peak. The final mix uses numbered raw takes, not the processed combined voice file. The CLI prints the local preview path. Review the video and rights before use. No upload or publication occurs.
+
+The example draws on NASA's [eclipse FAQ](https://science.nasa.gov/eclipses/faq/) and [eclipse geometry](https://science.nasa.gov/eclipses/geometry/). Diagrams exaggerate angles and distances. Operators provide reviewed lines and source links. The offline ledger checks mappings without fetching pages or verifying claims. Choose a visual from eclipse, new-moon, tilt, miss, aligned or the keys in studies.NAMES. Use kokoro or voxcpm2 with its own local dependencies. Only Kokoro has been exercised end to end on this example.
+
+Retry the same command after fixing a failure. Completed stages are reused after checking the brief and artifact hashes. New attempts preserve earlier folders. Keep notes outside stage folders. If evidence changes, inspect the plan and reopen the affected task using its current revision. For a changed brief or an unrelated manual project, use a fresh ID. Code or model changes alone do not invalidate cached work. Automated tests use stand-ins for the full nine-stage handoff and exercise the real planning and diagram code separately.
+
 ## Start here
 
 Folder ko apne AI assistant mein kholo. Use bolo **“AGENTS.md padho, doctor chalao, aur active projects dikhao. Agar koi project nahi hai toh mere brief ka wait karo.”** A file-capable client needs local command access. No API keys, account connections or package installs are required by this CLI.
@@ -142,7 +160,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-four core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-five core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 

@@ -1,0 +1,16 @@
+{
+  "channel": "veriova",
+  "brief": "Why not every new moon?",
+  "engine": "kokoro",
+  "sources": {
+    "tilt": "https://science.nasa.gov/eclipses/faq/",
+    "shadow": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  "beats": [
+    {"text":"हर अमावस्या पर सूर्य ग्रहण क्यों नहीं होता?", "source":"tilt", "visual":"eclipse"},
+    {"text":"अमावस्या पर चाँद, सूरज और धरती के बीच आता है।", "source":"shadow", "visual":"new-moon"},
+    {"text":"लेकिन चाँद की कक्षा थोड़ी झुकी हुई है।", "source":"tilt", "visual":"tilt"},
+    {"text":"इसलिए उसकी परछाई अक्सर धरती के ऊपर या नीचे से निकल जाती है।", "source":"tilt", "visual":"miss"},
+    {"text":"जब ये परछाई धरती पर पड़ती है, तभी वहाँ सूर्य ग्रहण दिखाई देता है।", "source":"shadow", "visual":"aligned"}
+  ]
+}
