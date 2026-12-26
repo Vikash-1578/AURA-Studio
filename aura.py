@@ -371,6 +371,9 @@ def main():
             sub.add_argument("--rev", type=int, required=True)
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
+    if (ROOT/"studio_tools.py").is_file():
+        import studio_tools
+        studio_tools.register(cmd.add_parser("tools"))
     story = cmd.add_parser("story")
     story.add_argument("topic")
     story.add_argument("folder", type=Path)
@@ -402,6 +405,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op=="tools":
+        import studio_tools
+        return studio_tools.run(a)
     if a.op=="experiment":
         import experiments
         return experiments.run(ROOT,a.manifest,a.folder,a.register)

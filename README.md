@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[External tool setup, tested examples and licence ledger](toolbridge/README.md)
+
 [Production plan and next listening test](PRODUCTION_PLAN.md)
 **Personal production workspace | Local CLI | ₹0 additional spend by default**
 

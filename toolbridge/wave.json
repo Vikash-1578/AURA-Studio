@@ -1,0 +1,1 @@
+{"skeleton":{"spine":"4.2.00"},"bones":[{"name":"root"},{"name":"arm","parent":"root","x":50,"y":20,"length":60,"rotation":20},{"name":"hand","parent":"arm","x":60,"length":48,"rotation":40}],"slots":[],"skins":[],"animations":{"wave":{"bones":{"hand":{"rotate":[{"time":0,"value":0},{"time":0.5,"value":45},{"time":1,"value":0}]}}}}}
