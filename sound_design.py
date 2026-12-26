@@ -98,6 +98,9 @@ def mix(spec, takes, dest, bed=None):
     fx = np.zeros((n,2))
     previous = 0
     timings = []
+    if "directed" not in config and (Path(takes)/"directed.wav").is_file():
+        # A recorded directed take must never be silently replaced by flat raw lines.
+        raise ValueError("Directed narration present. Re-plan the score against these takes.")
     if "directed" in config:
         track = config["directed"]
         x = read(Path(takes)/"directed.wav",61,1).ravel()

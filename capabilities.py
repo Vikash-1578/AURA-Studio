@@ -60,6 +60,8 @@ SUITES = {
                                        "night_art.py", "lunar_art.py", "examples/motion-atlas.json", "examples/atlas-sound.json")),
     "creative-director": ("test_director", ("director.py", "board_view.py", "planner.py", "channels/veriova.json", "channels/biz-blitz.json", "examples/margin.txt", "examples/moon-hindi.json")),
     "sound-design": ("test_sound_design", ("sound_design.py", "voice_edit.py", "examples/moon-sound.json", "examples/moon-hindi.json")),
+    "voice-signal": ("test_voice_signal", ("direction.py", "director.py", "sound_design.py",
+                     "voice_edit.py", "voice.py", "orchestrator.py")),
     "voice-quality": ("test_voice_qa", ("voice_qa.py", "voice.py", "direction.py", "voice_edit.py")),
     "voice-direction": ("test_direction", ("voice.py", "voice_edit.py", "direction.py", "examples/direction.json")),
     "voice-engineering": ("test_voice_edit", ("voice_edit.py",)),
