@@ -52,8 +52,11 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field","plate","map","scrim"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field","plate","map","scrim","paper","cutout","newsprint"):
                 raise ValueError("Unknown layer")
+            if layer["kind"] in ("paper","cutout","newsprint"):
+                import collage
+                collage.frame(layer["kind"],layer,0,path.resolve().parent)
             if layer["kind"]=="map":
                 import mapping
                 mapping.validate(layer)
@@ -159,6 +162,9 @@ def compose(spec, frame, folder):
                 cover = max(720/image.width,1280/image.height)
                 image = image.resize((round(image.width*cover),round(image.height*cover)),
                                      Image.Resampling.LANCZOS)
+        elif kind in ("paper","cutout","newsprint"):
+            import collage
+            image = collage.frame(kind,layer,f/max(1,shot["frames"]-1),folder)
         elif kind=="scrim":
             image = motion.scrim(round(layer.get("width",720)),round(layer.get("height",180)),
                                  tuple(layer.get("color",(6,10,20))),layer.get("strength",.72),

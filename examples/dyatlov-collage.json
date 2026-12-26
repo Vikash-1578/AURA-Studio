@@ -1,0 +1,204 @@
+{
+  "id": "dyatlov-collage",
+  "title": "The tent",
+  "note": "Veriova paper collage. The print holds our own reconstruction and says so.",
+  "shots": [
+    {
+      "id": "S1",
+      "subject": "tent",
+      "seconds": 4.0,
+      "framing": "wide",
+      "move": "push-in",
+      "strength": "normal",
+      "background": "#0d0c0f",
+      "grain": 7,
+      "layers": [
+        {
+          "kind": "newsprint",
+          "x": 470,
+          "y": 430,
+          "scale": 1.0,
+          "depth": 0.18,
+          "width": 430,
+          "height": 620,
+          "kicker": "URALSKIY RABOCHIY  ·  1959",
+          "headline": "NINE DID NOT COME BACK",
+          "columns": 2,
+          "seed": 11
+        },
+        {
+          "kind": "paper",
+          "x": 320,
+          "y": 700,
+          "scale": 1.0,
+          "depth": 0.9,
+          "width": 430,
+          "height": 560,
+          "sequence": "slope",
+          "tilt": -3.2,
+          "seed": 4,
+          "caption": "KHOLAT SYAKHL  ·  SLOPE 1079",
+          "stamp": "AURA RECONSTRUCTION"
+        },
+        {
+          "kind": "snow",
+          "count": 70
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 260,
+          "x": 360,
+          "y": 1150,
+          "strength": 0.96,
+          "feather": 0.6,
+          "depth": 0.03
+        },
+        {
+          "kind": "text",
+          "text": "The tent",
+          "size": 68,
+          "font": "serif",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 1136
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "subject": "route",
+      "seconds": 3.8,
+      "framing": "medium-low",
+      "move": "track-right",
+      "strength": "gentle",
+      "background": "#0b0a0d",
+      "tear_in": 9,
+      "grain": 6,
+      "layers": [
+        {
+          "kind": "newsprint",
+          "x": 236,
+          "y": 330,
+          "scale": 1.0,
+          "depth": 0.2,
+          "width": 400,
+          "height": 430,
+          "kicker": "SEARCH PARTY",
+          "headline": "TWENTY SIX DAYS",
+          "columns": 1,
+          "seed": 21
+        },
+        {
+          "kind": "paper",
+          "x": 440,
+          "y": 742,
+          "scale": 1.0,
+          "depth": 0.85,
+          "width": 460,
+          "height": 460,
+          "sequence": "mapgraphic",
+          "tilt": 2.2,
+          "seed": 8,
+          "age": false,
+          "caption": "61.76 N  59.45 E  ·  PUBLISHED",
+          "stamp": ""
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 210,
+          "x": 360,
+          "y": 1156,
+          "strength": 0.96,
+          "feather": 0.6,
+          "depth": 0.03
+        },
+        {
+          "kind": "text",
+          "text": "TWENTY SIX DAYS OF SEARCHING",
+          "size": 31,
+          "font": "mono",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 1150
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "subject": "cut",
+      "seconds": 3.8,
+      "framing": "detail",
+      "move": "pull-back",
+      "strength": "normal",
+      "background": "#0a0a0c",
+      "tear_in": 8,
+      "grain": 7,
+      "layers": [
+        {
+          "kind": "cutout",
+          "x": 360,
+          "y": 760,
+          "scale": 1.0,
+          "depth": 0.95,
+          "width": 400,
+          "height": 480,
+          "sequence": "slope",
+          "shape": "torn",
+          "outline": "#c0462c",
+          "outline_width": 0,
+          "seed": 6,
+          "bite": 12,
+          "highlight": [
+            206,
+            202,
+            194
+          ],
+          "shadow": [
+            14,
+            16,
+            20
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "———",
+          "size": 28,
+          "font": "mono",
+          "color": "#c0462c",
+          "depth": 0.0,
+          "y": 444
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 300,
+          "x": 360,
+          "y": 300,
+          "strength": 0.97,
+          "feather": 0.6,
+          "depth": 0.03
+        },
+        {
+          "kind": "text",
+          "text": "Cut from the inside",
+          "size": 58,
+          "font": "serif",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 306
+        },
+        {
+          "kind": "text",
+          "text": "1959 INQUIRY",
+          "size": 30,
+          "font": "mono",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 398
+        }
+      ]
+    }
+  ]
+}

@@ -222,6 +222,25 @@ def _typography(spec, sheets=None):
                               "pass" if size/1280 >= MIN_TEXT_HEIGHT else "review",
                               round(size/1280, 4), MIN_TEXT_HEIGHT,
                               "cap height against frame height at phone size"))
+            # Does the line actually fit the frame? The owner caught a clipped label
+            # that every other check passed.
+            try:
+                import night_art
+                drawn = night_art.art("text", scene.get("look", "night"), layer["text"],
+                                      int(layer.get("size", 48)), layer.get("color", "#fff3d5"),
+                                      layer.get("font", "bold"),
+                                      round(float(layer.get("tracking", 0) or 0)))
+                scale = layer.get("scale", 1)
+                scale = scale[0][1] if isinstance(scale, list) else float(scale)
+                span = drawn.width*scale
+                centre = layer.get("x", 360)
+                centre = centre[0][1] if isinstance(centre, list) else float(centre)
+                margin = min(centre-span/2, 720-(centre+span/2))
+                rows.append(check(f"type-fits:{scene['id']}", MEASURED,
+                                  "pass" if margin >= 0 else "fail", round(margin, 1), 0,
+                                  "the line is wider than the frame and is being cut"))
+            except (OSError, ValueError, KeyError):
+                pass
             ratio = contrast_ratio(_rgb(layer.get("color", "#fff3d5")), behind)
             rows.append(check(f"type-contrast:{scene['id']}", MEASURED,
                               "pass" if ratio >= MIN_TEXT_CONTRAST else "review",
