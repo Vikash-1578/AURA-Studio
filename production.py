@@ -65,6 +65,8 @@ def load(path):
                 plates.listing(str(plates.folder_for(path.resolve().parent,layer["sequence"])))
             if layer["kind"]=="bench":
                 from creative import BENCH
+                if layer.get("finish","toon") not in ("toon","studio"):
+                    raise ValueError("Invalid workbench finish")
                 if layer["preset"] not in BENCH or layer["channel"] not in ("veriova","biz-blitz"):
                     raise ValueError("Invalid workbench shot")
             if layer["kind"]=="field":

@@ -19,6 +19,7 @@ uniform mat4 sun;
 uniform sampler2DShadow depthmap;
 uniform vec3 eye;
 uniform float heat,flow,time;
+uniform bool studio;
 layout(location=0) out vec4 rgb;
 layout(location=1) out vec4 geo;
 float grid(vec2 q,float thickness){
@@ -49,6 +50,32 @@ void main(){
     vec3 result=c*light+rim*.085+step(.64,spec)*shade*(g>0?.19:.04);
     if(shade<.55)result*=.965+.035*sin((gl_FragCoord.x+gl_FragCoord.y)*1.05);
     if(m==4)result+=vec3(.25,.33,.38)*smoothstep(.28,.7,sin(7.*p.x+3.*p.y-time*3.));
+    if(studio){
+        vec3 R = reflect(-V,N);
+        float metal = (g==2 || g==3 || m==5 || g>=8 || m==4) ? 1. : .08;
+        float gloss = (g==6 || g==7) ? .42 : metal;
+        float panel = exp(-34.*pow(abs(R.x+.29*R.y-.22),2.))
+                    + .54*exp(-70.*pow(abs(R.x+.29*R.y+.53),2.));
+        float band = .5+.5*cos(9.*R.z+2.*R.x);
+        float grain = fract(sin(dot(floor(p.xy*vec2(31.,520.)),vec2(35.7,73.2)))*1347.);
+        vec3 base = c;
+        if(m==1) base = mix(vec3(.23,.38,.48),c,.59);
+        if(m==4) base = vec3(.13,.29,.36);
+        if(g==2 || g==3) base = vec3(.88,.44,.22);
+        if(g==5 && c.r>.89) base=vec3(.83,.86,.9);
+        if(g==0 && m==2) base*=.84+.06*sin(p.y*82.+3.*sin(p.x+p.y));
+        float key = .35+.63*d*shade+.13*max(N.z,0.);
+        vec3 bounce = vec3(.02,.055,.10)*(1.-shade);
+        vec3 diffuse = base*(vec3(key)+bounce);
+        vec3 env = vec3(.26,.42,.58)+.43*band+panel*vec3(.78,.83,.96);
+        vec3 shine = mix(vec3(1.),base,.74*metal);
+        result = mix(diffuse,base*env,.59*metal);
+        result += shine*(panel*(.055+.31*gloss)+rim*.23+spec*.14)*(.4+.6*shade);
+        result *= 1.+(grain-.5)*(.028+.068*metal);
+        if(m==4) result+=vec3(.14,.27,.35)*panel;
+        if(g==0 && m==1) result*=1.-.22*exp(-4.*length(max(abs(p.xy)-vec2(2.60,1.18),0.)));
+        if(g==0 && m!=1)result*=.88;
+    }
     if(m==4 || g==2 || g==3 || m==5){
         float wave=1.-smoothstep(heat-.3,heat+.16,abs(p.x));
         if(g==2) wave*=1.-smoothstep(.56,.84,p.z);
@@ -72,6 +99,8 @@ void main(){
 """
 INK = """#version 330
 uniform sampler2D colorTex,normalTex;
+uniform bool studio;
+uniform float focus;
 in vec2 uv;
 out vec4 result;
 void main(){
@@ -83,7 +112,23 @@ void main(){
         vec4 b=texture(normalTex,uv+delta/vec2(textureSize(normalTex,0)));
         edge=max(edge,max(smoothstep(.042,.125,abs(a.w-b.w)),.72*smoothstep(.15,.76,1.-dot(a.xyz,b.xyz))));
     }
-    if(a.w>0.)c=mix(c,vec3(.045,.065,.11),.89*edge);
+    if(studio){
+        vec2 pixel = 1./vec2(textureSize(normalTex,0));
+        float radius = 9.*smoothstep(1.35,4.6,a.w-focus);
+        vec3 blur = c;
+        float occlusion = 0.;
+        for(int i=0;i<20;i++){
+            float angle = float(i)*2.399963;
+            vec2 ray=vec2(cos(angle),sin(angle))*sqrt((float(i)+.5)/20.)*pixel;
+            float gap = a.w-texture(normalTex,uv+ray*19.).w;
+            occlusion+=smoothstep(.025,.16,gap)*(1.-smoothstep(.18,.82,gap));
+            if(radius>.4) blur+=texture(colorTex,uv+ray*radius).rgb;
+        }
+        if(radius>.4)c=blur/21.;
+        c*=1.-.034*occlusion;
+        c=mix(c,vec3(.033,.047,.069),.20*edge*(1.-radius/9.));
+        c=clamp((c-.41)*1.08+.41,0.,1.);
+    }else if(a.w>0.)c=mix(c,vec3(.045,.065,.11),.89*edge);
     float vignette=1.-.44*dot(uv-.5,uv-.5);
     c*=vignette*(1.-.77*smoothstep(.707,.965,uv.y));
     result=vec4(c,1);

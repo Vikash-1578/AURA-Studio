@@ -94,7 +94,7 @@ def write(data, review):
         result.append(dict(text=text, claim_id=c["id"], source=c["citations"][0]["source"],
                            citations=[r["url"] for r in c["citations"]],
                            delivery=c.get("delivery", mode), pause_ms=c.get("pause_ms", gap),
-                           **{k:c[k] for k in ("visual", "media", "look", "captions") if k in c}))
+                           **{k:c[k] for k in ("visual", "media", "look", "captions", "finish") if k in c}))
     return result
 
 
@@ -107,6 +107,10 @@ def save_script(out, beats, board, voice, profile, engine):
         if beat.get("look", "original") not in LOOKS:
             raise ValueError("Unknown look")
         shot["look"] = beat.get("look", "original")
+        if "finish" in beat:
+            if shot["medium"] != "bench" or beat["finish"] not in ("toon","studio"):
+                raise ValueError("Use toon or studio finish on a workbench shot")
+            shot["finish"] = beat["finish"]
         if "captions" in beat:
             groups = beat["captions"]
             if (shot["medium"] != "bench" or not isinstance(groups,list) or not 1 <= len(groups) <= 24

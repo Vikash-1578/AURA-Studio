@@ -140,6 +140,7 @@ def timeline(board, timed, layers):
             pause = round(idea.get("pause_ms",0)*timed["fps"]/1000)
             next_lead = (8 if board["channel"]=="veriova" else 5) if len(scenes)+1<len(layers) else 0
             art = dict(art, text=idea["text"], captions=idea.get("captions",[]),
+                       finish=idea.get("finish","toon"),
                        tail=max(0,pause-next_lead),
                        lead=round(shot["voice_start"]*timed["fps"])-shot["start_frame"])
         scenes.append(dict(id=shot["id"], frames=frames, layers=[art], treatment=idea.get("look","original"),

@@ -16,6 +16,43 @@ import workbench
 
 
 class Workbench(unittest.TestCase):
+    def test_product_contract(self):
+        from render_product import describe
+        scene = dict(frames=120,layers=[dict(kind="bench",preset="gpu-open")])
+        spec = dict(fps=30,scenes=[scene])
+        self.assertEqual(describe(spec,10)["shots"],[dict(name="gpu-open",frames=120)])
+        for bad in (0,257):
+            with self.assertRaises(ValueError):
+                describe(spec,bad)
+        scene["camera"] = {"zoom":1.2}
+        with self.assertRaises(ValueError):
+            describe(spec,10)
+
+    def test_studio_details(self):
+        detailed = bench_mesh.build(studio=True)
+        original = bench_mesh.build()
+        self.assertGreater(len(detailed),len(original))
+        self.assertTrue(np.isfinite(detailed).all())
+        np.testing.assert_allclose(np.linalg.norm(detailed[:,3:6],axis=1),1,atol=.0001)
+        for joint in (1,6,7):
+            self.assertGreater(sum(detailed[:,9]==joint),sum(original[:,9]==joint))
+
+    def test_finish_handoff(self):
+        folder = aura.ROOT/"examples/desk"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(aura,"PROJECTS",Path(tmp).resolve()):
+            spec = Path(tmp)/"studio.json"
+            data = aura.read(folder/"gpu.json")
+            data["claims"][0]["finish"] = "studio"
+            for name in data["snapshots"].values():
+                (Path(tmp)/name).write_bytes((folder/name).read_bytes())
+            aura.save(spec,data)
+            aura.create(SimpleNamespace(id="studio",**data))
+            result = orchestrator.run("studio",spec,"storyboard",folder/"gpu-review.json")
+            board = aura.read(Path(result["artifacts"]["storyboard"])/"board.json")
+            layers = [creative.layer(s["visual"],board["channel"]) for s in board["shots"]]
+            scenes = creative.timeline(board,board,layers)["scenes"]
+            self.assertEqual([s["layers"][0]["finish"] for s in scenes],["studio","toon","toon","toon"])
+
     def test_rig(self):
         v = bench_mesh.build()
         self.assertEqual(v.shape[1],11)

@@ -51,7 +51,7 @@ class Mesh:
                           [end+r*p,end+r*q,end],c)
 
 
-def build():
+def build(studio=False):
     m = Mesh()
     box,tube = m.box,m.tube
     ink, steel, white, copper = "253345","aabbd0","f5f4eb","ef8a43"
@@ -81,6 +81,20 @@ def build():
         tube((x-.92,y-.38,.11),(x,y,.11),.11,["ed613e",ink,"348395"][j])
     for x,y in [(3.25,-1.6),(3.5,-1.32),(-3.32,-1.76),(-3.8,-1.5),(2.95,1.66)]:
         tube((x,y,0),(x,y,.09),.14,steel,6,.067)
+    if studio:
+        # Gold plated vias, solder pads and ceramic bypass capacitors.
+        m.group = 1
+        for s in (-1,1):
+            for i in range(17):
+                y = -.94 + i*.115
+                x = s*(.854+.037*(i%3))
+                tube((x,y,.254),(x,y,.264),.022,"cfad61",10,.011)
+                box(s*1.037,y,.279,.112,.052,.048,"c49568",.009)
+                for side in (-1,1):
+                    box(s*1.037+side*.055,y,.279,.024,.054,.051,steel)
+            for j in range(19):
+                x = (j-9)*.073
+                box(x,s*.632,.361,.051,.068,.024,"c4a26b")
     # PCB, traces, PCI edge contacts, power connector, die and memory.
     m.group = 1
     box(0,0,.16,5.34,2.46,.115,"183840",.1)
@@ -146,6 +160,24 @@ def build():
         for j in range(11):
             a = tau*j/11
             path = [(.22,-.096),(.63,-.19),(.96,-.083),(.98,.164),(.8,.122),(.54,.046),(.22,.082)]
+            if studio:
+                # Swept, twisted fan blades with a rounded leading edge.
+                def blade(u,v,h):
+                    r = .25+.747*u
+                    offset = .10*u*u-.12*u+v*(.085+.105*u)
+                    z = 1.231+v*(.062+.027*u)+.029*(1-v*v)+h
+                    return (x+r*cos(a)-offset*sin(a),r*sin(a)+offset*cos(a),z)
+                for k in range(8):
+                    for side in (0,-.028):
+                        left,right = k*.25-1,k*.25-.75
+                        m.face([blade(0,left,side),blade(1,left,side),blade(1,right,side),
+                                blade(0,right,side)],"273749")
+                    for r in (0,1):
+                        m.face([blade(r,left,0),blade(r,right,0),blade(r,right,-.028),
+                                blade(r,left,-.028)],"17202e")
+                for v in (-1,1):
+                    m.face([blade(0,v,0),blade(1,v,0),blade(1,v,-.028),blade(0,v,-.028)],steel)
+                continue
             m.prism([(x+u*cos(a)-v*sin(a),u*sin(a)+v*cos(a)) for u,v in path],1.237,.073,
                     "334154" if j%2 else "3e4e61")
         tube((x,0,1.155),(x,0,1.351),.327,ink,36)
