@@ -1,0 +1,1 @@
+Run python -m unittest test_visual_lab -v from the checkout. For the local four-clip timing comparison run python skills/visual-lab/scripts/benchmark.py with the authorized fixtures listed in examples/cut-experiment.json. Positive errors mean late detection. The tolerance is 125 ms.

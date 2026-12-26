@@ -3,6 +3,20 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
+## Visual Intelligence Lab
+
+Install requirements-lab.txt in the Python environment running AURA. Put an authorized clip in inbox/ and keep FFmpeg and FFprobe on PATH. Run with a new output directory.
+
+```sh
+python aura.py visual-lab clip.mp4 renders/study --seconds 30
+python aura.py render renders/study/recipe.json renders/replay.mp4
+python aura.py verify visual-lab
+```
+
+The lab inspects the first 30 seconds by default, up to 40 seconds or 1,200 decoded frames, whichever comes first. It uses encoded orientation, native presentation timestamps and a 224-pixel long edge. The default target favors active shots. Use --shot 2 to select the second detected shot. Open index.html locally with its adjacent files. Reference thumbnails stay in the report directory. Keep them private. The report.json file includes per-frame change and apparent motion, estimated cuts, a midpoint palette, possible text locations and audio onsets.
+
+The lab renders two original silent orbit animations using the shot's dominant color, a possible heading position and duration bounded to 1.5–4 seconds. It remeasures both MP4s and saves the closer motion intensity as recipe.json. The recipe contains no source imagery or sound. This comparison does not measure artistic quality. See [the reusable skill](skills/visual-lab/SKILL.md) for interpretation and [local benchmark results](skills/visual-lab/benchmarks/local.json). The same four clips informed detector tuning. Accuracy on new footage is unknown.
+
 ## Creative Director • offline shot selection
 
 Use one beat per line, a JSON array of beats, or a matching production brief. Give each run a fresh output directory.
@@ -178,7 +192,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-six core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-seven core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 

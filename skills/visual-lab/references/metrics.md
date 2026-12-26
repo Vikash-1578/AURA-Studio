@@ -1,0 +1,3 @@
+The motion metric sums mean absolute RGB differences divided by 255 over a shot and divides by seconds. It measures visible change from motion, lighting, edits and encoding. Frame rate, dimensions and compression affect comparisons. A smaller gap only describes this metric.
+
+Frame coordinates are fractions of the encoded picture, before orientation metadata. Text candidates are edge groups in the midpoint frame, stored as left, top, width and height. The detector cannot read words or identify fonts. Apparent motion follows tracked features in screen coordinates and may be caused by a subject instead of a camera. Audio accents are fast RMS rises in 20 ms windows, including speech. No audio is carried into practice shots.

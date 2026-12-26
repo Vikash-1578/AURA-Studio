@@ -20,6 +20,10 @@ def lesson_files(name):
 
 
 SUITES = {
+    "visual-lab": ("test_visual_lab", ("visual_lab.py","lab_run.py","orbit_study.py","video_analysis.py",
+                   "production.py","night_art.py","animation.py","motion.py","requirements-lab.txt",
+                   "skills/visual-lab/SKILL.md","skills/visual-lab/skill.json",
+                   "skills/visual-lab/examples/scene.json","skills/visual-lab/scripts/benchmark.py")),
     "shot-direction": ("test_creative", ("creative.py","motifs.py","director.py","production.py",
                           "orchestrator.py","eclipse.py","studies.py","night_art.py","motion.py",
                           "animation.py","examples/biz-direction.txt","examples/eclipse.json")),

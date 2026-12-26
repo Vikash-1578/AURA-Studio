@@ -220,6 +220,11 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    visual = cmd.add_parser("visual-lab")
+    visual.add_argument("name")
+    visual.add_argument("folder")
+    visual.add_argument("--seconds", type=int, default=30)
+    visual.add_argument("--shot", type=int)
     lab = cmd.add_parser("experiment")
     lab.add_argument("manifest")
     lab.add_argument("folder")
@@ -365,6 +370,9 @@ def dispatch(a):
         if a.op=="train":
             return academy.train(ROOT,a.source,a.recipe,a.folder,a.register)
         return academy.curriculum(ROOT,skills(""),a.channel)
+    if a.op == "visual-lab":
+        import lab_run
+        return lab_run.run(ROOT,a.name,a.folder,a.seconds,a.shot)
     if a.op == "direct":
         import creative
         return creative.create(a.channel, a.script, a.folder, a.takes)

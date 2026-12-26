@@ -1,0 +1,1 @@
+If the scene count looks wrong, inspect the frame changes around the expected boundary. Slow dissolves may be missed. Flashes and fast pans can produce extra boundaries. Select another measured shot or provide a trimmed local clip. A silent reference should have an empty accents list.

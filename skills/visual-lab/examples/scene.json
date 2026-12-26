@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "orbit",
+      "frames": 107,
+      "layers": [
+        {
+          "kind": "orbit-study",
+          "pace": "glide",
+          "base": "#13172e",
+          "top": 200
+        }
+      ]
+    }
+  ]
+}
