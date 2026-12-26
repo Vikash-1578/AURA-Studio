@@ -232,6 +232,12 @@ def main():
     lab.add_argument("manifest")
     lab.add_argument("folder")
     lab.add_argument("--register", action="store_true")
+    topic = cmd.add_parser("topic")
+    topic.add_argument("query")
+    topic.add_argument("folder")
+    topic.add_argument("--online",action="store_true")
+    topic.add_argument("--notes")
+    topic.add_argument("--channel",choices=CHANNELS,default="veriova")
     research = cmd.add_parser("research")
     research.add_argument("query")
     research.add_argument("folder")
@@ -362,6 +368,9 @@ def dispatch(a):
     if a.op=="experiment":
         import experiments
         return experiments.run(ROOT,a.manifest,a.folder,a.register)
+    if a.op=="topic":
+        import topic_lab
+        return topic_lab.run(a.query,a.folder,a.online,a.notes,a.channel)
     if a.op=="research":
         import research
         return research.research(ROOT,a.query,a.folder,a.online,a.docs,a.source,a.video,

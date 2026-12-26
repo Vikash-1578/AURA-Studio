@@ -3,6 +3,19 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
+[Roadmap progress and evidence](PROGRESS.md)
+
+## Topic research • review draft
+
+```sh
+python aura.py topic "Apollo 11" renders/notes --notes examples/apollo-notes.json
+python aura.py topic "Apollo 11" renders/discovery --online --notes examples/apollo-notes.json
+```
+
+Use a fresh destination. The optional online mode sends only the public query to the NASA Image and Video Library, Wikipedia, OpenAlex and Crossref. Search results are unreviewed leads. Provider outages are recorded in ledger.json. No media is downloaded. Offline notes supply the excerpts, publisher labels, event phrases, expected year and proposed narration. The comparison checks phrase presence and four-digit years. It ignores identical excerpts and duplicate page URLs when counting publisher labels. Different labels do not prove source independence. The checker cannot interpret negation or verify that a sentence describes the right event.
+
+Every claim needs at least two matching publisher labels and no conflicting years to create review-draft.json. The production command rejects a draft marked review_required. Check the original passages, date, publisher identity and narration before preparing a separate reviewed brief. Do not treat the discovery results or candidate status as release approval.
+
 ## Cinematic Documentary Engine • Veriova
 
 The Apollo 11 example combines a graded crop and full archival photograph, an orthographic landing map and two original Blender reconstructions. The archive desk uses a volumetric spotlight and shallow depth of field. The lunar shot uses low-angle sunlight without fog. Its terrain and tread relief are illustrative. Both CGI shots are labeled. Sound cues are editorial effects.
@@ -225,7 +238,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-nine core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The thirty core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 

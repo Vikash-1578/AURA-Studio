@@ -20,6 +20,7 @@ def lesson_files(name):
 
 
 SUITES = {
+    "topic-research": ("test_topic_lab", ("topic_lab.py","research.py","orchestrator.py","examples/apollo-notes.json")),
     "documentary": ("test_documentary", ("documentary.py","doc_art.py","apollo_scene.py",
                     "creative.py","director.py","production.py","orchestrator.py","sound_design.py",
                     "motion.py","night_art.py","voice.py","direction.py","examples/footprint.json",

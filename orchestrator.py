@@ -13,6 +13,8 @@ def run(key, spec, until="qa"):
     raw = Path(spec).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     data = json.loads(raw.decode("utf-8-sig"))
+    if data.get("review_required"):
+        raise ValueError("Review the research ledger and narration before production")
     base, history = aura.state(key)
     if (base["channel"], base["brief"]) != (data["channel"], data["brief"]):
         raise ValueError("Project and brief differ")

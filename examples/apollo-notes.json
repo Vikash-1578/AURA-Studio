@@ -1,0 +1,15 @@
+{
+  "topic": "Apollo 11",
+  "claims": [
+    {"terms": ["launched", "Cape Kennedy", "July 16"], "year": 1969,
+     "narration": "सोलह जुलाई, उन्नीस सौ उनहत्तर को अपोलो ग्यारह ने केप केनेडी से उड़ान भरी।"}
+  ],
+  "records": [
+    {"publisher":"NASA","locator":"Mission overview, launch paragraph",
+     "url":"https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/",
+     "excerpt":"Apollo 11 launched from Cape Kennedy on July 16, 1969"},
+    {"publisher":"Smithsonian Institution","locator":"Apollo 11 Command Module Columbia, launch paragraph",
+     "url":"https://www.si.edu/newsdesk/factsheets/apollo-11-command-module-columbia",
+     "excerpt":"On July 16, 1969, Neil Armstrong, Buzz Aldrin and Michael Collins were launched from Cape Kennedy"}
+  ]
+}
