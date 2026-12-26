@@ -3,6 +3,24 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
+## Creative Director • offline shot selection
+
+Use one beat per line, a JSON array of beats, or a matching production brief. Give each run a fresh output directory.
+
+```sh
+python aura.py direct biz-blitz examples/biz-direction.txt renders/biz-plan
+python aura.py direct-voice kokoro renders/biz-plan/voice.json renders/biz-takes
+python aura.py direct biz-blitz examples/biz-direction.txt renders/biz-cut --takes renders/biz-takes
+python aura.py render renders/biz-cut/timeline.json renders/biz-silent.mp4
+python aura.py sound-design renders/biz-cut/sound.json renders/biz-takes renders/biz-mix
+```
+
+Open frames.jpg to compare early, middle and late frames for each shot. Read direction.json for the selected illustration, emotion, staging, camera, edits and unresolved review notes. The timeline is editable. Without takes, the duration is estimated. The standalone render is silent. Use produce below for an assembled MP4 with evidence checkpoints.
+
+In a production brief, omit a beat's visual to enable automatic selection. Explicit visual choices are retained. Added visual names include tag, receipt, parcel, coin, fork, clock, echo and lens. The planner uses Hindi and English patterns, including a solar eclipse sequence and business terms. It assigns opening curiosity, contrast and resolution by position and wording. Unrecognized topics get a generic insert and a review flag. Check that metaphors fit the narration.
+
+The planner varies consecutive automatic motifs and inserts camera holds after two moving shots. It preserves repeated manual choices with a review note. Three sampled frames per shot are checked for low grayscale contrast and little visual change. These are prompts for human review. They cannot assess taste, factual accuracy or every frame. In produce, inspect board.json in the storyboard stage and frames.jpg and visual-review.json in scenes. Existing completed projects keep their cached direction unless reopened.
+
 ## Master Orchestrator • local preview
 
 Start with a reviewed JSON brief. Match its channel and brief exactly when creating the project. Use the Python environment with the render and voice dependencies, cached Kokoro Hindi model, FFmpeg and FFprobe.
@@ -160,7 +178,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-five core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-six core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 

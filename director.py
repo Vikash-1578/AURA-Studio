@@ -65,6 +65,10 @@ def parse(path):
         lines = [s.strip() for s in raw.splitlines() if s.strip()]
         if len(lines)==1:
             lines = re.split(r"(?<=[।!?])\s+|(?<=\.)\s+(?=[^0-9])",lines[0])
+    return validate_lines(lines)
+
+
+def validate_lines(lines):
     if not 1<=len(lines)<=30 or any(not isinstance(s,str) or not 1<=len(s.strip())<=300 for s in lines):
         raise ValueError("Supply 1–30 narration beats of 1–300 characters")
     return [s.strip() for s in lines]

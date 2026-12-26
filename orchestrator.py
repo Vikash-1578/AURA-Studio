@@ -79,16 +79,10 @@ def execute(stage, data, prev, out):
         aura.save(out/"script.json", beats)
         director.parse(out/"script.json")
     elif stage == "storyboard":
-        import studies
+        import creative
         lines = director.parse(prev["script"]/"script.json")
         board, voice, _ = director.plan(data["channel"], lines)
-        for shot, beat in zip(board["shots"], beats):
-            visual = beat["visual"]
-            if visual not in studies.NAMES and visual not in ("eclipse","new-moon","tilt","miss","aligned"):
-                raise ValueError("Unknown visual")
-            for name in ("subject","title","action","view","camera","medium","asset","lighting","transition"):
-                shot.pop(name, None)
-            shot.update(visual=visual, source=beat["source"])
+        creative.direct(board, beats)
         aura.save(out/"board.json", board)
         aura.save(out/"voice.json", voice)
     elif stage == "voice":
@@ -102,21 +96,22 @@ def finish(stage, data, prev, out):
     import subprocess
     import director
     import production
-    import studies
+    import creative
     import sound_design
     import voice_edit
     takes = prev["voice"]/"takes"
     if stage == "assets":
-        layers = [dict(kind="study" if b["visual"] in studies.NAMES else "eclipse",
-                       preset=b["visual"]) for b in data["beats"]]
+        ideas = aura.read(prev["storyboard"]/"board.json")
+        layers = [creative.layer(s["visual"], data["channel"]) for s in ideas["shots"]]
         aura.save(out/"assets.json", dict(layers=layers, origin="AURA procedural illustrations"))
     elif stage == "scenes":
         lines = director.parse(prev["script"]/"script.json")
         board, _, score = director.plan(data["channel"], lines, takes)
         layers = aura.read(prev["assets"]/"assets.json")["layers"]
-        scenes = [dict(id=s["id"], frames=s["end_frame"]-s["start_frame"], layers=[layer])
-                  for s, layer in zip(board["shots"], layers, strict=True)]
-        aura.save(out/"timeline.json", dict(schema=1, fps=board["fps"], scenes=scenes))
+        ideas = aura.read(prev["storyboard"]/"board.json")
+        spec = creative.timeline(ideas, board, layers)
+        aura.save(out/"timeline.json", spec)
+        aura.save(out/"visual-review.json", creative.inspect(spec,out))
         aura.save(out/"sound.json", score)
         production.render(out/"timeline.json", out/"silent.mp4")
     elif stage == "mix":

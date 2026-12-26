@@ -243,6 +243,11 @@ def main():
     train.add_argument("--register", action="store_true")
     school = cmd.add_parser("university")
     school.add_argument("channel", choices=CHANNELS)
+    direct = cmd.add_parser("direct")
+    direct.add_argument("channel", choices=CHANNELS)
+    direct.add_argument("script")
+    direct.add_argument("folder")
+    direct.add_argument("--takes")
     board = cmd.add_parser("storyboard")
     board.add_argument("channel", choices=CHANNELS)
     board.add_argument("script")
@@ -360,6 +365,9 @@ def dispatch(a):
         if a.op=="train":
             return academy.train(ROOT,a.source,a.recipe,a.folder,a.register)
         return academy.curriculum(ROOT,skills(""),a.channel)
+    if a.op == "direct":
+        import creative
+        return creative.create(a.channel, a.script, a.folder, a.takes)
     if a.op == "storyboard":
         import director
         return director.create(a.channel, a.script, a.folder, a.takes)
