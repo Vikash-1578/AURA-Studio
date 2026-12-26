@@ -1,4 +1,6 @@
 # AURA Studio • v0.1
+
+[Production plan and next listening test](PRODUCTION_PLAN.md)
 **Personal production workspace | Local CLI | ₹0 additional spend by default**
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
