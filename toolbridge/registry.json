@@ -1,0 +1,248 @@
+[
+  {
+    "id": "hyperframes",
+    "name": "HyperFrames",
+    "reel": 10,
+    "url": "https://github.com/heygen-com/hyperframes",
+    "license": "Apache-2.0",
+    "purpose": "HTML motion graphics",
+    "scope": "CLI installed, film adapter in separate Claude checkout"
+  },
+  {
+    "id": "three",
+    "name": "Three.js",
+    "reel": 14,
+    "url": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "purpose": "Perspective camera and 3D scenes",
+    "scope": "motion demo projection"
+  },
+  {
+    "id": "theatre",
+    "name": "Theatre.js",
+    "reel": 10,
+    "url": "https://github.com/theatre-js/theatre",
+    "license": "Core Apache-2.0, Studio AGPL-3.0",
+    "purpose": "Animation controls",
+    "scope": "motion demo core camera controls only"
+  },
+  {
+    "id": "rapier",
+    "name": "Rapier",
+    "reel": 10,
+    "url": "https://github.com/dimforge/rapier.js",
+    "license": "Apache-2.0",
+    "purpose": "Rigid-body simulation",
+    "scope": "motion demo physics"
+  },
+  {
+    "id": "rigby2d",
+    "name": "Rigby2D",
+    "reel": 15,
+    "url": "https://github.com/jaisurya-dev-art/rigby2d",
+    "license": "MIT OR Apache-2.0",
+    "purpose": "2D skeletal animation, PSD rigging and lip sync",
+    "scope": "PSD autorig, validate, inspect, bone sampling. Desktop and lip sync untested",
+    "revision": "bca60e9c754743e4ac52bd09d45edf43af92cab9"
+  },
+  {
+    "id": "blender",
+    "name": "Blender",
+    "reel": 6,
+    "url": "https://www.blender.org/about/license/",
+    "license": "GPL-2.0-or-later, module exceptions",
+    "purpose": "CGI and compositing",
+    "scope": "existing Blender workflows"
+  },
+  {
+    "id": "blender-mcp",
+    "name": "Blender MCP",
+    "reel": 6,
+    "url": "https://github.com/ahujasid/blender-mcp",
+    "license": "GPL-3.0-or-later since 2.4.0, legacy MIT through 2.3.4",
+    "purpose": "External Blender control",
+    "scope": "Import checked, live server and addon disabled",
+    "revision": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6"
+  },
+  {
+    "id": "blender-anything",
+    "name": "Blender Anything",
+    "reel": 11,
+    "url": "https://github.com/TiElixir/blender-anything",
+    "license": "MIT",
+    "purpose": "Reconstruct measured scenes from footage",
+    "scope": "Camera projection only, full scene solve pending",
+    "revision": "6b7f37916a9d6ca59ec1fb385ed9f99f24a19459"
+  },
+  {
+    "id": "mapanything",
+    "name": "MapAnything",
+    "reel": 6,
+    "url": "https://github.com/facebookresearch/map-anything",
+    "license": "Code Apache-2.0, use facebook/map-anything-apache for Apache weights",
+    "purpose": "Multi-view 3D reconstruction",
+    "scope": "source only, model and GPU test pending",
+    "revision": "b9e220cd778b8559e8a868a553bc6890e684ae94"
+  },
+  {
+    "id": "hunyuan3d",
+    "name": "Hunyuan3D 2",
+    "reel": 6,
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+    "license": "Tencent Hunyuan Community, territory excludes EU, UK, South Korea. Check version and use terms",
+    "purpose": "Generate textured 3D objects",
+    "scope": "source only, no weights. Country and licence review needed",
+    "revision": "f8db63096c8282cb27354314d896feba5ba6ff8a"
+  },
+  {
+    "id": "polyhaven",
+    "name": "Poly Haven",
+    "reel": 6,
+    "url": "https://polyhaven.com/our-api",
+    "license": "CC0 assets, separate API conditions and attribution",
+    "purpose": "HDRIs, materials and models",
+    "scope": "public metadata search"
+  },
+  {
+    "id": "blueprint",
+    "name": "Blueprint",
+    "reel": 11,
+    "url": "https://github.com/Nyxera0x/blueprint",
+    "license": "MIT",
+    "purpose": "Floor plans to Blender architecture",
+    "scope": "Candidate, Blender doorway construction only",
+    "revision": "2d3463e42de902bef64157fdfb0dc1d09790b740"
+  },
+  {
+    "id": "humanoit",
+    "name": "Humanoit",
+    "reel": 11,
+    "url": "https://github.com/azakhary/humanoit",
+    "license": "MIT code, see LICENSES.md for assets",
+    "purpose": "Character sculpting, hair, garments",
+    "scope": "Source only, GLB import path available. Editor build pending",
+    "revision": "36021fae83065b0112b2a4b4ccc165bb79826857"
+  },
+  {
+    "id": "physika",
+    "name": "Physika",
+    "reel": 11,
+    "url": "https://github.com/voyager-so/physika",
+    "license": "Engine MIT OR Apache-2.0, Blender add-on GPL",
+    "purpose": "Destruction and rigid bodies",
+    "scope": "Standalone CPU test bake, Blender add-on disabled",
+    "revision": "fd5196690951ca2f7f37dbda4e9d7b92daf68116"
+  },
+  {
+    "id": "unirig",
+    "name": "UniRig",
+    "reel": 16,
+    "url": "https://github.com/VAST-AI-Research/UniRig",
+    "license": "MIT code, check weights separately",
+    "purpose": "Skeleton prediction and skinning",
+    "scope": "Source only, CUDA dependencies and weights pending",
+    "revision": "6793c6640ff01c8fb389f3993434124bb43d2933"
+  },
+  {
+    "id": "openverse",
+    "name": "Openverse",
+    "reel": 5,
+    "url": "https://docs.openverse.org/api/reference/made_with_ov.html",
+    "license": "Verify each work and creator. Query CC0 only",
+    "purpose": "Find sound effects metadata",
+    "scope": "online search, no automatic media downloads"
+  },
+  {
+    "id": "earshot",
+    "name": "Earshot",
+    "reel": 5,
+    "url": "https://github.com/Leonxlnx/earshot",
+    "license": "MIT",
+    "purpose": "Generate local nonmusical effects",
+    "scope": "isolated WAV generation",
+    "revision": "613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+  },
+  {
+    "id": "real-sfx",
+    "name": "Real SFX",
+    "reel": 5,
+    "url": "https://github.com/Clipwing/skills",
+    "license": "Skill README states MIT scripts, CC0 uisfx sounds. Verify other recordings separately",
+    "purpose": "Place recorded sound effects",
+    "scope": "Candidate, bundled UI double-click conversion only",
+    "revision": "edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e"
+  },
+  {
+    "id": "motionkit",
+    "name": "MotionKit",
+    "reel": 13,
+    "url": "https://motionsfly.com/motionkit/",
+    "license": "Proprietary Motionsfly, paid plugin and compatible host required",
+    "purpose": "Motion presets",
+    "scope": "licence required. Local alternative: AURA motion"
+  },
+  {
+    "id": "captionkit",
+    "name": "CaptionKit",
+    "reel": 13,
+    "url": "https://motionsfly.com/motionkit/",
+    "license": "Proprietary Motionsfly, paid plugin and compatible host required",
+    "purpose": "Automatic captions",
+    "scope": "licence required. Local alternative: Whisper + subtitles"
+  },
+  {
+    "id": "orbitkit",
+    "name": "OrbitKit",
+    "reel": 13,
+    "url": "https://motionsfly.com/motionkit/",
+    "license": "Proprietary Motionsfly, paid plugin and compatible host required",
+    "purpose": "Radial shortcut menu for editing actions",
+    "scope": "licence required. Partial alternative: Blender pie menus"
+  },
+  {
+    "id": "kinetype",
+    "name": "Kinetype",
+    "reel": 13,
+    "url": "https://motionsfly.com/motionkit/",
+    "license": "Proprietary Motionsfly, paid plugin and compatible host required",
+    "purpose": "Kinetic text",
+    "scope": "licence required. Local alternative: HyperFrames type"
+  },
+  {
+    "id": "titlekit",
+    "name": "TitleKit",
+    "reel": 13,
+    "url": "https://motionsfly.com/motionkit/",
+    "license": "Proprietary Motionsfly, paid plugin and compatible host required",
+    "purpose": "Title presets",
+    "scope": "licence required. Local alternative: AURA editorial"
+  },
+  {
+    "id": "soundkit",
+    "name": "SoundKit",
+    "reel": 13,
+    "url": "https://motionsfly.com/motionkit/",
+    "license": "Proprietary Motionsfly, paid plugin and compatible host required",
+    "purpose": "Sound effects",
+    "scope": "licence required. Local alternative: Earshot"
+  },
+  {
+    "id": "ffmpeg",
+    "name": "FFmpeg",
+    "reel": 10,
+    "url": "https://www.ffmpeg.org/legal.html",
+    "license": "LGPL-2.1+ or GPL depending on build",
+    "purpose": "Media processing",
+    "scope": "existing encode and mux workflows"
+  },
+  {
+    "id": "ghost-editor",
+    "name": "Ghost Editor",
+    "reel": null,
+    "url": "https://github.com/kurbaitaev/ghost-editor",
+    "license": "MIT, external assets separate",
+    "purpose": "Speech pause trimming and edit planning",
+    "scope": "local autocut only, upstream Windows port experimental",
+    "revision": "daff16f62155f4d21877700dcc69c5b0bfb5a48f"
+  }
+]
