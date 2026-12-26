@@ -52,8 +52,14 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field","plate","map","scrim"):
                 raise ValueError("Unknown layer")
+            if layer["kind"]=="map":
+                import mapping
+                mapping.validate(layer)
+            if layer["kind"]=="plate":
+                import plates
+                plates.listing(str(plates.folder_for(path.resolve().parent,layer["sequence"])))
             if layer["kind"]=="field":
                 from fieldwork import local, digest, require_rights, TYPES
                 media = layer["media"]
@@ -146,7 +152,21 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind=="field":
+        if kind=="plate":
+            import plates
+            image = plates.frame(folder,layer["sequence"],f/max(1,shot["frames"]-1))
+            if layer.get("fill"):  # cover the frame whatever the plate was rendered at
+                cover = max(720/image.width,1280/image.height)
+                image = image.resize((round(image.width*cover),round(image.height*cover)),
+                                     Image.Resampling.LANCZOS)
+        elif kind=="scrim":
+            image = motion.scrim(round(layer.get("width",720)),round(layer.get("height",180)),
+                                 tuple(layer.get("color",(6,10,20))),layer.get("strength",.72),
+                                 layer.get("feather",.45))
+        elif kind=="map":
+            import mapping
+            image = mapping.frame(layer,f/max(1,shot["frames"]-1))
+        elif kind=="field":
             import field_media
             image = field_media.frame(layer["media"],f/max(1,shot["frames"]-1),folder)
         elif kind=="documentary":
@@ -224,6 +244,8 @@ def render(path, output, still=None):
     import field_media
     field_media.still.cache_clear()
     field_media.clip.cache_clear()
+    import plates
+    plates.clear()
     path, output = Path(path).resolve(), Path(output).absolute()
     spec = load(path)
     count = sum(s["frames"] for s in spec["scenes"])

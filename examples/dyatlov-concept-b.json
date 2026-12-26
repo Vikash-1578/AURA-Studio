@@ -1,0 +1,178 @@
+{
+  "id": "dyatlov-b",
+  "title": "Nine left the tent",
+  "note": "Blender plate plus a coordinate map. Reconstruction, clearly labelled.",
+  "shots": [
+    {
+      "id": "S1",
+      "subject": "tent",
+      "seconds": 4.0,
+      "framing": "wide",
+      "move": "push-in",
+      "strength": "normal",
+      "background": "#05080f",
+      "look": "night",
+      "grain": 5,
+      "layers": [
+        {
+          "kind": "plate",
+          "sequence": "slope",
+          "x": 360,
+          "y": 640,
+          "scale": 1.0,
+          "depth": 0.85,
+          "fill": true
+        },
+        {
+          "kind": "snow",
+          "count": 110
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 230,
+          "x": 360,
+          "y": 1150,
+          "strength": 0.97,
+          "depth": 0.02,
+          "feather": 0.6
+        },
+        {
+          "kind": "text",
+          "size": 30,
+          "font": "mono",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 1150,
+          "text": "RECONSTRUCTION"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "subject": "kholat syakhl",
+      "seconds": 4.0,
+      "framing": "medium",
+      "move": "drift",
+      "strength": "normal",
+      "background": "#070d1c",
+      "tear_in": 10,
+      "layers": [
+        {
+          "kind": "map",
+          "x": 360,
+          "y": 640,
+          "scale": 1.0,
+          "depth": 0.75,
+          "centre": [
+            61.735,
+            59.47
+          ],
+          "span_km": 22,
+          "route": [
+            [
+              61.661,
+              59.498
+            ],
+            [
+              61.7,
+              59.47
+            ],
+            [
+              61.764,
+              59.4518
+            ]
+          ],
+          "points": [
+            {
+              "lat": 61.7568,
+              "lon": 59.4542,
+              "label": "Kholat Syakhl",
+              "mark": "peak"
+            },
+            {
+              "lat": 61.764,
+              "lon": 59.4518,
+              "label": "Tent",
+              "mark": "camp"
+            },
+            {
+              "lat": 61.661,
+              "lon": 59.498,
+              "label": "Auspiya valley",
+              "mark": "start"
+            }
+          ],
+          "note": "Published coordinates. Relief is schematic."
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 210,
+          "x": 360,
+          "y": 1150,
+          "strength": 0.97,
+          "feather": 0.6,
+          "depth": 0.02
+        },
+        {
+          "kind": "text",
+          "size": 30,
+          "font": "mono",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 1150,
+          "text": "1 FEBRUARY 1959"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "subject": "cut",
+      "seconds": 3.6,
+      "framing": "detail-high",
+      "move": "pull-back",
+      "strength": "strong",
+      "background": "#05080f",
+      "look": "night",
+      "tear_in": 8,
+      "layers": [
+        {
+          "kind": "plate",
+          "sequence": "slope",
+          "x": 360,
+          "y": 700,
+          "scale": 1.18,
+          "depth": 1.0,
+          "fill": true
+        },
+        {
+          "kind": "ridge",
+          "x": 300,
+          "y": 1320,
+          "scale": 1.5,
+          "depth": 1.5
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 230,
+          "x": 360,
+          "y": 330,
+          "strength": 0.97,
+          "depth": 0.02,
+          "feather": 0.6
+        },
+        {
+          "kind": "text",
+          "text": "Cut open",
+          "size": 66,
+          "font": "serif",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 330
+        }
+      ]
+    }
+  ]
+}

@@ -133,6 +133,54 @@ Working now — environment inventory, optional local encode/decode smoke test, 
 Planned — automatic installers, full hardware benchmarks, model routing, visual dashboard, content generation, automated media learning, speech analysis, editor, publishing and desktop application. The roadmap lives in the blueprint. The optional local MCP bridge is tested with the official Python client. Individual AI applications and end-to-end production remain unverified. The starter includes no downloaded reels or private projects.
 
 
+## Cinematic sequences
+
+One renderer serves every subject. A sequence is a scene description: shots with layers,
+a depth for each layer, a framing and a camera move. `cinema.py` turns that into the
+timeline `production.py` already renders, so a new film is configuration and assets, not
+a new renderer. The defaults are explained in [the production notes](references/cinematography.md).
+
+```sh
+python -m unittest test_cinema -v
+python aura.py verify cinema
+python aura.py render renders/dyatlov-final/timeline.json renders/dyatlov-final/sequence.mp4
+```
+
+- Camera moves: push-in, pull-back, track-left, track-right, crane-down, crane-up, drift
+  and hold, at gentle, normal or strong travel. Every move holds still at both ends.
+- A move over a single depth plane is refused, because without separated layers a push
+  is only a scale. Give `flat_reason` to allow it deliberately.
+- A shot that repeats the framing and move of the shot before it is refused. Give
+  `repeat_reason` for a deliberate matched pair.
+- `plate` plays a rendered PNG sequence, so a Blender set is rendered once and the cut,
+  type and grade can change without re-rendering. `fill` covers the frame whatever
+  resolution the plate was rendered at.
+- `map` draws real coordinates: local equirectangular projection, great-circle scale bar,
+  a route that reveals by length, and the note it carries is drawn on the map.
+- `scrim` is a soft dark band that keeps type readable over bright picture.
+
+Two worked examples share all of this code and differ only in their description:
+[examples/dyatlov-concept-b.json](examples/dyatlov-concept-b.json) with a Blender plate,
+and [examples/roopkund-sequence.json](examples/roopkund-sequence.json) with procedural
+layers. The Blender set is the only topic-specific code; a subject without one uses the
+procedural layers.
+
+## Creative inspection
+
+`inspection.review(timeline, folder)` composes sample frames and reports per shot: motion,
+speed changes across a move, structural against pixel change, contrast, depth planes and
+which camera channels move. It then checks repeated compositions by thumbnail hash,
+repeated layer templates, continuity at cuts, visual hierarchy, type size and type
+contrast against the picture actually behind the words, and narration timing against the
+measured mix.
+
+Every check records its method. **measured** is arithmetic on the composed frames or on
+recorded times. **heuristic** is a rule that is often right. **human** is a judgement no
+measurement replaces, and those rows stay pending: whether a picture earns its line,
+whether a reconstruction is responsible, and whether the sequence is any good. A report
+with no review flags has not been judged, only measured. A declared hold is reported as
+noted rather than as an accidental still, so intentional stillness is not punished.
+
 ## Skill discovery
 
 Run `python aura.py skills` to list local packages or `python aura.py skills "resume"` to find the handoff guide. Search matches every query word across the ID and description, ignoring case. Each skills/ID folder needs skill.json with id and description, plus SKILL.md. Discovery never executes skills. The first guide uses the core CLI and its tests. Training packages add practice scenes, benchmarks and review notes.

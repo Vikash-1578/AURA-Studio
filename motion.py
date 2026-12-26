@@ -79,3 +79,16 @@ def shadow(image):
     buf.paste((10,12,23,255),(24,30,24+image.width,30+image.height),mask)
     buf.alpha_composite(image,(20,20))
     return buf
+
+
+def scrim(width, height, color=(6,10,20), strength=.72, feather=.45):
+    """A soft dark band so type stays readable over bright picture."""
+    from PIL import Image
+    if not 8<=width<=2048 or not 8<=height<=2048 or not 0<strength<=1 or not 0<=feather<=1:
+        raise ValueError("Scrim outside supported size or strength")
+    edge = max(1,round(height*feather/2))
+    rows = [bytes([min(255,round(255*strength*min(1,min(y,height-1-y)/edge)))])*width
+            for y in range(height)]
+    band = Image.new("RGBA",(width,height),(*color,255))
+    band.putalpha(Image.frombytes("L",(width,height),b"".join(rows)))
+    return band

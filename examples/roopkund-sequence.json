@@ -1,0 +1,181 @@
+{
+  "id": "roopkund",
+  "title": "Skeleton Lake",
+  "note": "Same renderer as the Dyatlov sequence. Only this description changed.",
+  "shots": [
+    {
+      "id": "R1",
+      "subject": "lake",
+      "seconds": 4.0,
+      "framing": "wide",
+      "move": "crane-down",
+      "strength": "normal",
+      "background": "#070d1c",
+      "look": "night",
+      "grain": 5,
+      "layers": [
+        {
+          "kind": "sky",
+          "x": 360,
+          "y": 590,
+          "scale": 1.1,
+          "depth": 0.08
+        },
+        {
+          "kind": "ridge",
+          "x": 360,
+          "y": 960,
+          "scale": 1.05,
+          "depth": 0.5
+        },
+        {
+          "kind": "forest",
+          "x": 320,
+          "y": 1190,
+          "scale": 1.0,
+          "depth": 1.25
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 210,
+          "x": 360,
+          "y": 1150,
+          "strength": 0.97,
+          "feather": 0.6,
+          "depth": 0.02
+        },
+        {
+          "kind": "text",
+          "text": "ILLUSTRATION, NOT THE SITE",
+          "size": 30,
+          "font": "mono",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 1150
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "subject": "roopkund",
+      "seconds": 4.0,
+      "framing": "medium",
+      "move": "drift",
+      "strength": "normal",
+      "background": "#070d1c",
+      "tear_in": 10,
+      "layers": [
+        {
+          "kind": "map",
+          "x": 360,
+          "y": 640,
+          "scale": 1.0,
+          "depth": 0.75,
+          "centre": [
+            30.175,
+            79.67
+          ],
+          "span_km": 30,
+          "route": [
+            [
+              30.0836,
+              79.6097
+            ],
+            [
+              30.142,
+              79.653
+            ],
+            [
+              30.2622,
+              79.7319
+            ]
+          ],
+          "points": [
+            {
+              "lat": 30.2622,
+              "lon": 79.7319,
+              "label": "Roopkund 5029 m",
+              "mark": "peak"
+            },
+            {
+              "lat": 30.0836,
+              "lon": 79.6097,
+              "label": "Lohajung",
+              "mark": "start"
+            },
+            {
+              "lat": 30.142,
+              "lon": 79.653,
+              "label": "Bedni Bugyal",
+              "mark": "camp"
+            }
+          ],
+          "note": "Published coordinates. Relief is schematic."
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 210,
+          "x": 360,
+          "y": 1150,
+          "strength": 0.97,
+          "feather": 0.6,
+          "depth": 0.02
+        },
+        {
+          "kind": "text",
+          "text": "UTTARAKHAND, INDIA",
+          "size": 30,
+          "font": "mono",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 1150
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "subject": "skeletons",
+      "seconds": 3.6,
+      "framing": "detail",
+      "move": "push-in",
+      "strength": "gentle",
+      "background": "#05080f",
+      "look": "night",
+      "tear_in": 8,
+      "layers": [
+        {
+          "kind": "ridge",
+          "x": 360,
+          "y": 1090,
+          "scale": 1.5,
+          "depth": 0.7
+        },
+        {
+          "kind": "snow",
+          "count": 60
+        },
+        {
+          "kind": "scrim",
+          "width": 720,
+          "height": 240,
+          "x": 360,
+          "y": 360,
+          "strength": 0.97,
+          "feather": 0.6,
+          "depth": 0.02
+        },
+        {
+          "kind": "text",
+          "text": "Hundreds of skeletons",
+          "size": 58,
+          "font": "serif",
+          "color": "#ffffff",
+          "depth": 0.0,
+          "y": 360
+        }
+      ]
+    }
+  ]
+}
