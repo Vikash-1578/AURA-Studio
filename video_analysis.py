@@ -53,17 +53,28 @@ def levels(samples):
     return dict(rms_dbfs=db(rms), peak_dbfs=db(peak), digital_silence=peak == 0)
 
 
-def timeline(raw, audio, duration):
+def peaks(changes, threshold, merge=False):
+    groups=[]
+    for i,delta in enumerate(changes):
+        if i and delta>=threshold:
+            if merge and groups and i==groups[-1][-1]+1:
+                groups[-1].append(i)
+            else:
+                groups.append([i])
+    return [max(group,key=changes.__getitem__) for group in groups]
+
+
+def timeline(raw, audio, duration, scores=None, merge=False):
     if not raw or len(raw) % BYTES:
         raise ValueError("No complete sampled frames")
     frames = [raw[i:i+BYTES] for i in range(0, len(raw), BYTES)]
     changes = [0.0]
-    cuts = [0]
     for i in range(1, len(frames)):
         delta = sum(abs(a-b) for a, b in zip(frames[i-1], frames[i])) / (255 * BYTES)
         changes.append(delta)
-        if delta >= THRESHOLD:
-            cuts.append(i)
+    cuts = [0]+peaks(changes,.18 if merge else THRESHOLD,merge)
+    if scores is not None:
+        scores.extend(changes)
     scenes = []
     ends = cuts[1:] + [len(frames)]
     for start, end in zip(cuts, ends):
@@ -81,7 +92,7 @@ def timeline(raw, audio, duration):
     return scenes
 
 
-def analyze(root, name, seconds=60, extract=False):
+def analyze(root, name, seconds=60, extract=False, scores=None, merge=False):
     if not 1 <= seconds <= 120:
         raise ValueError("Choose 1 to 120 seconds")
     path = source(root, name)
@@ -117,10 +128,10 @@ def analyze(root, name, seconds=60, extract=False):
         offset = round((float(track.get("start_time", 0))-float(video.get("start_time", 0))) * RATE)
         offset = max(-seconds*RATE, min(seconds*RATE, offset))
         samples = array("h", [0])*max(offset, 0) + samples[max(-offset, 0):]
-    scenes = timeline(raw, samples, stop)
+    scenes = timeline(raw, samples, stop, scores, merge)
     report = dict(file=name, width=video["width"], height=video["height"], codec=video["codec_name"],
                   audio_codec=track["codec_name"] if track else None, analyzed_s=stop,
-                  sample_fps=FPS, threshold=THRESHOLD, cuts=len(scenes)-1, scenes=scenes,
+                  sample_fps=FPS, threshold=.18 if merge else THRESHOLD, merge=merge, cuts=len(scenes)-1, scenes=scenes,
                   note="Candidate cuts and pixel change only. Audio is downmixed mono. No speech analysis.")
     if extract:
         from timeline_view import render

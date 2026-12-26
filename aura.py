@@ -220,6 +220,16 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    research = cmd.add_parser("research")
+    research.add_argument("query")
+    research.add_argument("folder")
+    research.add_argument("--online",action="store_true")
+    research.add_argument("--docs",action="append",choices=("cuts","ffmpeg","blender","animation"),default=[])
+    research.add_argument("--source",action="append",default=[])
+    research.add_argument("--video")
+    research.add_argument("--timeline")
+    research.add_argument("--channel",choices=CHANNELS,default="veriova")
+    research.add_argument("--experiment",action="store_true")
     study = cmd.add_parser("study")
     study.add_argument("source")
     train = cmd.add_parser("train")
@@ -277,6 +287,7 @@ def main():
     video.add_argument("name")
     video.add_argument("--seconds", type=int, default=60)
     video.add_argument("--extract", action="store_true")
+    video.add_argument("--merge-cuts",action="store_true")
     learn = cmd.add_parser("learn")
     learn.add_argument("query", nargs="?", default="")
     learn.add_argument("--channel", choices=("all", "shared", *CHANNELS), default="all")
@@ -323,6 +334,10 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op=="research":
+        import research
+        return research.research(ROOT,a.query,a.folder,a.online,a.docs,a.source,a.video,
+                                 a.timeline,a.channel,a.experiment)
     if a.op in ("study","train","university"):
         import academy
         if a.op=="study":
@@ -359,7 +374,7 @@ def dispatch(a):
         return production.render(a.timeline, a.output, a.frame)
     if a.op == "analyze-video":
         import video_analysis
-        return video_analysis.analyze(ROOT, a.name, a.seconds, a.extract)
+        return video_analysis.analyze(ROOT, a.name, a.seconds, a.extract,merge=getattr(a,"merge_cuts",False))
     if a.op == "learn":
         import learning
         return learning.search(ROOT, a.query, a.channel, a.limit,

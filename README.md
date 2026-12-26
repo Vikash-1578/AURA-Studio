@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-two core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-three core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -390,3 +390,18 @@ python aura.py university biz-blitz
 Two reviewed recipes use keyword matching. Rolling accepts an integer angle of 8–24 degrees, default 14. Inspect the chosen angle if the source includes several values. The ideal rigid disc and thin hoop use acceleration g sin(theta) / (1 + I/(m r²)) and rotate by travel / radius. The graphic freezes each body at the gate. The clocks show model time. Easing compares the positions of three interpolation curves. Neither recipe trains model weights or verifies external claims.
 
 Each new output folder contains a source fingerprint, practice scene, MP4 and measurements. A rejected check leaves a report for diagnosis. Render errors leave failure.json. After passing, a draft package is created. Add --register to install a missing reviewed package under skills. Existing guides are preserved and a separate draft is produced instead. Local source excerpts stay out of the installed guide. Use renders/ for private trials. Only reviewed suites in capabilities.py can earn L3. Verification rerenders both installed examples. University ranks broken or outdated evidence first, then suggests channel practice. Its gap count covers registered checks only.
+
+### Research Lab
+
+Research runs offline unless you add --online. Use a new local folder for each run. Reports contain source excerpts. Keep private material in renders/ and review before sharing.
+
+```sh
+python aura.py research "scene cuts" renders/cut-check --video can.mp4 --timeline examples/can-story.json --channel biz-blitz
+python aura.py research "PySceneDetect" renders/discovery --online --docs cuts --docs ffmpeg
+python aura.py research "rolling" renders/test-ramp --source card:ff849f3e --experiment
+python aura.py analyze-video can.mp4 --merge-cuts
+```
+
+Put an authorized matching video in inbox/ before the first and last commands. Analysis covers up to 120 seconds. A matching AURA timeline provides reference boundaries. Each expected cut can match one prediction within 375 ms. The optional merged mode groups adjacent changes of at least 0.18 at eight samples per second. The default remains 0.23 with no grouping. Soft transitions can be missed and rapid cuts can merge. Compare the trial results on separate media before adopting settings.
+
+Online mode sends only the explicit public query to GitHub repository search and Wikipedia title search. Supported documentation selectors are cuts, ffmpeg, blender and animation. Failed requests appear in warnings. Source types and reported licenses are review clues only. Nothing is installed. Local sources use study formats, including authorized YouTube VTT/SRT exports. No automatic YouTube download. Experiments use the two reviewed Academy recipes and create local drafts. Read report.html and evidence.json. Remote content cannot select commands or authorize a skill.
