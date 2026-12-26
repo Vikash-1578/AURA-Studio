@@ -1,0 +1,4 @@
+carries heat away from the GPU
+through a baseplate
+heatpipes run through a high-surface-area fin stack
+focused airflow over the parts

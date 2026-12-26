@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[Render the Hindi GPU explainer with the 3D workbench](WORKBENCH.md)
+
 [Start here for research, fact checking, line direction and two offline pilots](SCRIPT_DESK.md)
 
 [External tool setup, tested examples and licence ledger](toolbridge/README.md)

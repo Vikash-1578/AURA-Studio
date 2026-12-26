@@ -1,0 +1,99 @@
+{
+  "channel": "veriova",
+  "brief": "How a graphics card cools down",
+  "engine": "kokoro",
+  "sources": {
+    "msi": "https://www.msi.com/Graphics-Card/GeForce-RTX-4080-16GB-GAMING-TRIO",
+    "asus": "https://rog.asus.com/us/articles/gaming-graphics-cards/asus-geforce-rtx-3060-graphics-cards-make-a-triple-threat-with-rog-strix-tuf-gaming-and-dual/"
+  },
+  "snapshots": {
+    "msi": "msi.txt",
+    "asus": "asus.txt"
+  },
+  "claims": [
+    {
+      "id": "unbox",
+      "fact": "ग्राफ़िक्स कार्ड ठंडा कैसे रहता है",
+      "visual": "gpu-open",
+      "citations": [
+        {
+          "source": "msi",
+          "support": "Heat from the GPU"
+        },
+        {
+          "source": "asus",
+          "support": "carries heat away from the GPU"
+        }
+      ],
+      "direct_question": true,
+      "captions": [
+        "graphics card",
+        "thanda kaise",
+        "rehta hai?"
+      ]
+    },
+    {
+      "id": "plate",
+      "fact": "चिप की गर्मी पहले इस प्लेट तक पहुँचती है",
+      "visual": "gpu-die",
+      "citations": [
+        {
+          "source": "msi",
+          "support": "copper baseplate"
+        },
+        {
+          "source": "asus",
+          "support": "through a baseplate"
+        }
+      ],
+      "captions": [
+        "chip ki garmi",
+        "pehle is plate",
+        "tak pahunchti hai"
+      ]
+    },
+    {
+      "id": "pipes",
+      "fact": "फिर ये पाइप गर्मी को पतली पत्तियों तक ले जाते हैं",
+      "visual": "gpu-pipes",
+      "citations": [
+        {
+          "source": "msi",
+          "support": "transferred to an array of heat pipes"
+        },
+        {
+          "source": "asus",
+          "support": "heatpipes run through a high-surface-area fin stack"
+        }
+      ],
+      "captions": [
+        "phir ye pipe",
+        "garmi ko",
+        "patli pattiyon",
+        "tak le jaate hain"
+      ]
+    },
+    {
+      "id": "fan",
+      "fact": "पंखे हवा चलाते हैं, और गर्मी बाहर निकल जाती है",
+      "visual": "gpu-flow",
+      "citations": [
+        {
+          "source": "msi",
+          "support": "air pressure and flow into the heatsink"
+        },
+        {
+          "source": "asus",
+          "support": "focused airflow over the parts"
+        }
+      ],
+      "captions": [
+        "pankhe hawa",
+        "chalate hain",
+        "aur garmi",
+        "baahar nikal",
+        "jaati hai"
+      ]
+    }
+  ]
+}

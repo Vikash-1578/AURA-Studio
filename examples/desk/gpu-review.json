@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex, MSI and ASUS technical descriptions",
+  "claims": {
+    "unbox": {
+      "verdict": "supported",
+      "reason": "Opening question about air-cooled designs illustrated by these two cards.",
+      "binding": "4b621d265027d54db7b5b392400aff2c55b89538a7818ebc6a839a3469355c6c"
+    },
+    "plate": {
+      "verdict": "supported",
+      "reason": "Both manufacturers describe a baseplate in contact with the GPU via its thermal interface.",
+      "binding": "b501f731c481a3b17444bf9bec991cf436d65818b62c7256ca6a5fc83683efbc"
+    },
+    "pipes": {
+      "verdict": "supported",
+      "reason": "MSI describes transfer to pipes. ASUS explains how these pass through a fin stack.",
+      "binding": "632ca2ecb1c9618555c9211395affddf82f7d22e7378006fdf80cc16629c54d7"
+    },
+    "fan": {
+      "verdict": "supported",
+      "reason": "Both describe airflow through or over the heatsink to dissipate heat.",
+      "binding": "ee60d03f76c3a157442f3fd2b42119b1d8c3e149d8c50e63098b7ff80cbdbc8f"
+    }
+  }
+}

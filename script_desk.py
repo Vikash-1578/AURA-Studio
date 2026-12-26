@@ -83,7 +83,8 @@ def write(data, review):
             raise ValueError("Unchecked claim")
         fact = c["fact"].strip().rstrip("।.")
         if not i:
-            text, mode, gap = "क्या आपने कभी सोचा है, " + fact + "?", "curious", 520
+            intro = "" if c.get("direct_question") else "क्या आपने कभी सोचा है, "
+            text, mode, gap = intro + fact + "?", "curious", 520
         elif i == len(data["claims"])-1:
             text, mode, gap = fact + "।", "reveal", 420
         elif c.get("turn"):
@@ -93,7 +94,7 @@ def write(data, review):
         result.append(dict(text=text, claim_id=c["id"], source=c["citations"][0]["source"],
                            citations=[r["url"] for r in c["citations"]],
                            delivery=c.get("delivery", mode), pause_ms=c.get("pause_ms", gap),
-                           **{k:c[k] for k in ("visual", "media", "look") if k in c}))
+                           **{k:c[k] for k in ("visual", "media", "look", "captions") if k in c}))
     return result
 
 
@@ -106,6 +107,13 @@ def save_script(out, beats, board, voice, profile, engine):
         if beat.get("look", "original") not in LOOKS:
             raise ValueError("Unknown look")
         shot["look"] = beat.get("look", "original")
+        if "captions" in beat:
+            groups = beat["captions"]
+            if (shot["medium"] != "bench" or not isinstance(groups,list) or not 1 <= len(groups) <= 24
+                    or not all(isinstance(p,str) and p.strip() and len(p)<=24 for p in groups)):
+                raise ValueError("Provide short caption groups for a workbench shot")
+            shot["captions"] = groups
+            shot["pause_ms"] = cue["pause_ms"]
         beat.update(delivery=cue["delivery"], pause_ms=cue["pause_ms"],
                     picture={k:shot[k] for k in ("visual","medium","title","action","camera","asset","look")},
                     performance=dict(engine=engine, style=style, tempo=tempo, gain_db=gain,

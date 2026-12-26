@@ -46,7 +46,17 @@ def choose(shot, astronomy):
     return SUBJECTS.get(shot["subject"], "lens")
 
 
+BENCH = {
+    "gpu-open": ("Graphics card", "Orbit the spinning cooler, release screws and lift the housing."),
+    "gpu-die": ("Contact plate", "Approach the exposed die and seat the copper base."),
+    "gpu-pipes": ("Heat pipes", "Follow a heat pulse along pipes into the fins."),
+    "gpu-flow": ("Airflow", "Lower the shroud, spin up both fans and trace the airflow."),
+}
+
+
 def layer(key, channel):
+    if key in BENCH:
+        return dict(kind="bench", preset=key, channel=channel)
     import documentary
     if key in documentary.SHOTS:
         return dict(kind="documentary",preset=key)
@@ -81,7 +91,9 @@ def direct(board, beats):
             else:
                 flags.append([sid, "Repeated illustration retained. Review continuity."])
         kind = layer(key, board["channel"])["kind"]
-        if kind == "documentary":
+        if kind == "bench":
+            title, action = BENCH[key]
+        elif kind == "documentary":
             import documentary
             title, action = documentary.SHOTS[key]
         elif kind == "motif":
@@ -94,7 +106,7 @@ def direct(board, beats):
         mood = ("curiosity" if not i else "resolution" if i==len(shots)-1 else
                 "tension" if turn else "discovery")
         move = {"curiosity":"push","tension":"pull","discovery":"drift","resolution":"push"}[mood]
-        if key in ("receipt","tilt","miss","aligned") or kind in ("study","documentary"):
+        if key in ("receipt","tilt","miss","aligned") or kind in ("study","documentary","bench"):
             move = "hold"
         elif i>=2 and all(s["camera"]!="hold" for s in shots[i-2:i]):
             changes.append([sid, "Two moving shots. Lock camera for a reading beat."])
@@ -124,6 +136,12 @@ def timeline(board, timed, layers):
     scenes = []
     for idea, shot, art in zip(board["shots"], timed["shots"], layers, strict=True):
         frames = shot["end_frame"] - shot["start_frame"]
+        if art["kind"] == "bench":
+            pause = round(idea.get("pause_ms",0)*timed["fps"]/1000)
+            next_lead = (8 if board["channel"]=="veriova" else 5) if len(scenes)+1<len(layers) else 0
+            art = dict(art, text=idea["text"], captions=idea.get("captions",[]),
+                       tail=max(0,pause-next_lead),
+                       lead=round(shot["voice_start"]*timed["fps"])-shot["start_frame"])
         scenes.append(dict(id=shot["id"], frames=frames, layers=[art], treatment=idea.get("look","original"),
                            camera=camera(idea.get("camera","hold"), frames, board["channel"])))
     return dict(schema=1, fps=timed["fps"], scenes=scenes)

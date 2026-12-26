@@ -1,0 +1,4 @@
+Heat from the GPU
+copper baseplate
+transferred to an array of heat pipes
+air pressure and flow into the heatsink

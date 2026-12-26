@@ -8,7 +8,7 @@ import wave
 from voice_edit import ff, measure
 
 RATE = 48000
-KINDS = ("impact", "paper", "riser", "sweep")
+KINDS = ("impact", "paper", "riser", "sweep", "ratchet", "fan")
 
 
 def effect(kind, seconds, seed):
@@ -25,6 +25,11 @@ def effect(kind, seconds, seed):
     if kind == "impact":
         phase = 2*np.pi*(58*t+3*(1-np.exp(-40*t)))
         signal = np.sin(phase)*np.exp(-7*t)+.35*smooth(8)*np.exp(-42*t)
+    elif kind == "ratchet":
+        tick = np.mod(t,.048)
+        signal = (smooth(3)*.52+np.sin(2*np.pi*tick*1840))*np.exp(-tick*185)
+    elif kind == "fan":
+        signal = (smooth(60)+.26*smooth(11))*(.9+.1*np.sin(2*np.pi*37*t))*np.sin(np.pi*progress)**.65
     elif kind == "paper":
         texture = smooth(5)-.52*smooth(19)
         folds = np.interp(progress, np.linspace(0,1,42), rng.random(42)**3)

@@ -20,6 +20,10 @@ def lesson_files(name):
 
 
 SUITES = {
+    "gpu-workbench": ("test_workbench", ("workbench.py","bench_mesh.py","bench_shader.py",
+        "creative.py","production.py","orchestrator.py","sound_design.py","script_desk.py",
+        "examples/desk/gpu.json","examples/desk/gpu-review.json","examples/desk/msi.txt",
+        "examples/desk/asus.txt","requirements-workbench.txt")),
     "script-desk": ("test_script_desk", ("script_desk.py","orchestrator.py","planner.py","studio_review.py",
         "art_direction.py","fieldwork.py","creative.py","production.py","references/index.md",
         "examples/desk/brief.json","examples/desk/review.json","examples/desk/shop.json",

@@ -52,7 +52,7 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field","plate","map","scrim","paper","cutout","newsprint"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field","plate","map","scrim","paper","cutout","newsprint","bench"):
                 raise ValueError("Unknown layer")
             if layer["kind"] in ("paper","cutout","newsprint"):
                 import collage
@@ -63,6 +63,10 @@ def load(path):
             if layer["kind"]=="plate":
                 import plates
                 plates.listing(str(plates.folder_for(path.resolve().parent,layer["sequence"])))
+            if layer["kind"]=="bench":
+                from creative import BENCH
+                if layer["preset"] not in BENCH or layer["channel"] not in ("veriova","biz-blitz"):
+                    raise ValueError("Invalid workbench shot")
             if layer["kind"]=="field":
                 from fieldwork import local, digest, require_rights, TYPES
                 media = layer["media"]
@@ -184,6 +188,9 @@ def compose(spec, frame, folder):
         elif kind=="orbit-study":
             from orbit_study import draw
             image = draw(layer,f/max(1,shot["frames"]-1))
+        elif kind=="bench":
+            import workbench
+            image = workbench.frame(layer,f,shot["frames"],spec["fps"])
         elif kind=="motif":
             import motifs
             image = motifs.frame(layer["preset"],layer["channel"],f/max(1,shot["frames"]-1))

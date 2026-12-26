@@ -180,6 +180,9 @@ def finish(stage, data, prev, out):
             import documentary
             documentary.stage(prev["assets"],out)
             documentary.score_shots(board,layers,score)
+        if any(layer["kind"]=="bench" for layer in layers):
+            import workbench
+            workbench.sound(spec,score)
         aura.save(out/"timeline.json", spec)
         aura.save(out/"visual-review.json", creative.inspect(spec,out))
         aura.save(out/"sound.json", score)
