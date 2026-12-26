@@ -53,76 +53,19 @@
       "subject": "kholat syakhl",
       "seconds": 4.0,
       "framing": "medium",
-      "move": "drift",
-      "strength": "normal",
+      "move": "hold",
       "background": "#070d1c",
       "tear_in": 10,
+      "note": "Graphic rendered by HyperFrames; its own camera move lives inside the plate.",
       "layers": [
         {
-          "kind": "map",
+          "kind": "plate",
+          "sequence": "mapgraphic",
+          "fill": true,
           "x": 360,
           "y": 640,
           "scale": 1.0,
-          "depth": 0.75,
-          "centre": [
-            61.735,
-            59.47
-          ],
-          "span_km": 22,
-          "route": [
-            [
-              61.661,
-              59.498
-            ],
-            [
-              61.7,
-              59.47
-            ],
-            [
-              61.764,
-              59.4518
-            ]
-          ],
-          "points": [
-            {
-              "lat": 61.7568,
-              "lon": 59.4542,
-              "label": "Kholat Syakhl",
-              "mark": "peak"
-            },
-            {
-              "lat": 61.764,
-              "lon": 59.4518,
-              "label": "Tent",
-              "mark": "camp"
-            },
-            {
-              "lat": 61.661,
-              "lon": 59.498,
-              "label": "Auspiya valley",
-              "mark": "start"
-            }
-          ],
-          "note": "Published coordinates. Relief is schematic."
-        },
-        {
-          "kind": "scrim",
-          "width": 720,
-          "height": 210,
-          "x": 360,
-          "y": 1150,
-          "strength": 0.97,
-          "feather": 0.6,
-          "depth": 0.02
-        },
-        {
-          "kind": "text",
-          "size": 30,
-          "font": "mono",
-          "color": "#ffffff",
-          "depth": 0.0,
-          "y": 1150,
-          "text": "1 FEBRUARY 1959"
+          "depth": 0.75
         }
       ]
     },

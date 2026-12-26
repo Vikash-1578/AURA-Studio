@@ -27,6 +27,8 @@ SUITES = {
                "production.py", "motion.py", "night_art.py", "animation.py",
                "examples/dyatlov-concept-b.json", "examples/roopkund-sequence.json",
                "references/cinematography.md")),
+    "engines": ("test_sets", ("set3d.py", "set_builder.py", "hyperframes_plate.py",
+                "examples/sets/night-slope.json", "examples/sets/lake-shore.json")),
     "topic-research": ("test_topic_lab", ("topic_lab.py","research.py","orchestrator.py","examples/apollo-notes.json")),
     "documentary": ("test_documentary", ("documentary.py","doc_art.py","apollo_scene.py",
                     "creative.py","director.py","production.py","orchestrator.py","sound_design.py",

@@ -12,3 +12,4 @@ inbox/*
 *.onnx
 *.safetensors
 /.mcp-*/
+/AURA-Studio-review.md

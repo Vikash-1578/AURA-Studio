@@ -225,11 +225,15 @@ class Subjects(unittest.TestCase):
             data = json.loads((ROOT/"examples"/f"{name}.json").read_text(encoding="utf-8"))
             with tempfile.TemporaryDirectory() as tmp:
                 folder = Path(tmp)
-                if name.startswith("dyatlov"):
-                    (folder/"slope").mkdir()
-                    for index in range(6):
-                        Image.new("RGB", (72, 128), (20, 24, 36)).save(
-                            folder/"slope"/f"slope-{index:04}.png")
+                for shot in data["shots"]:  # stand in for every plate the film names
+                    for layer in shot["layers"]:
+                        if layer["kind"] != "plate":
+                            continue
+                        stub = folder/layer["sequence"]
+                        stub.mkdir(exist_ok=True)
+                        for index in range(6):
+                            Image.new("RGB", (72, 128), (20, 24, 36)).save(
+                                stub/f"frame-{index:04}.png")
                 cinema.write(data, folder/"timeline.json")
                 spec = production.load(folder/"timeline.json")
                 production.compose(spec, 4, folder)

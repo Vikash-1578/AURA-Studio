@@ -1,0 +1,227 @@
+{
+  "id": "night-slope",
+  "note": "Reconstruction. Only the 15 degree slope follows the record; terrain, tent and snow are staging.",
+  "seed": 1959,
+  "resolution": [
+    432,
+    768
+  ],
+  "frames": 120,
+  "fps": 30,
+  "samples": 48,
+  "draft_resolution": [
+    216,
+    384
+  ],
+  "draft_frames": 36,
+  "draft_fps": 12,
+  "draft_samples": 8,
+  "world": {
+    "stars": true,
+    "high": [
+      0.03,
+      0.042,
+      0.072
+    ],
+    "low": [
+      0.006,
+      0.01,
+      0.026
+    ]
+  },
+  "materials": {
+    "wind-snow": {
+      "colour": [
+        0.74,
+        0.79,
+        0.88
+      ],
+      "roughness": 0.42,
+      "crust": {
+        "scale": 26,
+        "strength": 0.9,
+        "stretch": [
+          1,
+          0.22,
+          1
+        ]
+      }
+    },
+    "far-snow": {
+      "colour": [
+        0.19,
+        0.24,
+        0.35
+      ],
+      "roughness": 0.75
+    },
+    "canvas": {
+      "colour": [
+        0.6,
+        0.56,
+        0.48
+      ],
+      "roughness": 0.82
+    },
+    "wood": {
+      "colour": [
+        0.21,
+        0.17,
+        0.13
+      ],
+      "roughness": 0.85
+    }
+  },
+  "terrain": {
+    "name": "Kholat slope",
+    "slope_deg": 15,
+    "size": 120,
+    "subdivisions": 160,
+    "drift": 1.5,
+    "ripple": 0.45,
+    "material": "wind-snow"
+  },
+  "ridge": {
+    "distance": 96,
+    "height": 6,
+    "roughness": 6.5,
+    "spikes": 4,
+    "material": "far-snow"
+  },
+  "objects": [
+    {
+      "shape": "a-frame",
+      "name": "Tent",
+      "at": [
+        1.1,
+        2.1,
+        0.02
+      ],
+      "rotate_deg": [
+        0,
+        0,
+        -16
+      ],
+      "length": 3.6,
+      "width": 1.45,
+      "height": 1.05,
+      "sag": 0.18,
+      "lean": 0.1,
+      "open_end": true,
+      "material": "canvas"
+    },
+    {
+      "shape": "pole",
+      "name": "Pole near",
+      "at": [
+        1.1,
+        0.39,
+        0.55
+      ],
+      "rotate_deg": [
+        -9,
+        5,
+        0
+      ],
+      "material": "wood"
+    },
+    {
+      "shape": "pole",
+      "name": "Pole far",
+      "at": [
+        1.1,
+        3.81,
+        0.55
+      ],
+      "rotate_deg": [
+        9,
+        5,
+        0
+      ],
+      "material": "wood"
+    },
+    {
+      "shape": "mound",
+      "name": "Drift",
+      "at": [
+        0.35,
+        3.5,
+        -0.25
+      ],
+      "scale": [
+        2.3,
+        1.5,
+        0.55
+      ],
+      "material": "wind-snow"
+    }
+  ],
+  "lights": [
+    {
+      "type": "sun",
+      "name": "Moon",
+      "energy": 2.6,
+      "colour": [
+        0.64,
+        0.74,
+        1
+      ],
+      "angle_deg": 1.4,
+      "at": [
+        -26,
+        -42,
+        20
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "type": "area",
+      "name": "Snow bounce",
+      "energy": 180,
+      "colour": [
+        0.3,
+        0.4,
+        0.62
+      ],
+      "size": 40,
+      "at": [
+        14,
+        16,
+        9
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    }
+  ],
+  "camera": {
+    "lens": 40,
+    "from": [
+      7.4,
+      17.5,
+      4.1
+    ],
+    "to": [
+      3.1,
+      9.2,
+      2.05
+    ],
+    "target": [
+      1.1,
+      2.0,
+      0.55
+    ],
+    "sway": 0.16,
+    "rise": 0.05,
+    "tilt_up": 0.18,
+    "dof": {
+      "fstop": 2.6
+    }
+  }
+}

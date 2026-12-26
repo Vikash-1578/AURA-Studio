@@ -108,7 +108,8 @@ def shot(spec, fps=FPS):
     if not layers:
         raise ValueError("A shot needs at least one layer")
     planes = {round(float(row["depth"]), 3) for row in layers}
-    if len(planes) < 2 and not spec.get("flat_reason"):
+    moving = spec.get("move", "push-in") != "hold"
+    if moving and len(planes) < 2 and not spec.get("flat_reason"):
         raise ValueError(f"Shot {spec.get('id','?')} has one depth plane, so a move would "
                          "read as a flat zoom. Separate the layers or give flat_reason.")
     scene = dict(id=spec["id"], frames=frames, layers=layers,

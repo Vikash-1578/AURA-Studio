@@ -165,6 +165,37 @@ and [examples/roopkund-sequence.json](examples/roopkund-sequence.json) with proc
 layers. The Blender set is the only topic-specific code; a subject without one uses the
 procedural layers.
 
+## Production engines
+
+Each shot goes to the engine that suits it. All three deliver plates, so one timeline
+composes them under one camera with one set of evidence checks.
+
+| Engine | Used for | Measured here |
+|---|---|---|
+| Blender Cycles (`set3d.py`) | 3D sets, terrain, volumetric light | 36-frame 216x384 draft in 9.6 s on an RTX 5050 |
+| HyperFrames (`hyperframes_plate.py`) | documentary graphics, typography, maps, overlays | 120-frame 720x1280 graphic in 9.8 s render, 16.2 s to a cached plate |
+| Pillow compositor (`production.py`) | the master timeline: camera parallax, plates, grain, transitions | same map shot composed in 4.8 s |
+
+HyperFrames is an HTML, CSS and GSAP framework with a local CLI that renders through
+headless Chrome and FFmpeg on this machine. It is the stronger engine for type and
+graphics: its own gate checks lint, runtime, layout, platform safe areas, contrast,
+craft and motion, and it caught both a sub-pixel letter-spacing animation and text
+outside the TikTok and Reels safe areas in the first draft of the Dyatlov map. The
+bridge runs that gate, refuses to continue on an error, renders, splits the result into
+a plate folder and caches it against the project's own files.
+
+```sh
+python -c "import set3d; print(set3d.build('examples/sets/night-slope.json','renders/slope',draft=True))"
+python -c "import hyperframes_plate as hf; print(hf.plate('renders/hf-eval','renders/dyatlov-final/mapgraphic'))"
+```
+
+A 3D set is a description, not a script: terrain, a ridge, objects from a shape library
+(a-frame, mound, pole, block), lights and a camera move, all as JSON. The Dyatlov slope
+lives in [examples/sets/night-slope.json](examples/sets/night-slope.json) and a second
+set, [lake-shore.json](examples/sets/lake-shore.json), is the same builder with different
+data. Rebuilt from configuration, the slope matches the earlier hard-coded script to a
+mean difference of 0.26 of 255.
+
 ## Creative inspection
 
 `inspection.review(timeline, folder)` composes sample frames and reports per shot: motion,
