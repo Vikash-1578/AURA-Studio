@@ -71,9 +71,9 @@ def direct(board, beats):
         sid = shot["id"]
         locked = "visual" in beat
         key = beat["visual"] if locked else choose(shot, astronomy)
-        if key == "lens" and not locked:
+        if key == "lens" and not locked and "media" not in beat:
             flags.append([sid, "Generic insert. Review subject fit."])
-        if i and key == shots[i-1]["visual"]:
+        if i and key == shots[i-1]["visual"] and "media" not in beat:
             if not locked and key in MOTIFS:
                 replacement = "echo" if key == "lens" else "lens"
                 changes.append([sid, f"Repeated {key}. Cut to {replacement} insert."])
@@ -171,11 +171,14 @@ def create(channel, script, folder, takes=None):
         beats = [{} for _ in lines]
     board, voice, score = director.plan(channel,lines,takes)
     direct(board,beats)
-    spec = timeline(board, board, [layer(s["visual"],channel) for s in board["shots"]])
+    import field_media
+    field_media.plan(board,beats)
+    spec = timeline(board, board, [s.get("plate") or layer(s["visual"],channel) for s in board["shots"]])
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
-        out = Path(temp)/"direction"
+        out = Path(temp).resolve()/"direction"
         out.mkdir()
+        field_media.snapshot(beats,Path(script).resolve().parent,out)
         board["critique"]["frames"] = inspect(spec,out)
         aura.save(out/"direction.json",board)
         aura.save(out/"voice.json",voice)

@@ -3,7 +3,7 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
-[Roadmap progress and evidence](PROGRESS.md)
+[Roadmap progress and evidence](PROGRESS.md) · [New-topic workflow and audit instructions](RECHECK.md)
 
 ## Topic research • review draft
 
@@ -77,7 +77,7 @@ python aura.py sound-design renders/biz-cut/sound.json renders/biz-takes renders
 
 Open frames.jpg to compare early, middle and late frames for each shot. Read direction.json for the selected illustration, emotion, staging, camera, edits and unresolved review notes. The timeline is editable. Without takes, the duration is estimated. The standalone render is silent. Use produce below for an assembled MP4 with evidence checkpoints.
 
-In a production brief, omit a beat's visual to enable automatic selection. Explicit visual choices are retained. Added visual names include tag, receipt, parcel, coin, fork, clock, echo and lens. The planner uses Hindi and English patterns, including a solar eclipse sequence and business terms. It assigns opening curiosity, contrast and resolution by position and wording. Unrecognized topics get a generic insert and a review flag. Check that metaphors fit the narration.
+In a production brief, omit a beat's visual to enable automatic selection. Explicit visual choices are retained. Added visual names include tag, receipt, parcel, coin, fork, clock, echo and lens. The planner uses Hindi and English patterns, including a solar eclipse sequence and business terms. It assigns opening curiosity, contrast and resolution by position and wording. Direct and produce stop for unresolved generic inserts. Use gather with a local library or selected Commons media. Check that metaphors fit the narration.
 
 The planner varies consecutive automatic motifs and inserts camera holds after two moving shots. It preserves repeated manual choices with a review note. Three sampled frames per shot are checked for low grayscale contrast and little visual change. These are prompts for human review. They cannot assess taste, factual accuracy or every frame. In produce, inspect board.json in the storyboard stage and frames.jpg and visual-review.json in scenes. Existing completed projects keep their cached direction unless reopened.
 
@@ -95,7 +95,7 @@ python aura.py produce eclipse-demo examples/eclipse.json
 
 Omit the stop point for a single run. The nine planner stages save a source ledger, validate the supplied narration, plan shots, generate voice takes, register procedural art, render against recorded durations, mix effects and speech, mux a portrait MP4 and check timing, dimensions, loudness and peak. The final mix uses numbered raw takes, not the processed combined voice file. The CLI prints the local preview path. Review the video and rights before use. No upload or publication occurs.
 
-The example draws on NASA's [eclipse FAQ](https://science.nasa.gov/eclipses/faq/) and [eclipse geometry](https://science.nasa.gov/eclipses/geometry/). Diagrams exaggerate angles and distances. Operators provide reviewed lines and source links. The offline ledger checks mappings without fetching pages or verifying claims. Choose a visual from eclipse, new-moon, tilt, miss, aligned or the keys in studies.NAMES. Use kokoro or voxcpm2 with its own local dependencies. Only Kokoro has been exercised end to end on this example.
+The example draws on NASA's [eclipse FAQ](https://science.nasa.gov/eclipses/faq/) and [eclipse geometry](https://science.nasa.gov/eclipses/geometry/). Diagrams exaggerate angles and distances. Operators provide reviewed lines and source links. The original offline example texts and source URLs are fingerprinted. For changed scripts and new subjects, run gather before produce. See [the evidence and media guide](RECHECK.md). Choose a visual from eclipse, new-moon, tilt, miss, aligned or the keys in studies.NAMES. Use kokoro or voxcpm2 with its own local dependencies. Only Kokoro has been exercised end to end on this example.
 
 Retry the same command after fixing a failure. Completed stages are reused after checking the brief and artifact hashes. New attempts preserve earlier folders. Keep notes outside stage folders. If evidence changes, inspect the plan and reopen the affected task using its current revision. For a changed brief or an unrelated manual project, use a fresh ID. Code or model changes alone do not invalidate cached work. Automated tests use stand-ins for the full nine-stage handoff and exercise the real planning and diagram code separately.
 
@@ -238,7 +238,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The thirty core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The 31 core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -265,7 +265,7 @@ python aura.py analyze-video "reference.mp4" --seconds 30 --extract
 
 Accepted local filenames include MP4, MOV, MKV and WebM. No URLs, subfolders or network downloads. This command is CLI-only. The default window is the first 60 seconds, adjustable from 1 to 120 seconds. Without --extract the JSON goes to stdout. With --extract a new Git-ignored .aura-local/analysis/clip-*/ folder contains report.json, timeline.html and JPEG previews for up to 12 scenes. Open timeline.html locally and keep its images alongside it.
 
-The first video track is sampled at 8 fps on a 64×36 grid. A mean absolute RGB difference of at least 23% marks a candidate cut. Inside each segment, average frame change excludes the opening cut. A single sample gives no motion estimate. Colours are the four most common quantised RGB groups at the representative sample. Percentages cover only these groups. Audio RMS and peak are measured from the first audio track downmixed to 8 kHz mono. No samples, digital silence and audible signal have separate representations.
+The first video track is sampled at 8 fps on a 64×36 grid. The adaptive default combines strong 18% changes with isolated peaks of at least 5.5% and three times the local median. The old 23% setting remains an experiment baseline. Inside each segment, average frame change excludes the opening cut. A single sample gives no motion estimate. Colours are the four most common quantised RGB groups at the representative sample. Percentages cover only these groups. Audio RMS and peak are measured from the first audio track downmixed to 8 kHz mono. No samples, digital silence and audible signal have separate representations.
 
 Review the source before making edit decisions. Sampling can miss fast cuts, fades and similar colours. Flashes or camera movement can cause false positives. Pixel change does not identify objects or easing curves. Audio measurements are not speech recognition or a loudness compliance check. The module does not download, train on or publish footage. Local clips and analysis exports remain private to this checkout.
 

@@ -348,11 +348,25 @@ def main():
             sub.add_argument("--rev", type=int, required=True)
             for field in ("done", "next", "decision", "blocker", "evidence"):
                 sub.add_argument("--" + field, required=field in ("done", "next"), default="")
+    story = cmd.add_parser("story")
+    story.add_argument("topic")
+    story.add_argument("folder", type=Path)
+    story.add_argument("--online",action="store_true")
+    gather = cmd.add_parser("gather")
+    gather.add_argument("spec", type=Path)
+    gather.add_argument("folder", type=Path)
+    gather.add_argument("--online",action="store_true")
     produce = cmd.add_parser("produce")
     produce.add_argument("id")
     produce.add_argument("spec", type=Path)
     produce.add_argument("--until", choices=planner.STEPS, default="qa")
     a = parser.parse_args()
+    if a.op == "story":
+        import story
+        return story.draft(a.topic,a.folder,a.online)
+    if a.op == "gather":
+        import fieldwork
+        return fieldwork.gather(a.spec,a.folder,a.online)
     if a.op == "produce":
         import orchestrator
         return orchestrator.run(a.id, a.spec, a.until)

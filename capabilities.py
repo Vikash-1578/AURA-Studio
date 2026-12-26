@@ -20,6 +20,9 @@ def lesson_files(name):
 
 
 SUITES = {
+    "field-production": ("test_repairs", ("fieldwork.py","field_media.py","story.py","creative.py",
+        "production.py","orchestrator.py","research.py","video_analysis.py","skills/documentary/scripts/assets.py",
+        "examples/dyatlov.json","aura_mcp.py","requirements-mcp.txt")),
     "topic-research": ("test_topic_lab", ("topic_lab.py","research.py","orchestrator.py","examples/apollo-notes.json")),
     "documentary": ("test_documentary", ("documentary.py","doc_art.py","apollo_scene.py",
                     "creative.py","director.py","production.py","orchestrator.py","sound_design.py",

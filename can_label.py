@@ -8,7 +8,6 @@ def label(spec, output):
     orange, ink, cream = (spec[k] for k in ("body", "ink", "cream"))
     im = Image.new("RGB",(3072,2048),orange)
     d = ImageDraw.Draw(im)
-    cx = 1536
     def lettering(x,y,text,height,width,fill,style="bold",angle=0):
         f = font(style, max(height,40))
         mask = Image.new("L",(int(f.getlength(text))+200,height*3))

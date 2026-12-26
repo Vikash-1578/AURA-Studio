@@ -52,8 +52,15 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary","field"):
                 raise ValueError("Unknown layer")
+            if layer["kind"]=="field":
+                from fieldwork import local, digest, require_rights, TYPES
+                media = layer["media"]
+                require_rights(media)
+                asset = local(path.resolve().parent,media["file"])
+                if asset.suffix.lower() not in TYPES or digest(asset)!=media["sha256"]:
+                    raise ValueError("Invalid or changed field media")
             if layer["kind"]=="documentary":
                 from documentary import SHOTS
                 if layer["preset"] not in SHOTS:
@@ -139,7 +146,10 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind=="documentary":
+        if kind=="field":
+            import field_media
+            image = field_media.frame(layer["media"],f/max(1,shot["frames"]-1),folder)
+        elif kind=="documentary":
             from doc_art import frame as documentary_frame
             image = documentary_frame(layer["preset"],f/max(1,shot["frames"]-1),folder)
         elif kind=="tide":
@@ -211,6 +221,9 @@ def render(path, output, still=None):
     except ModuleNotFoundError as exc:
         raise ValueError("Install requirements-render.txt before rendering") from exc
     night_art.picture.cache_clear()
+    import field_media
+    field_media.still.cache_clear()
+    field_media.clip.cache_clear()
     path, output = Path(path).resolve(), Path(output).absolute()
     spec = load(path)
     count = sum(s["frames"] for s in spec["scenes"])

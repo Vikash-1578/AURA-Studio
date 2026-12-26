@@ -20,8 +20,13 @@ def fetch(folder):
             if path.stat().st_size>8_000_000 or sha256(path.read_bytes()).hexdigest()!=digest:
                 raise ValueError("Review the existing file: "+name)
         else:
-            with urlopen(url,timeout=35) as response:
-                data = response.read(8_000_001)
+            try:
+                with urlopen(url,timeout=35) as response:
+                    data = response.read(8_000_001)
+            except OSError as exc:
+                raise ValueError(f"NASA download failed for {name} ({type(exc).__name__}). "
+                                 f"Retry online or put the original from {url} in inbox/{name}. "
+                                 "Run this command again to check its hash.") from None
             if len(data)>8_000_000 or sha256(data).hexdigest()!=digest:
                 raise ValueError("Archive digest changed: "+name)
             with dest.open("xb") as f:
@@ -30,4 +35,7 @@ def fetch(folder):
 
 
 if __name__=="__main__":
-    fetch(ROOT/"inbox")
+    try:
+        fetch(ROOT/"inbox")
+    except (OSError,ValueError) as exc:
+        raise SystemExit(f"AURA assets: {exc}") from None

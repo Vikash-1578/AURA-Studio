@@ -15,6 +15,8 @@ def run(key, spec, until="qa"):
     data = json.loads(raw.decode("utf-8-sig"))
     if data.get("review_required"):
         raise ValueError("Review the research ledger and narration before production")
+    import fieldwork
+    fieldwork.validate(data)
     base, history = aura.state(key)
     if (base["channel"], base["brief"]) != (data["channel"], data["brief"]):
         raise ValueError("Project and brief differ")
@@ -37,6 +39,9 @@ def run(key, spec, until="qa"):
         elif task["status"] == "ready":
             folder = Path(tempfile.mkdtemp(prefix=stage+"-", dir=root))
             try:
+                if stage=="research":
+                    import field_media
+                    field_media.snapshot(data["beats"],Path(spec).resolve().parent,folder)
                 execute(stage, data, outputs, folder)
                 files = inventory(root, folder)
                 if not files:
@@ -73,9 +78,8 @@ def execute(stage, data, prev, out):
     if stage == "research":
         if not isinstance(beats, list) or not 1 <= len(beats) <= 30:
             raise ValueError("Expected 1–30 beats")
-        for beat in beats:
-            if not data["sources"].get(beat["source"], "").startswith("https://"):
-                raise ValueError("Missing source")
+        import fieldwork
+        fieldwork.validate(data)
         aura.save(out/"ledger.json", data)
     elif stage == "script":
         aura.save(out/"script.json", beats)
@@ -85,6 +89,8 @@ def execute(stage, data, prev, out):
         lines = director.parse(prev["script"]/"script.json")
         board, voice, _ = director.plan(data["channel"], lines)
         creative.direct(board, beats)
+        import field_media
+        field_media.plan(board,beats)
         aura.save(out/"board.json", board)
         aura.save(out/"voice.json", voice)
     elif stage == "voice":
@@ -104,8 +110,8 @@ def finish(stage, data, prev, out):
     takes = prev["voice"]/"takes"
     if stage == "assets":
         ideas = aura.read(prev["storyboard"]/"board.json")
-        layers = [creative.layer(s["visual"], data["channel"]) for s in ideas["shots"]]
-        origin = "AURA procedural illustrations"
+        layers = [s.get("plate") or creative.layer(s["visual"], data["channel"]) for s in ideas["shots"]]
+        origin = [b["media"] for b in data["beats"] if "media" in b] or "AURA procedural illustrations"
         if any(layer["kind"]=="documentary" for layer in layers):
             import documentary
             origin = documentary.prepare(aura.ROOT/"inbox",out,layers)
@@ -116,6 +122,9 @@ def finish(stage, data, prev, out):
         layers = aura.read(prev["assets"]/"assets.json")["layers"]
         ideas = aura.read(prev["storyboard"]/"board.json")
         spec = creative.timeline(ideas, board, layers)
+        if any(layer["kind"]=="field" for layer in layers):
+            import field_media
+            field_media.snapshot(data["beats"],prev["research"],out)
         if any(layer["kind"]=="documentary" for layer in layers):
             import documentary
             documentary.stage(prev["assets"],out)

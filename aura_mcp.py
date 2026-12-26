@@ -3,7 +3,13 @@ import argparse
 from types import SimpleNamespace
 from typing import Any, Literal
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError as exc:
+    raise SystemExit("AURA MCP requires the 1.x FastMCP API. Use a separate virtual environment, "
+                     "install python -m pip install -r requirements-mcp.txt (mcp==1.30.0), "
+                     "and point the MCP client at that environment's Python. "
+                     "The standalone aura.py CLI still works.") from None
 
 import aura
 import planner

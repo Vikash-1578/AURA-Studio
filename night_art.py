@@ -84,8 +84,6 @@ def art(kind, look, text, size, color, style, tracking):
         snow = "#ffd2a1" if dawn else "#b6d5de"
         for px,py,span in [(440,204,380),(825,252,345),(1080,168,350),(675,285,305),
                            (280,120,410),(1185,115,415),(505,235,440)]:
-            left, right = px-span,px+span
-
             for sign in (-1,1):
                 edge = [(px,py)]
                 for i in range(1,62):

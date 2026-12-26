@@ -1,0 +1,11 @@
+{
+  "brief":"Dyatlov Pass",
+  "channel":"veriova",
+  "engine":"kokoro",
+  "sources":{"case":"https://en.wikipedia.org/wiki/Dyatlov_Pass_incident"},
+  "beats":[
+    {"text":"फ़रवरी की एक रात, यूराल के पहाड़ों में नौ यात्रियों की जान चली गई।","source":"case","support":"nine Soviet ski hikers died","media":{"commons":"3d model of dyatlov pass 1.png","kind":"illustration","heading":"Northern Urals","caption":"FEB 1959    /    NINE HIKERS"}},
+    {"text":"खोज दल को बर्फ़ में उनका तंबू मिला।","source":"case","support":"searchers found the group's abandoned and badly damaged tent","media":{"commons":"Dyatlov Pass incident 02.jpg","kind":"archive","heading":"The tent","caption":"SEARCH PARTY    /    FEB 1959"}},
+    {"text":"उस रात वे तंबू छोड़कर बाहर क्यों निकले? बर्फ़ खिसकने की एक थ्योरी है, लेकिन पूरी कहानी अब भी साफ़ नहीं है।","source":"case","support":"a type of avalanche","media":{"commons":"Draft map of Dyatlov pass 3.png","kind":"map","heading":"Why leave camp?","caption":"PROPOSED ROUTE    /    SCHEMATIC"}}
+  ]
+}

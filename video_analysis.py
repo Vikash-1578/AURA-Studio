@@ -12,7 +12,8 @@ import tempfile
 FPS = 8
 BYTES = 64 * 36 * 3
 RATE = 8000
-THRESHOLD = 0.23
+THRESHOLD = 0.23  # Legacy experiment baseline
+DEFAULT_PROFILE = {"floor": .055, "ratio": 3}
 
 
 def run(cmd):
@@ -85,6 +86,8 @@ def timeline(raw, audio, duration, scores=None, merge=False, profile=None):
     for i in range(1, len(frames)):
         delta = sum(abs(a-b) for a, b in zip(frames[i-1], frames[i])) / (255 * BYTES)
         changes.append(delta)
+    if profile is None and not merge:
+        profile = DEFAULT_PROFILE
     cuts = [0]+(adaptive(changes,**profile) if profile else peaks(changes,.18 if merge else THRESHOLD,merge))
     if scores is not None:
         scores.extend(changes)
@@ -141,6 +144,8 @@ def analyze(root, name, seconds=60, extract=False, scores=None, merge=False, pro
         offset = round((float(track.get("start_time", 0))-float(video.get("start_time", 0))) * RATE)
         offset = max(-seconds*RATE, min(seconds*RATE, offset))
         samples = array("h", [0])*max(offset, 0) + samples[max(-offset, 0):]
+    if profile is None and not merge:
+        profile = DEFAULT_PROFILE
     scenes = timeline(raw, samples, stop, scores, merge, profile)
     merge = merge or bool(profile)
     report = dict(file=name, width=video["width"], height=video["height"], codec=video["codec_name"],
