@@ -3,6 +3,21 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
+## Animation Engineering Lab • Tide
+
+Use a Python environment with requirements-lab.txt, FFmpeg and FFprobe on PATH. The full run also needs Blender with Cycles. Tested locally with Blender 5.3 and OptiX. It builds a new scene in a background process, with CPU rendering available if no supported GPU is selected. Use a new folder for each run.
+
+```sh
+python aura.py animation-lab renders/tide
+python aura.py animation-lab renders/tide-flat --flat
+python aura.py render renders/tide/timeline.json renders/second-cut.mp4
+python aura.py verify animation-lab
+```
+
+The full silent study runs 15 seconds at 24 fps in 720 × 1280. The flat version runs 12 seconds without Blender. Both include a layered coast, a masked word animation, an optical ripple and a small-angle pendulum wave. The full edition ends with an animated trefoil rendered using a custom Cycles node material. Keep the timeline beside forms/ for the full edit. Opening forms/Tide.blend lets you edit the geometry, keyframes and shader. Render the PNG sequence again after changing the Blender scene before exporting an updated MP4.
+
+Inspect frames.jpg and benchmark.json. After each incoming transition, the decoder checks a minimum per-frame luma standard deviation of 12 and a mean absolute frame change of at least 0.08 on the 0–255 scale at 144 × 256. This catches blank or frozen shots. It cannot certify readability, realism or artistic quality. A failed numerical check leaves the output for inspection. See the [shot controls](skills/animation-lab/references/techniques.md) and [skill guide](skills/animation-lab/SKILL.md).
+
 ## Visual Intelligence Lab
 
 Install requirements-lab.txt in the Python environment running AURA. Put an authorized clip in inbox/ and keep FFmpeg and FFprobe on PATH. Run with a new output directory.
@@ -192,7 +207,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-seven core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-eight core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 

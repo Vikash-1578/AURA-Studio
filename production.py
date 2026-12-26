@@ -47,11 +47,17 @@ def load(path):
         if not shot["layers"]:
             raise ValueError("Empty scene")
         duration = shot.get("tear_in", 0)
+        if shot.get("transition","tear") not in ("tear","iris"):
+            raise ValueError("Unknown scene transition")
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide"):
                 raise ValueError("Unknown layer")
+            if layer["kind"]=="tide":
+                from tide import PLATES
+                if layer["preset"] not in PLATES:
+                    raise ValueError("Unknown animation lab preset")
             if layer["kind"]=="orbit-study":
                 from orbit_study import validate
                 validate(layer)
@@ -98,7 +104,12 @@ def frame_image(spec, frame, folder, previous=None):
     duration = shot.get("tear_in", 0)
     if f < duration and frame > f:
         old = previous if previous is not None else compose(spec, frame-f-1, folder)
-        canvas = motion.transition(old, canvas, value([[0,0],[duration,1]], f, True))
+        amount = value([[0,0],[duration,1]], f, True)
+        if shot.get("transition")=="iris":
+            from PIL import Image
+            canvas = Image.composite(canvas, old, motion.matte(canvas.size,"circle",amount))
+        else:
+            canvas = motion.transition(old, canvas, amount)
     return canvas
 
 
@@ -124,7 +135,10 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind=="orbit-study":
+        if kind=="tide":
+            import tide
+            image = tide.frame(layer["preset"],f/max(1,shot["frames"]-1),folder)
+        elif kind=="orbit-study":
             from orbit_study import draw
             image = draw(layer,f/max(1,shot["frames"]-1))
         elif kind=="motif":

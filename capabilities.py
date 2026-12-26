@@ -20,6 +20,11 @@ def lesson_files(name):
 
 
 SUITES = {
+    "animation-lab": ("test_animation_lab", ("animation_lab.py","tide.py","tide_blender.py",
+                      "production.py","motion.py","night_art.py","animation.py","requirements-lab.txt",
+                      "skills/animation-lab/skill.json","skills/animation-lab/SKILL.md",
+                      "skills/animation-lab/examples/flat.json","skills/animation-lab/examples/full.json",
+                      "skills/animation-lab/scripts/render.py","skills/animation-lab/benchmarks/local.json")),
     "visual-lab": ("test_visual_lab", ("visual_lab.py","lab_run.py","orbit_study.py","video_analysis.py",
                    "production.py","night_art.py","animation.py","motion.py","requirements-lab.txt",
                    "skills/visual-lab/SKILL.md","skills/visual-lab/skill.json",

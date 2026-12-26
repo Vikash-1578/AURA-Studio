@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "coast",
+      "frames": 72,
+      "tear_in": 0,
+      "transition": "tear",
+      "layers": [
+        {
+          "kind": "tide",
+          "preset": "coast"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "frames": 72,
+      "tear_in": 10,
+      "transition": "tear",
+      "layers": [
+        {
+          "kind": "tide",
+          "preset": "type"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "frames": 72,
+      "tear_in": 10,
+      "transition": "iris",
+      "layers": [
+        {
+          "kind": "tide",
+          "preset": "water"
+        }
+      ]
+    },
+    {
+      "id": "swing",
+      "frames": 72,
+      "tear_in": 10,
+      "transition": "tear",
+      "layers": [
+        {
+          "kind": "tide",
+          "preset": "swing"
+        }
+      ]
+    }
+  ]
+}

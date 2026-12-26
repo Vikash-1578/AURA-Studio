@@ -1,0 +1,1 @@
+For missing knot frames, render the full lab to a fresh folder. Keep timeline.json beside forms/. If Blender is unavailable, use --flat. For an unreadable word inspect frames.jpg and the full moving shot. A numerical pass does not check spelling, typography or aesthetics.

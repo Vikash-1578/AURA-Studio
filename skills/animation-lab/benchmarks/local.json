@@ -1,0 +1,37 @@
+{
+  "frames": 360,
+  "seconds": 15.0,
+  "checks": {
+    "coast": {
+      "frames": 72,
+      "minimum_contrast": 48.938,
+      "mean_motion": 0.674,
+      "passed": true
+    },
+    "type": {
+      "frames": 72,
+      "minimum_contrast": 37.689,
+      "mean_motion": 5.625,
+      "passed": true
+    },
+    "water": {
+      "frames": 72,
+      "minimum_contrast": 51.326,
+      "mean_motion": 22.401,
+      "passed": true
+    },
+    "swing": {
+      "frames": 72,
+      "minimum_contrast": 30.344,
+      "mean_motion": 3.31,
+      "passed": true
+    },
+    "knot": {
+      "frames": 72,
+      "minimum_contrast": 44.388,
+      "mean_motion": 2.727,
+      "passed": true
+    }
+  },
+  "passed": true
+}
