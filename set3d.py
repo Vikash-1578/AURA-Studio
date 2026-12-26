@@ -11,7 +11,7 @@ import re
 import shutil
 import subprocess
 
-SHAPES = ("a-frame", "mound", "pole", "block")
+SHAPES = ("a-frame", "mound", "pole", "block", "guyline")
 LIGHTS = ("sun", "area", "point", "spot")
 ROOT = Path(__file__).resolve().parent
 
@@ -52,8 +52,13 @@ def validate(config):
 
 
 def fingerprint(config, draft):
-    body = json.dumps(config, sort_keys=True).encode()
-    return sha256(body+b"|draft" if draft else body).hexdigest()
+    """The description and the builder together: editing either must force a rebuild."""
+    digest = sha256(json.dumps(config, sort_keys=True).encode())
+    digest.update(b"|draft" if draft else b"|full")
+    builder = ROOT/"set_builder.py"
+    if builder.is_file():
+        digest.update(builder.read_bytes())
+    return digest.hexdigest()
 
 
 def build(description, destination, *, draft=False, blender="blender", timeout=5400):

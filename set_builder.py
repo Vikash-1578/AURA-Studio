@@ -129,6 +129,17 @@ def surface(name):
     return materials[name]
 
 
+def outward(obj):
+    """Point every normal out. A hand-built mesh can come out inside-first and shade black."""
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def smooth(obj, flag=True):
     obj.data.polygons.foreach_set("use_smooth", [flag]*len(obj.data.polygons))
 
@@ -168,35 +179,84 @@ if ridge:
     far = bpy.data.objects.new("Ridge", mesh)
     scene.collection.objects.link(far)
     far.location = (0, -ridge.get("distance", 96), 0)
+    outward(far)
     far.data.materials.append(surface(ridge.get("material", "far")))
 
 
 def a_frame(spec):
-    """A ridge-pole tent: sagging roof, one wall pushed in, the near end cut open."""
+    """A ridge-pole tent in canvas: sagging roof, wind-pushed wall, slack between poles.
+
+    Cloth is what makes it read as fabric rather than a solid: the panels carry noise
+    wrinkles that run with the ridge, the walls bow outward under their own weight, and
+    the near end can be left open where the canvas was cut.
+    """
     length = spec.get("length", 3.6)
     width, height = spec.get("width", 1.45), spec.get("height", 1.05)
-    panels = spec.get("panels", 12)
+    panels, ribs = spec.get("panels", 28), spec.get("ribs", 7)
+    wrinkle = spec.get("wrinkle", .035)
+    belly = spec.get("belly", .13)
     verts, faces = [], []
     for i in range(panels+1):
         along = i/panels
         y = -length/2 + length*along
-        verts += [(0, y, height-spec.get("sag", .18)*sin(pi*along)),
-                  (-width/2-spec.get("lean", .10)*sin(pi*along), y, 0), (width/2, y, 0)]
+        slack = sin(pi*along)                      # most sag midway between the poles
+        ridge_z = height - spec.get("sag", .20)*slack
+        for j in range(ribs+1):
+            across = j/ribs                        # 0 left hem, .5 ridge, 1 right hem
+            side = 1 if across > .5 else -1
+            run = abs(across-.5)*2                 # 1 at the hem, 0 at the ridge
+            x = side*(width/2)*run
+            z = ridge_z*(1-run)
+            bow = belly*slack*(1-run)*run*4        # canvas bellies out between poles
+            x += side*bow
+            if side < 0:
+                x -= spec.get("lean", .10)*slack*(1-run)
+            crease = noise.noise(Vector((along*7.5, across*5.5, 3.1)))*wrinkle
+            verts.append((x, y, z + crease*(1-run*.4)))
+    stride = ribs+1
     for i in range(panels):
-        a, b = 3*i, 3*(i+1)
-        faces += [(a, a+1, b+1, b), (a, b, b+2, a+2)]
-    faces.append((3*panels, 3*panels+1, 3*panels+2))
-    if spec.get("open_end", True):
-        faces.append((0, 2, 1))
-    else:
-        faces.append((0, 1, 2))
+        for j in range(ribs):
+            a = i*stride+j
+            faces.append((a, a+1, a+stride+1, a+stride))
+    far = [panels*stride+j for j in range(stride)]
+    faces.append(tuple(far))
+    if not spec.get("open_end", True):
+        faces.append(tuple(reversed(range(stride))))
     mesh = bpy.data.meshes.new(spec.get("name", "Tent"))
     mesh.from_pydata(verts, [], faces)
     mesh.update()
     obj = bpy.data.objects.new(spec.get("name", "Tent"), mesh)
     scene.collection.objects.link(obj)
-    thickness = obj.modifiers.new("Cloth", "SOLIDIFY")
-    thickness.thickness = spec.get("thickness", .025)
+    outward(obj)
+    thickness = obj.modifiers.new("Canvas", "SOLIDIFY")
+    thickness.thickness = spec.get("thickness", .02)
+    smooth(obj)
+    return obj
+
+
+def guyline(spec):
+    """A rope from a point on the tent to a peg in the snow, sagging under its own weight."""
+    start = Vector(tuple(spec.get("start", [0, 0, 1])))
+    end = Vector(tuple(spec.get("end", [1, 0, 0])))
+    steps = spec.get("steps", 10)
+    radius = spec.get("radius", .012)
+    drop = spec.get("drop", .05)
+    points = []
+    for i in range(steps+1):
+        t = i/steps
+        point = start.lerp(end, t)
+        point.z -= drop*sin(pi*t)
+        points.append(point)
+    curve = bpy.data.curves.new(spec.get("name", "Guy line"), "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = radius
+    curve.bevel_resolution = 2
+    line = curve.splines.new("POLY")
+    line.points.add(len(points)-1)
+    for point, slot in zip(points, line.points):
+        slot.co = (*point, 1)
+    obj = bpy.data.objects.new(spec.get("name", "Guy line"), curve)
+    scene.collection.objects.link(obj)
     return obj
 
 
@@ -228,7 +288,8 @@ def block(spec):
     return obj
 
 
-SHAPES = {"a-frame": a_frame, "mound": mound, "pole": pole, "block": block}
+SHAPES = {"a-frame": a_frame, "mound": mound, "pole": pole, "block": block,
+          "guyline": guyline}
 
 for spec in config.get("objects", []):
     shape = SHAPES.get(spec.get("shape"))
@@ -236,6 +297,8 @@ for spec in config.get("objects", []):
         raise ValueError("Unknown shape: " + str(spec.get("shape")))
     obj = shape(spec)
     obj.location = tuple(spec.get("at", [0, 0, 0]))
+    if spec.get("shade_flat") and hasattr(obj.data, "polygons"):
+        smooth(obj, False)
     obj.rotation_euler = tuple(radians(a) for a in spec.get("rotate_deg", [0, 0, 0]))
     obj.data.materials.append(surface(spec.get("material", "ground")))
 

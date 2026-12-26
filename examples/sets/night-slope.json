@@ -57,11 +57,22 @@
     },
     "canvas": {
       "colour": [
-        0.6,
-        0.56,
-        0.48
+        0.46,
+        0.43,
+        0.37
       ],
-      "roughness": 0.82
+      "roughness": 0.94,
+      "crust": {
+        "scale": 140,
+        "detail": 9,
+        "strength": 1.2,
+        "distance": 0.035,
+        "stretch": [
+          1,
+          1,
+          1
+        ]
+      }
     },
     "wood": {
       "colour": [
@@ -70,6 +81,33 @@
         0.13
       ],
       "roughness": 0.85
+    },
+    "rope": {
+      "colour": [
+        0.3,
+        0.27,
+        0.22
+      ],
+      "roughness": 0.95
+    },
+    "snow-cap": {
+      "colour": [
+        0.8,
+        0.85,
+        0.93
+      ],
+      "roughness": 0.38,
+      "crust": {
+        "scale": 90,
+        "detail": 6,
+        "strength": 0.7,
+        "distance": 0.02,
+        "stretch": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   },
   "terrain": {
@@ -105,10 +143,15 @@
       "length": 3.6,
       "width": 1.45,
       "height": 1.05,
-      "sag": 0.18,
+      "sag": 0.2,
       "lean": 0.1,
       "open_end": true,
-      "material": "canvas"
+      "material": "canvas",
+      "panels": 28,
+      "ribs": 9,
+      "wrinkle": 0.07,
+      "belly": 0.15,
+      "thickness": 0.02
     },
     {
       "shape": "pole",
@@ -141,17 +184,103 @@
       "material": "wood"
     },
     {
+      "shape": "guyline",
+      "name": "Guy north",
+      "start": [
+        1.1,
+        0.3,
+        0.92
+      ],
+      "end": [
+        2.35,
+        -0.55,
+        0.02
+      ],
+      "drop": 0.06,
+      "material": "rope",
+      "radius": 0.009
+    },
+    {
+      "shape": "guyline",
+      "name": "Guy south",
+      "start": [
+        1.1,
+        3.86,
+        0.92
+      ],
+      "end": [
+        0.05,
+        4.7,
+        0.02
+      ],
+      "drop": 0.06,
+      "material": "rope",
+      "radius": 0.009
+    },
+    {
+      "shape": "guyline",
+      "name": "Guy side",
+      "start": [
+        1.1,
+        2.1,
+        0.95
+      ],
+      "end": [
+        3.1,
+        2.45,
+        0.02
+      ],
+      "drop": 0.08,
+      "material": "rope",
+      "radius": 0.009
+    },
+    {
       "shape": "mound",
-      "name": "Drift",
+      "name": "Roof snow",
       "at": [
-        0.35,
-        3.5,
-        -0.25
+        1.05,
+        2.15,
+        0.74
       ],
       "scale": [
-        2.3,
-        1.5,
-        0.55
+        0.4,
+        1.45,
+        0.1
+      ],
+      "rotate_deg": [
+        0,
+        0,
+        -16
+      ],
+      "material": "snow-cap"
+    },
+    {
+      "shape": "mound",
+      "name": "Hem drift",
+      "at": [
+        0.1,
+        3.3,
+        -0.08
+      ],
+      "scale": [
+        1.25,
+        1.05,
+        0.3
+      ],
+      "material": "wind-snow"
+    },
+    {
+      "shape": "mound",
+      "name": "Lee drift",
+      "at": [
+        2.55,
+        1.05,
+        -0.12
+      ],
+      "scale": [
+        1.6,
+        1.1,
+        0.26
       ],
       "material": "wind-snow"
     }
@@ -160,7 +289,7 @@
     {
       "type": "sun",
       "name": "Moon",
-      "energy": 2.6,
+      "energy": 2.2,
       "colour": [
         0.64,
         0.74,
@@ -181,22 +310,43 @@
     {
       "type": "area",
       "name": "Snow bounce",
-      "energy": 180,
+      "energy": 900,
       "colour": [
-        0.3,
-        0.4,
-        0.62
+        0.34,
+        0.44,
+        0.66
       ],
-      "size": 40,
+      "size": 14,
       "at": [
-        14,
-        16,
-        9
+        9,
+        11,
+        4.2
       ],
       "target": [
-        0,
-        2,
-        0
+        1.1,
+        2.1,
+        0.55
+      ]
+    },
+    {
+      "type": "area",
+      "name": "Rim",
+      "energy": 260,
+      "colour": [
+        0.78,
+        0.86,
+        1
+      ],
+      "size": 4,
+      "at": [
+        -1.6,
+        -1.2,
+        1.9
+      ],
+      "target": [
+        1.1,
+        2.1,
+        0.7
       ]
     }
   ],
