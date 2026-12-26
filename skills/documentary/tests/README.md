@@ -1,0 +1,1 @@
+Run python -m unittest test_documentary -v. Unit tests use temporary fixtures and never download media. For the full check, run the five-beat production, open both Blender files, review visual-review.json and listen to the preview. Confirm all nine planner stages persist across a second run.

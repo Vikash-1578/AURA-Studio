@@ -20,6 +20,11 @@ def lesson_files(name):
 
 
 SUITES = {
+    "documentary": ("test_documentary", ("documentary.py","doc_art.py","apollo_scene.py",
+                    "creative.py","director.py","production.py","orchestrator.py","sound_design.py",
+                    "motion.py","night_art.py","voice.py","direction.py","examples/footprint.json",
+                    "skills/documentary/skill.json","skills/documentary/SKILL.md",
+                    "skills/documentary/scripts/assets.py","skills/documentary/references/sources.md")),
     "animation-lab": ("test_animation_lab", ("animation_lab.py","tide.py","tide_blender.py",
                       "production.py","motion.py","night_art.py","animation.py","requirements-lab.txt",
                       "skills/animation-lab/skill.json","skills/animation-lab/SKILL.md",

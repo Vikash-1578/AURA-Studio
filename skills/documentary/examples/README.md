@@ -1,0 +1,1 @@
+Use examples/footprint.json in the repository root for the complete five-shot brief. The main CLI command is produce. Standalone direct lacks the project asset stage needed to prepare the two Blender plates.

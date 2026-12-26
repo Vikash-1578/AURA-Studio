@@ -1,0 +1,3 @@
+interface:
+  display_name: "Documentary"
+  short_description: "Build a sourced Apollo 11 documentary with labeled CGI"

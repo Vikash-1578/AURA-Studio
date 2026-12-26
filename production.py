@@ -52,8 +52,12 @@ def load(path):
         if type(duration) is not int or duration < 0 or duration >= shot["frames"]:
             raise ValueError("Invalid transition length")
         for layer in shot["layers"]:
-            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide"):
+            if layer["kind"] not in ("text", "image", "sky", "ridge", "bridge", "train", "snow", "forest", "print", "moon", "study", "kinetic", "particles","editorial","rolling","eclipse","motif","orbit-study","tide","documentary"):
                 raise ValueError("Unknown layer")
+            if layer["kind"]=="documentary":
+                from documentary import SHOTS
+                if layer["preset"] not in SHOTS:
+                    raise ValueError("Unknown documentary shot")
             if layer["kind"]=="tide":
                 from tide import PLATES
                 if layer["preset"] not in PLATES:
@@ -135,7 +139,10 @@ def compose(spec, frame, folder):
         if kind == "snow":
             night_art.snow(canvas, frame, layer.get("count", 130))
             continue
-        if kind=="tide":
+        if kind=="documentary":
+            from doc_art import frame as documentary_frame
+            image = documentary_frame(layer["preset"],f/max(1,shot["frames"]-1),folder)
+        elif kind=="tide":
             import tide
             image = tide.frame(layer["preset"],f/max(1,shot["frames"]-1),folder)
         elif kind=="orbit-study":

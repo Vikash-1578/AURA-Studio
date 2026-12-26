@@ -47,6 +47,9 @@ def choose(shot, astronomy):
 
 
 def layer(key, channel):
+    import documentary
+    if key in documentary.SHOTS:
+        return dict(kind="documentary",preset=key)
     import studies
     import eclipse
     if key in MOTIFS:
@@ -78,7 +81,10 @@ def direct(board, beats):
             else:
                 flags.append([sid, "Repeated illustration retained. Review continuity."])
         kind = layer(key, board["channel"])["kind"]
-        if kind == "motif":
+        if kind == "documentary":
+            import documentary
+            title, action = documentary.SHOTS[key]
+        elif kind == "motif":
             title, action = MOTIFS[key]
         elif kind == "eclipse":
             title, action = eclipse.TITLES[key], "Show relative positions. Diagram is not to scale."
@@ -88,7 +94,7 @@ def direct(board, beats):
         mood = ("curiosity" if not i else "resolution" if i==len(shots)-1 else
                 "tension" if turn else "discovery")
         move = {"curiosity":"push","tension":"pull","discovery":"drift","resolution":"push"}[mood]
-        if key in ("receipt","tilt","miss","aligned") or kind=="study":
+        if key in ("receipt","tilt","miss","aligned") or kind in ("study","documentary"):
             move = "hold"
         elif i>=2 and all(s["camera"]!="hold" for s in shots[i-2:i]):
             changes.append([sid, "Two moving shots. Lock camera for a reading beat."])

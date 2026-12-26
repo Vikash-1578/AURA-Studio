@@ -1,0 +1,18 @@
+{
+  "channel": "veriova",
+  "brief": "The experiment in a footprint",
+  "engine": "kokoro",
+  "sources": {
+    "archive": "https://science.nasa.gov/resource/apollo-11-bootprint/",
+    "site": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html",
+    "experiment": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5878.html",
+    "map": "https://science.nasa.gov/svs/cgi-moon-kit/"
+  },
+  "beats": [
+    {"text":"चाँद पर जूते के इस निशान की तस्वीर क्यों ली गई थी?", "source":"archive", "visual":"print-detail"},
+    {"text":"अपोलो ग्यारह का चंद्रयान, चाँद की इसी जगह पर उतरा था।", "source":"site", "visual":"landing-map"},
+    {"text":"दरअसल, ये तस्वीर एक वैज्ञानिक प्रयोग का हिस्सा थी।", "source":"experiment", "visual":"archive-desk"},
+    {"text":"सवाल था, दबाव पड़ने पर चाँद की धूल का क्या होता है?", "source":"experiment", "visual":"lunar-soil"},
+    {"text":"बारीक धूल दब गई। निशान गहरा नहीं था, फिर भी जूते की लकीरें साफ़ दिख रही थीं।", "source":"experiment", "visual":"print-full"}
+  ]
+}

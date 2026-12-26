@@ -103,13 +103,21 @@ def finish(stage, data, prev, out):
     if stage == "assets":
         ideas = aura.read(prev["storyboard"]/"board.json")
         layers = [creative.layer(s["visual"], data["channel"]) for s in ideas["shots"]]
-        aura.save(out/"assets.json", dict(layers=layers, origin="AURA procedural illustrations"))
+        origin = "AURA procedural illustrations"
+        if any(layer["kind"]=="documentary" for layer in layers):
+            import documentary
+            origin = documentary.prepare(aura.ROOT/"inbox",out,layers)
+        aura.save(out/"assets.json", dict(layers=layers, origin=origin))
     elif stage == "scenes":
         lines = director.parse(prev["script"]/"script.json")
         board, _, score = director.plan(data["channel"], lines, takes)
         layers = aura.read(prev["assets"]/"assets.json")["layers"]
         ideas = aura.read(prev["storyboard"]/"board.json")
         spec = creative.timeline(ideas, board, layers)
+        if any(layer["kind"]=="documentary" for layer in layers):
+            import documentary
+            documentary.stage(prev["assets"],out)
+            documentary.score_shots(board,layers,score)
         aura.save(out/"timeline.json", spec)
         aura.save(out/"visual-review.json", creative.inspect(spec,out))
         aura.save(out/"sound.json", score)

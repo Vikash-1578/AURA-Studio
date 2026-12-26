@@ -3,6 +3,24 @@
 
 [Master Blueprint](MASTER_BLUEPRINT.md) · [Operator instructions](AGENTS.md) · [16 reference notes](references/index.md)
 
+## Cinematic Documentary Engine • Veriova
+
+The Apollo 11 example combines a graded crop and full archival photograph, an orthographic landing map and two original Blender reconstructions. The archive desk uses a volumetric spotlight and shallow depth of field. The lunar shot uses low-angle sunlight without fog. Its terrain and tread relief are illustrative. Both CGI shots are labeled. Sound cues are editorial effects.
+
+Use the local Hindi Kokoro environment with requirements-lab.txt, FFmpeg, FFprobe and Blender with Cycles. The first command below explicitly downloads two public NASA images when missing. To work offline, supply the verified files in inbox/ first. Source records, credits and limitations are in [the source ledger](skills/documentary/references/sources.md). Image digests in documentary.py pin the expected originals.
+
+```sh
+python skills/documentary/scripts/assets.py
+python aura.py new apollo-demo veriova "The experiment in a footprint"
+python aura.py plan apollo-demo
+python aura.py produce apollo-demo examples/footprint.json
+python aura.py verify documentary
+```
+
+The output is a local Hindi review MP4 at 720 × 1280, 30 fps. Each CGI shot uses 72 rendered 432 × 768 frames interpolated to recorded speech timing. The asset stage saves the editable set.blend files. The scenes stage keeps the plate sequences, photos, sound cues, contact sheet and timeline together. Copy the whole scenes folder before re-editing. Use produce for this example since direct alone does not generate the required assets. Use a new project for a revised script.
+
+The five presets are specific to this example. For another event, supply independently reviewed sources, a matching map and appropriate reconstructions. No autonomous historical research or scientific measurement is implied. Run the full preview separately from the fixture-based tests.
+
 ## Animation Engineering Lab • Tide
 
 Use a Python environment with requirements-lab.txt, FFmpeg and FFprobe on PATH. The full run also needs Blender with Cycles. Tested locally with Blender 5.3 and OptiX. It builds a new scene in a background process, with CPU rendering available if no supported GPU is selected. Use a new folder for each run.
@@ -207,7 +225,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-eight core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-nine core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 

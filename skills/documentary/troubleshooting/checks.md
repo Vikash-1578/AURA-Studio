@@ -1,0 +1,1 @@
+If either file hash changes, inspect the source record and do not silently substitute another image. A missing Blender install prevents the asset step. Once prerequisites are restored, repeat produce with the original brief. For retiming, regenerate the timeline with the matching voice takes. Keep each set of numbered frames in its shot folder.
