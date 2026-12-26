@@ -142,7 +142,7 @@ The client starts the server as a child process. No network listener, credential
 
 Append "--allow-writes" as a separate second argument after the script path to additionally expose aura_create_project, aura_checkpoint, aura_task and aura_save_memory. No arbitrary shell, installation, publishing or paid operations are exposed. Use current.revision for checkpoints and tasks, and memory[scope].revision for notes. After a conflict or lost response, resume before retrying.
 
-Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-three core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
+Run the full suite using the environment interpreter. Without the SDK, unittest skips the optional transport module. The twenty-four core capability checks are separate. The transport tests start disposable server processes, verify both permission modes, reject invalid writes and compare a second session with CLI state. No live user project is modified.
 
 ## Offline learning cards
 
@@ -405,3 +405,16 @@ python aura.py analyze-video can.mp4 --merge-cuts
 Put an authorized matching video in inbox/ before the first and last commands. Analysis covers up to 120 seconds. A matching AURA timeline provides reference boundaries. Each expected cut can match one prediction within 375 ms. The optional merged mode groups adjacent changes of at least 0.18 at eight samples per second. The default remains 0.23 with no grouping. Soft transitions can be missed and rapid cuts can merge. Compare the trial results on separate media before adopting settings.
 
 Online mode sends only the explicit public query to GitHub repository search and Wikipedia title search. Supported documentation selectors are cuts, ffmpeg, blender and animation. Failed requests appear in warnings. Source types and reported licenses are review clues only. Nothing is installed. Local sources use study formats, including authorized YouTube VTT/SRT exports. No automatic YouTube download. Experiments use the two reviewed Academy recipes and create local drafts. Read report.html and evidence.json. Remote content cannot select commands or authorize a skill.
+
+### Autonomous Experiment Lab · cut detection
+
+Provide a manifest like examples/cut-experiment.json. The example references locally produced Night Mail, Biz Blitz can story, Moon Phases and ZEST clips. Place authorized copies in inbox/ under the listed filenames. Each timeline must be beside the manifest and match the video, up to 120 seconds. The lab checks duration and rejects byte-identical duplicates. Keep related edits of a source in the same group yourself.
+
+```sh
+python aura.py experiment examples/cut-experiment.json renders/cut-run --register
+python aura.py analyze-video night-research.mp4 --profile PROFILE_ID
+```
+
+Replace PROFILE_ID with the returned cut identifier. The first clip is used to select one of 18 change floors and local motion ratios. The choice is frozen before analyzing the 2–10 validation clips. Existing strong peaks are retained. Weak peaks must stand above the median of up to five neighboring samples on either side. Peaks within three samples of a strong peak are ignored. The baseline uses merged changes at 0.18.
+
+Registration requires a higher training F1 and no new misses or extra detections on any clip, using the existing ±375 ms tolerance. Unsuccessful runs still save measured results. Review report.html and results.json in a new output folder. The HTML embeds stills from the videos. Keep it private. Profiles stay local and are opt-in. The default detector is unchanged. Edits to detector, evaluation or experiment code invalidate a profile. The gate checks these clips only. It cannot guarantee performance on new footage or identify equivalent re-encodes.

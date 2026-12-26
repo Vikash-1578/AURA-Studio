@@ -220,6 +220,10 @@ def main():
     cmd = parser.add_subparsers(dest="op", required=True)
     cmd.add_parser("skills").add_argument("query", nargs="?", default="")
     cmd.add_parser("capabilities")
+    lab = cmd.add_parser("experiment")
+    lab.add_argument("manifest")
+    lab.add_argument("folder")
+    lab.add_argument("--register", action="store_true")
     research = cmd.add_parser("research")
     research.add_argument("query")
     research.add_argument("folder")
@@ -288,6 +292,7 @@ def main():
     video.add_argument("--seconds", type=int, default=60)
     video.add_argument("--extract", action="store_true")
     video.add_argument("--merge-cuts",action="store_true")
+    video.add_argument("--profile")
     learn = cmd.add_parser("learn")
     learn.add_argument("query", nargs="?", default="")
     learn.add_argument("--channel", choices=("all", "shared", *CHANNELS), default="all")
@@ -334,6 +339,9 @@ def main():
 
 def dispatch(a):
     """Shared execution path for CLI and allowlisted MCP operations."""
+    if a.op=="experiment":
+        import experiments
+        return experiments.run(ROOT,a.manifest,a.folder,a.register)
     if a.op=="research":
         import research
         return research.research(ROOT,a.query,a.folder,a.online,a.docs,a.source,a.video,
@@ -374,7 +382,11 @@ def dispatch(a):
         return production.render(a.timeline, a.output, a.frame)
     if a.op == "analyze-video":
         import video_analysis
-        return video_analysis.analyze(ROOT, a.name, a.seconds, a.extract,merge=getattr(a,"merge_cuts",False))
+        profile=None
+        if getattr(a,"profile",None):
+            import experiments
+            profile=experiments.load_profile(ROOT,a.profile)
+        return video_analysis.analyze(ROOT, a.name, a.seconds, a.extract,merge=getattr(a,"merge_cuts",False),profile=profile)
     if a.op == "learn":
         import learning
         return learning.search(ROOT, a.query, a.channel, a.limit,

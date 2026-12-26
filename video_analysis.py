@@ -64,7 +64,20 @@ def peaks(changes, threshold, merge=False):
     return [max(group,key=changes.__getitem__) for group in groups]
 
 
-def timeline(raw, audio, duration, scores=None, merge=False):
+def adaptive(changes, floor, ratio):
+    from statistics import median
+    strong = peaks(changes,.18,True)
+    candidates = []
+    for i in peaks(changes,floor,True):
+        if any(abs(i-j)<=3 for j in strong):
+            continue
+        nearby = changes[max(1,i-5):i]+changes[i+1:i+6]
+        if nearby and changes[i]>=ratio*max(.005,median(nearby)):
+            candidates.append(i)
+    return sorted(strong+candidates)
+
+
+def timeline(raw, audio, duration, scores=None, merge=False, profile=None):
     if not raw or len(raw) % BYTES:
         raise ValueError("No complete sampled frames")
     frames = [raw[i:i+BYTES] for i in range(0, len(raw), BYTES)]
@@ -72,7 +85,7 @@ def timeline(raw, audio, duration, scores=None, merge=False):
     for i in range(1, len(frames)):
         delta = sum(abs(a-b) for a, b in zip(frames[i-1], frames[i])) / (255 * BYTES)
         changes.append(delta)
-    cuts = [0]+peaks(changes,.18 if merge else THRESHOLD,merge)
+    cuts = [0]+(adaptive(changes,**profile) if profile else peaks(changes,.18 if merge else THRESHOLD,merge))
     if scores is not None:
         scores.extend(changes)
     scenes = []
@@ -92,7 +105,7 @@ def timeline(raw, audio, duration, scores=None, merge=False):
     return scenes
 
 
-def analyze(root, name, seconds=60, extract=False, scores=None, merge=False):
+def analyze(root, name, seconds=60, extract=False, scores=None, merge=False, profile=None):
     if not 1 <= seconds <= 120:
         raise ValueError("Choose 1 to 120 seconds")
     path = source(root, name)
@@ -128,11 +141,14 @@ def analyze(root, name, seconds=60, extract=False, scores=None, merge=False):
         offset = round((float(track.get("start_time", 0))-float(video.get("start_time", 0))) * RATE)
         offset = max(-seconds*RATE, min(seconds*RATE, offset))
         samples = array("h", [0])*max(offset, 0) + samples[max(-offset, 0):]
-    scenes = timeline(raw, samples, stop, scores, merge)
+    scenes = timeline(raw, samples, stop, scores, merge, profile)
+    merge = merge or bool(profile)
     report = dict(file=name, width=video["width"], height=video["height"], codec=video["codec_name"],
                   audio_codec=track["codec_name"] if track else None, analyzed_s=stop,
                   sample_fps=FPS, threshold=.18 if merge else THRESHOLD, merge=merge, cuts=len(scenes)-1, scenes=scenes,
                   note="Candidate cuts and pixel change only. Audio is downmixed mono. No speech analysis.")
+    if profile:
+        report["adaptive"]=profile
     if extract:
         from timeline_view import render
         folder = root / ".aura-local" / "analysis"

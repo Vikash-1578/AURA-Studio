@@ -20,6 +20,8 @@ def lesson_files(name):
 
 
 SUITES = {
+    "experiment-lab": ("test_experiments", ("experiments.py","experiment_view.py","video_analysis.py",
+                                          "research.py","examples/cut-experiment.json")),
     "research": ("test_research", ("research.py","research_view.py","video_analysis.py","academy.py","learning.py")),
     "skill-factory": ("test_academy", ("academy.py","learning.py","production.py","rolling.py")),
     "rolling-disc": ("test_disc",lesson_files("rolling-disc")),

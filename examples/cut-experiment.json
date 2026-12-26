@@ -1,0 +1,8 @@
+{
+  "training": {"video":"night-research.mp4","timeline":"night-mail.json"},
+  "validation": [
+    {"video":"can-research.mp4","timeline":"can-story.json"},
+    {"video":"moon-research.mp4","timeline":"moon-phases.json"},
+    {"video":"zest-validation.mp4","timeline":"zest.json"}
+  ]
+}

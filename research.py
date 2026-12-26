@@ -126,6 +126,10 @@ def boundaries(path,duration):
 
 def trial(scores,expected,threshold,merge=False):
     detected=[i/va.FPS for i in va.peaks(scores,threshold,merge)]
+    return evaluate(detected,expected,threshold,merge)
+
+
+def evaluate(detected,expected,threshold,merge):
     remaining=detected.copy()
     matched=[]
     missed=[]
