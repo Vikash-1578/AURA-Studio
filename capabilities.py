@@ -20,6 +20,11 @@ def lesson_files(name):
 
 
 SUITES = {
+    "script-desk": ("test_script_desk", ("script_desk.py","orchestrator.py","planner.py","studio_review.py",
+        "art_direction.py","fieldwork.py","creative.py","production.py","references/index.md",
+        "examples/desk/brief.json","examples/desk/review.json","examples/desk/shop.json",
+        "examples/desk/shop-review.json","examples/desk/time.txt","examples/desk/geometry.txt",
+        "examples/desk/faq.txt","examples/desk/coach.txt","examples/desk/sec.txt")),
     "field-production": ("test_repairs", ("fieldwork.py","field_media.py","story.py","creative.py",
         "production.py","orchestrator.py","research.py","video_analysis.py","skills/documentary/scripts/assets.py",
         "examples/dyatlov.json","aura_mcp.py","requirements-mcp.txt")),

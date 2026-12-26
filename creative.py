@@ -124,7 +124,7 @@ def timeline(board, timed, layers):
     scenes = []
     for idea, shot, art in zip(board["shots"], timed["shots"], layers, strict=True):
         frames = shot["end_frame"] - shot["start_frame"]
-        scenes.append(dict(id=shot["id"], frames=frames, layers=[art],
+        scenes.append(dict(id=shot["id"], frames=frames, layers=[art], treatment=idea.get("look","original"),
                            camera=camera(idea.get("camera","hold"), frames, board["channel"])))
     return dict(schema=1, fps=timed["fps"], scenes=scenes)
 

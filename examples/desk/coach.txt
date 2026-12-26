@@ -1,0 +1,3 @@
+operating revenues are its net sales
+operating expenses are its cost of sales and SG&A
+Operating income = operating revenues – operating expenses

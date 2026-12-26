@@ -5,9 +5,10 @@ from pathlib import Path
 # Topological order also determines which ready task is suggested first.
 STEPS = {
     "research": ((), "Researcher", "Collect sources and flag unsupported claims."),
-    "script": (("research",), "Writer", "Link narration beats to checked claims."),
+    "factcheck": (("research",), "Fact checker", "Check claims against evidence and resolve conflicts."),
+    "script": (("factcheck",), "Writer", "Write each line with sources, visual, camera, voice and pause."),
     "storyboard": (("script",), "Director", "Plan shots, timing and transitions."),
-    "voice": (("script",), "Voice editor", "Prepare authorised narration with timings."),
+    "voice": (("storyboard",), "Voice editor", "Prepare authorised narration with timings."),
     "assets": (("storyboard",), "Art director", "Record asset rights and continuity."),
     "scenes": (("assets", "voice"), "Animator", "Render scenes against narration timings."),
     "mix": (("scenes", "voice"), "Sound editor", "Align cleared cues and check speech clarity."),
@@ -58,10 +59,20 @@ def replay(history):
     return latest
 
 
+def steps_for(base, history):
+    latest = replay(history)
+    if base.get("workflow_version", 1) == 1 and "script" in latest and "factcheck" not in latest:
+        legacy = dict(STEPS)
+        legacy.pop("factcheck")
+        legacy["script"] = (("research",), "Writer", "Legacy script predates fact checking.")
+        return legacy
+    return STEPS
+
+
 def plan(root, base, history):
     latest = replay(history)
     tasks = {}
-    for name, (deps, role, instruction) in STEPS.items():
+    for name, (deps, role, instruction) in steps_for(base, history).items():
         waiting = [d for d in deps if tasks[d]["status"] != "done"]
         task = tasks[name] = dict(role=role, instruction=instruction, requires=deps)
         row = latest.get(name)
@@ -94,7 +105,7 @@ def transition(root, base, history, args):
     task, action = args.task, args.action
     allowed = {"finish": ("ready",), "block": ("ready",),
                "unblock": ("blocked",), "reopen": ("done", "stale")}
-    if before["tasks"][task]["status"] not in allowed[action]:
+    if task not in before["tasks"] or before["tasks"][task]["status"] not in allowed[action]:
         raise ValueError("Invalid transition. Inspect prerequisites and current task status.")
     event = dict(version=1, task=task, action=action)
     if action == "finish":

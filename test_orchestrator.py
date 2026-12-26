@@ -24,7 +24,7 @@ class ProductionTests(unittest.TestCase):
 
     def test_stop_and_reuse(self):
         first = studio.run("demo", self.spec, "script")
-        self.assertEqual(first["executed"], ["research","script"])
+        self.assertEqual(first["executed"], ["research","factcheck","script"])
         self.assertEqual(studio.run("demo", self.spec, "storyboard")["executed"], ["storyboard"])
         self.assertEqual(studio.run("demo", self.spec, "storyboard")["executed"], [])
 
@@ -43,7 +43,7 @@ class ProductionTests(unittest.TestCase):
         def fail(stage, data, prev, out):
             (out/"partial").write_text("unfinished")
             raise OSError("interrupted")
-        studio.run("demo", self.spec, "research")
+        studio.run("demo", self.spec, "factcheck")
         with patch.object(studio, "execute", fail), self.assertRaisesRegex(ValueError,"script failed"):
             studio.run("demo", self.spec)
         self.assertEqual(studio.run("demo", self.spec, "script")["executed"], ["script"])
@@ -63,7 +63,7 @@ class ProductionTests(unittest.TestCase):
         with patch.object(studio, "execute", simulate):
             studio.run("demo", self.spec, "voice")
             result = studio.run("demo", self.spec)
-        self.assertEqual(result["executed"], list(planner.STEPS)[4:])
+        self.assertEqual(result["executed"], list(planner.STEPS)[5:])
         self.assertFalse(result["publish"])
         self.assertEqual(studio.run("demo", self.spec)["executed"], [])
 

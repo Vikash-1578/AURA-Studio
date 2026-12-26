@@ -9,6 +9,15 @@ inbox/*
 /.venv/
 /renders/
 *.wav
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.ckpt
+*.pt
+*.gguf
+*.blend
+*.blend1
 *.onnx
 *.safetensors
 /.mcp-*/

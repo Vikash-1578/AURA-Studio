@@ -238,6 +238,9 @@ def compose(spec, frame, folder):
         if alpha < 1:
             mask = mask.point(lambda v: round(v*alpha))
         canvas.paste(patch, (a, b), mask)
+    if shot.get("treatment"):
+        import art_direction
+        canvas = art_direction.apply(canvas, shot["treatment"])
     return motion.grain(canvas, shot["grain"]) if shot.get("grain") else canvas
 
 

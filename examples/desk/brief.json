@@ -1,0 +1,93 @@
+{
+  "channel": "veriova",
+  "brief": "The shadow that misses Earth",
+  "engine": "kokoro",
+  "sources": {
+    "faq": "https://science.nasa.gov/eclipses/faq/",
+    "geometry": "https://science.nasa.gov/eclipses/geometry/",
+    "time": "https://www.timeanddate.com/eclipse/solar-eclipse.html"
+  },
+  "snapshots": {
+    "faq": "faq.txt",
+    "geometry": "geometry.txt",
+    "time": "time.txt"
+  },
+  "claims": [
+    {
+      "id": "eclipse",
+      "fact": "हर अमावस्या पर सूर्य ग्रहण क्यों नहीं होता",
+      "visual": "eclipse",
+      "citations": [
+        {
+          "source": "faq",
+          "support": "sometimes the Moon's shadow is too high above Earth and sometimes it is too low"
+        },
+        {
+          "source": "time",
+          "support": "perfect or near perfect straight line"
+        }
+      ]
+    },
+    {
+      "id": "new-moon",
+      "fact": "अमावस्या के दिन चाँद, सूरज और धरती के बीच से गुज़रता है",
+      "visual": "new-moon",
+      "citations": [
+        {
+          "source": "geometry",
+          "support": "the Moon passes between the Sun and Earth"
+        },
+        {
+          "source": "time",
+          "support": "during the New Moon phase"
+        }
+      ]
+    },
+    {
+      "id": "tilt",
+      "fact": "धरती के चारों ओर चाँद की कक्षा थोड़ी सी झुकी हुई है",
+      "visual": "tilt",
+      "turn": true,
+      "citations": [
+        {
+          "source": "faq",
+          "support": "The Moon’s orbit is \"tilted\""
+        },
+        {
+          "source": "time",
+          "support": "is inclined at an angle"
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "fact": "इसी झुकाव की वजह से चाँद की परछाईं कभी धरती के ऊपर से निकल जाती है, तो कभी नीचे से",
+      "visual": "miss",
+      "citations": [
+        {
+          "source": "faq",
+          "support": "sometimes the Moon's shadow is too high above Earth and sometimes it is too low"
+        },
+        {
+          "source": "time",
+          "support": "perfect or near perfect straight line"
+        }
+      ]
+    },
+    {
+      "id": "aligned",
+      "fact": "धरती पर जहाँ ये परछाईं पड़ती है, वहीं से हमें सूर्य ग्रहण दिखाई देता है",
+      "visual": "aligned",
+      "citations": [
+        {
+          "source": "geometry",
+          "support": "casting its shadow on Earth"
+        },
+        {
+          "source": "time",
+          "support": "where the Moon’s shadow falls"
+        }
+      ]
+    }
+  ]
+}

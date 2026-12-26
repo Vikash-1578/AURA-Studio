@@ -1,0 +1,30 @@
+{
+  "reviewer": "Codex (source review, 2026-12-26)",
+  "claims": {
+    "eclipse": {
+      "verdict": "supported",
+      "reason": "NASA describes misses. Time and Date requires close alignment. This is an opening question.",
+      "binding": "6d8eab38faec5b5c90280e94153e9a73a30784060b55883208f000b4b2bc612a"
+    },
+    "new-moon": {
+      "verdict": "supported",
+      "reason": "NASA describes the transit. Time and Date places this geometry at new moon, without exact alignment every month.",
+      "binding": "3c27e2efa1430d3903d579ef14a062d959f87fff4e7153bf64c741b35261af41"
+    },
+    "tilt": {
+      "verdict": "supported",
+      "reason": "Both describe an inclined lunar orbit. No numerical precision is claimed.",
+      "binding": "e0b39c1d2b42ebd5fb25fb36caa026c2ceaa6bc7ae2434578d2662411711f2af"
+    },
+    "miss": {
+      "verdict": "supported",
+      "reason": "NASA explicitly describes both directions of the miss. Time and Date explains the necessary alignment.",
+      "binding": "98cbde4a68a36d319b07e829da6d433debf34dde211d636851b4699e549c0e3d"
+    },
+    "aligned": {
+      "verdict": "supported",
+      "reason": "NASA describes the footprint. Time and Date restricts visibility to that area.",
+      "binding": "ed2ed65329e6b148940d1eee3cdeb4f90083dbfd24d56c9415a95c5b6b82cfa9"
+    }
+  }
+}

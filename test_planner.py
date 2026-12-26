@@ -23,7 +23,7 @@ class Workflow(unittest.TestCase):
 
     def test_full_flow(self):
         self.assertEqual(self.cli("plan", "film")["ready"], ["research"])
-        for name in "research script voice storyboard assets scenes mix edit qa".split():
+        for name in "research factcheck script storyboard voice assets scenes mix edit qa".split():
             result = self.act(name)
         self.assertEqual(result["status"], "review")
         plan = self.cli("plan", "film")
@@ -33,7 +33,8 @@ class Workflow(unittest.TestCase):
 
     def test_parallel_and_reopen(self):
         self.act("research")
-        self.assertEqual(self.act("script")["ready"], ["storyboard", "voice"])
+        self.act("factcheck")
+        self.assertEqual(self.act("script")["ready"], ["storyboard"])
         self.act("storyboard")
         self.act("voice")
         self.act("assets")
@@ -42,8 +43,8 @@ class Workflow(unittest.TestCase):
         self.assertEqual(self.cli("resume", "film")["current"]["status"], "blocked")
         self.act("storyboard", "reopen", "--reason", "New shot")
         result = self.act("storyboard")
-        self.assertEqual(result["ready"], ["assets"])
-        self.assertEqual(self.cli("plan", "film")["tasks"]["voice"]["status"], "done")
+        self.assertEqual(result["ready"], ["voice", "assets"])
+        self.assertEqual(self.cli("plan", "film")["tasks"]["voice"]["status"], "ready")
 
     def test_block_and_conflict(self):
         self.assertEqual(self.act("research", "block", "--reason", "No source")["status"], "blocked")

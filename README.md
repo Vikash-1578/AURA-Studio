@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[Start here for research, fact checking, line direction and two offline pilots](SCRIPT_DESK.md)
+
 [External tool setup, tested examples and licence ledger](toolbridge/README.md)
 
 [Production plan and next listening test](PRODUCTION_PLAN.md)
@@ -97,11 +99,11 @@ python aura.py resume eclipse-demo
 python aura.py produce eclipse-demo examples/eclipse.json
 ```
 
-Omit the stop point for a single run. The nine planner stages save a source ledger, validate the supplied narration, plan shots, generate voice takes, register procedural art, render against recorded durations, mix effects and speech, mux a portrait MP4 and check timing, dimensions, loudness and peak. The final mix uses numbered raw takes, not the processed combined voice file. The CLI prints the local preview path. Review the video and rights before use. No upload or publication occurs.
+Omit the stop point for a single run. The ten planner stages save a source ledger, check evidence, prepare narration and direction, plan shots, generate voice takes, register procedural art, render against recorded durations, mix effects and speech, mux a portrait MP4 and check timing, dimensions, loudness and peak. Directed projects mix the combined directed recording and prefer its processed version when available. The CLI prints the local preview path. Review the video and rights before use. No upload or publication occurs.
 
 The example draws on NASA's [eclipse FAQ](https://science.nasa.gov/eclipses/faq/) and [eclipse geometry](https://science.nasa.gov/eclipses/geometry/). Diagrams exaggerate angles and distances. Operators provide reviewed lines and source links. The original offline example texts and source URLs are fingerprinted. For changed scripts and new subjects, run gather before produce. See [the evidence and media guide](RECHECK.md). Choose a visual from eclipse, new-moon, tilt, miss, aligned or the keys in studies.NAMES. Use kokoro or voxcpm2 with its own local dependencies. Only Kokoro has been exercised end to end on this example.
 
-Retry the same command after fixing a failure. Completed stages are reused after checking the brief and artifact hashes. New attempts preserve earlier folders. Keep notes outside stage folders. If evidence changes, inspect the plan and reopen the affected task using its current revision. For a changed brief or an unrelated manual project, use a fresh ID. Code or model changes alone do not invalidate cached work. Automated tests use stand-ins for the full nine-stage handoff and exercise the real planning and diagram code separately.
+Retry the same command after fixing a failure. Completed stages are reused after checking the brief and artifact hashes. New attempts preserve earlier folders. Keep notes outside stage folders. If evidence changes, inspect the plan and reopen the affected task using its current revision. For a changed brief or an unrelated manual project, use a fresh ID. Code or model changes alone do not invalidate cached work. Automated tests use stand-ins for the full ten-stage handoff and exercise the real planning and diagram code separately.
 
 ## Start here
 
@@ -248,7 +250,7 @@ Project notes travel with the project folder. Other scopes live in .aura-local/ 
 
 Run `python aura.py plan ID` on any project. This offline planner includes the project brief and channel in a fixed workflow. It proposes the next ready task and lists prerequisites, assigned roles and blockers. The operator or a connected assistant performs the creative work. No model, renderer or publisher runs automatically.
 
-Research → script → storyboard and voice. Storyboard unlocks assets. Assets and voice unlock scenes → mix → edit → QA → owner review. Roles can work independently, but saves must be serialised.
+Research → factcheck → script → storyboard. Storyboard unlocks voice and assets. Assets and voice unlock scenes → mix → edit → QA → owner review. Roles can work independently, but saves must be serialised.
 
 Example for a new project at revision 0. Before finishing research, create and check a real sources.md inside projects/pilot.aura/. Substitute the latest project revision if other checkpoints exist.
 

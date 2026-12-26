@@ -8,22 +8,26 @@ import aura
 import planner
 
 
-def run(key, spec, until="qa"):
+def run(key, spec, until="qa", review=None, online=False):
     root = aura.project(key)
+    if review:
+        review = Path(review).absolute()
     raw = Path(spec).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     data = json.loads(raw.decode("utf-8-sig"))
     if data.get("review_required"):
         raise ValueError("Review the research ledger and narration before production")
-    import fieldwork
-    fieldwork.validate(data)
+    import script_desk as editorial
+    if ("claims" in data) == ("beats" in data):
+        raise ValueError("Supply either claims or a legacy beats brief")
+    data.pop("_review", None)
     base, history = aura.state(key)
     if (base["channel"], base["brief"]) != (data["channel"], data["brief"]):
         raise ValueError("Project and brief differ")
     if data["engine"] not in ("kokoro", "voxcpm2") or until not in planner.STEPS:
         raise ValueError("Unsupported engine or stop point")
     outputs, executed = {}, []
-    for stage in planner.STEPS:
+    for stage in planner.steps_for(base, history):
         plan = planner.plan(root, base, history)
         task = plan["tasks"][stage]
         if plan["issues"]:
@@ -41,7 +45,12 @@ def run(key, spec, until="qa"):
             try:
                 if stage=="research":
                     import field_media
-                    field_media.snapshot(data["beats"],Path(spec).resolve().parent,folder)
+                    base_dir = Path(spec).resolve().parent
+                    if "claims" in data:
+                        editorial.collect(data, base_dir, online, folder)
+                    field_media.snapshot(data.get("claims", data.get("beats")), base_dir, folder)
+                if stage == "factcheck" and review:
+                    data["_review"] = aura.read(review)
                 execute(stage, data, outputs, folder)
                 files = inventory(root, folder)
                 if not files:
@@ -60,9 +69,13 @@ def run(key, spec, until="qa"):
         else:
             raise ValueError("Stage unavailable: " + stage)
         outputs[stage] = folder
+        if stage == "factcheck" and review and aura.read(folder/"factcheck.json") != aura.read(review):
+            raise ValueError("Changed review. Reopen factcheck before continuing.")
+        if stage == "script" and (folder/"script.json").exists():
+            data["beats"] = aura.read(folder/"script.json")
         if stage == until:
             break
-    return dict(id=key, executed=executed, revision=len(history), next=plan["next"],
+    return dict(id=key, artifacts={k:str(v) for k,v in outputs.items()}, executed=executed, revision=len(history), next=plan["next"],
                 preview=str(outputs["edit"]/"preview.mp4") if "edit" in outputs else None,
                 publish=False)
 
@@ -84,19 +97,24 @@ def voice_profile(data):
 
 def execute(stage, data, prev, out):
     import director
-    beats = data["beats"]
+    beats = data.get("beats", data.get("claims"))
     if stage == "research":
         if not isinstance(beats, list) or not 1 <= len(beats) <= 30:
             raise ValueError("Expected 1–30 beats")
         import fieldwork
-        fieldwork.validate(data)
+        if "claims" not in data:
+            fieldwork.validate(data)
         aura.save(out/"ledger.json", data)
+    elif stage == "factcheck":
+        import script_desk as editorial
+        editorial.check(aura.read(prev["research"]/"ledger.json"), data.get("_review"), out)
     elif stage == "script":
-        aura.save(out/"script.json", beats)
-        director.parse(out/"script.json")
-    elif stage == "storyboard":
+        import script_desk as editorial
+        ledger = aura.read(prev["research"]/"ledger.json")
+        beats = editorial.write(ledger, aura.read(prev["factcheck"]/"factcheck.json"))
+        aura.save(out/"draft.json", beats)
         import creative
-        lines = director.parse(prev["script"]/"script.json")
+        lines = director.parse(out/"draft.json")
         board, voice, _ = director.plan(data["channel"], lines)
         import direction
         for cue,beat in zip(voice,beats,strict=True):
@@ -108,8 +126,23 @@ def execute(stage, data, prev, out):
         creative.direct(board, beats)
         import field_media
         field_media.plan(board,beats)
-        aura.save(out/"board.json", board)
-        aura.save(out/"voice.json", voice)
+        editorial.save_script(out, beats, board, voice, voice_profile(data), data["engine"])
+    elif stage == "storyboard":
+        if (prev["script"]/"board.json").exists():
+            for name in ("board.json", "voice.json"):
+                aura.save(out/name, aura.read(prev["script"]/name))
+        else:
+            # Regenerate direction only for pre-v2 projects.
+            import creative, direction, field_media
+            board, voice, _ = director.plan(data["channel"], director.parse(prev["script"]/"script.json"))
+            for cue, beat in zip(voice, beats, strict=True):
+                cue.update({k:beat[k] for k in ("delivery","pause_ms") if k in beat})
+                cue["text"] = direction.pronounce(cue["text"], data.get("pronunciations", {}))
+            direction.validate(voice)
+            creative.direct(board, beats)
+            field_media.plan(board, beats)
+            aura.save(out/"board.json", board)
+            aura.save(out/"voice.json", voice)
     elif stage == "voice":
         import direction
         direction.render(data["engine"], prev["storyboard"]/"voice.json", out/"takes",

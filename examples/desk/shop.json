@@ -1,0 +1,60 @@
+{
+  "channel": "biz-blitz",
+  "brief": "Sales and operating profit",
+  "engine": "kokoro",
+  "sources": {
+    "sec": "https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide",
+    "coach": "https://www.accountingcoach.com/income-statement/explanation"
+  },
+  "snapshots": {
+    "sec": "sec.txt",
+    "coach": "coach.txt"
+  },
+  "claims": [
+    {
+      "id": "tag",
+      "fact": "एक दुकान की बिक्री और उसके मुनाफ़े में क्या फ़र्क़ है",
+      "visual": "tag",
+      "citations": [
+        {
+          "source": "sec",
+          "support": "costs of sales from the net revenues"
+        },
+        {
+          "source": "coach",
+          "support": "operating revenues are its net sales"
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "fact": "बिक्री की रकम में से माल की लागत और दुकान चलाने के खर्च घटते हैं",
+      "visual": "receipt",
+      "citations": [
+        {
+          "source": "sec",
+          "support": "operating expenses are deducted from gross profit"
+        },
+        {
+          "source": "coach",
+          "support": "operating expenses are its cost of sales and SG&A"
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "fact": "जो बचता है, वो है कारोबार का मुनाफ़ा, ब्याज और टैक्स घटाने से पहले",
+      "visual": "coin",
+      "citations": [
+        {
+          "source": "sec",
+          "support": "operating profit before interest and income tax expenses"
+        },
+        {
+          "source": "coach",
+          "support": "Operating income = operating revenues – operating expenses"
+        }
+      ]
+    }
+  ]
+}

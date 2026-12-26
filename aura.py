@@ -62,7 +62,7 @@ def required(value):
 
 def create(a):
     p = project(a.id)
-    meta = dict(schema=1, id=a.id, channel=a.channel, brief=required(a.brief),
+    meta = dict(schema=1, workflow_version=2, id=a.id, channel=a.channel, brief=required(a.brief),
                 budget_inr=0, publish=False, created=now(), revision=0,
                 next="Verify sources and prepare the claim ledger.")
     p.mkdir(parents=True)
@@ -382,11 +382,31 @@ def main():
     gather.add_argument("spec", type=Path)
     gather.add_argument("folder", type=Path)
     gather.add_argument("--online",action="store_true")
+    looks = cmd.add_parser("looks")
+    looks.add_argument("timeline", type=Path)
+    looks.add_argument("sheet", type=Path)
+    cmd.add_parser("reference-audit")
+    cmd.add_parser("growth").add_argument("csv", type=Path)
+    chapters = cmd.add_parser("chapters")
+    chapters.add_argument("output", type=Path)
+    chapters.add_argument("clips", type=Path, nargs="+")
     produce = cmd.add_parser("produce")
     produce.add_argument("id")
     produce.add_argument("spec", type=Path)
+    produce.add_argument("--review", type=Path)
+    produce.add_argument("--online", action="store_true")
     produce.add_argument("--until", choices=planner.STEPS, default="qa")
     a = parser.parse_args()
+    if a.op == "looks":
+        import art_direction
+        return art_direction.compare(a.timeline, a.sheet)
+    if a.op in ("growth","reference-audit","chapters"):
+        import studio_review
+        if a.op == "growth":
+            return studio_review.growth(a.csv)
+        if a.op == "chapters":
+            return studio_review.chapters(a.clips,a.output)
+        return studio_review.references(ROOT)
     if a.op == "story":
         import story
         return story.draft(a.topic,a.folder,a.online)
@@ -395,7 +415,7 @@ def main():
         return fieldwork.gather(a.spec,a.folder,a.online)
     if a.op == "produce":
         import orchestrator
-        return orchestrator.run(a.id, a.spec, a.until)
+        return orchestrator.run(a.id, a.spec, a.until, a.review, a.online)
     if a.op == "verify":
         import capabilities as registry
         if a.target != "all" and a.target not in registry.SUITES:

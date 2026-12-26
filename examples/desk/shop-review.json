@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex (source review, 2026-12-26)",
+  "claims": {
+    "tag": {
+      "verdict": "supported",
+      "reason": "The question contrasts sales with profit. Both sources distinguish net sales from earnings.",
+      "binding": "fb72065c6f3dfba8ad65472c05b63059a8ecde0f4f9104e18355e72d19350a46"
+    },
+    "receipt": {
+      "verdict": "supported",
+      "reason": "Retail illustration assumes net sales and covers merchandise plus other operating costs.",
+      "binding": "fcef5cbff6ea7f89c73d52698daf68a211cff636068f2f57e187d0a56795cfd1"
+    },
+    "coin": {
+      "verdict": "supported",
+      "reason": "The SEC names the pre-interest and income tax subtotal. The second source supplies the operating income equation.",
+      "binding": "3935fe3df46bcdaadc444f5094c78db27363ff4de2df2c5bb68f95835b1a1344"
+    }
+  }
+}
