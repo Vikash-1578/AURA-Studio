@@ -26,6 +26,8 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def fetch(url):
+    if not isinstance(url,str) or not url.startswith("https://"):
+        raise ValueError("Read public HTTPS sources only")
     req=Request(url,headers={"User-Agent":"AURAStudioResearch/1.0","Accept-Encoding":"identity"})
     with build_opener(NoRedirect).open(req,timeout=12) as stream:
         data=stream.read(3000001)

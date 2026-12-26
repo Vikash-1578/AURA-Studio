@@ -47,7 +47,13 @@ class CapabilityTests(unittest.TestCase):
         self.check("failed")
         self.simulate("Ran 0 tests in 0.0s\nOK")
         self.check("failed")
+        # A run that only skipped is missing evidence, not a failure, and must say so.
         self.simulate("Ran 1 test in 0.0s\nOK (skipped=1)")
+        self.check("incomplete")
+        row = cap.inspect(self.root, self.key)
+        self.assertEqual(row["skipped"], 1)
+        self.assertIn("skipped", row["next"])
+        self.simulate("Ran 2 tests in 0.0s\nOK (expected failures=1, unexpected successes=1)")
         self.check("failed")
 
     def test_timeout(self):

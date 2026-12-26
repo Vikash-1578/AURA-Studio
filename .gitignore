@@ -11,3 +11,4 @@ inbox/*
 *.wav
 *.onnx
 *.safetensors
+/.mcp-*/

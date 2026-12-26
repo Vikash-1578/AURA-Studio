@@ -5,5 +5,11 @@
     2
   ],
   "direction": "Cinematic documentary, layered paper, archival texture, restrained accents and parallax.",
-  "review": "Label reconstructions. Verify dates, maps and period details."
+  "review": "Label reconstructions. Verify dates, maps and period details.",
+  "voice": {
+    "speaker": "hm_psi",
+    "style": "Warm male Hindi documentary narrator",
+    "level": true,
+    "process": "veriova"
+  }
 }

@@ -4,5 +4,11 @@
     3
   ],
   "direction": "Bright product-led business stories, maps, bold figures, mechanisms and trade routes.",
-  "review": "Source numbers and periods. Avoid misleading scales."
+  "review": "Source numbers and periods. Avoid misleading scales.",
+  "voice": {
+    "speaker": "hm_omega",
+    "style": "Energetic male Hindi business presenter",
+    "level": true,
+    "process": "biz-blitz"
+  }
 }

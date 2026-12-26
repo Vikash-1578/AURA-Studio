@@ -1,1 +1,2 @@
+# Tested pin for the local MCP bridge. aura_mcp.py also runs on mcp 2.x.
 mcp==1.30.0

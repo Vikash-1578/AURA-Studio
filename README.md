@@ -193,11 +193,13 @@ Finish records a SHA-256 digest of one nonempty project-relative file. Check the
 
 The built-in mappings cover project handoff, memory, production planning, skill discovery, offline learning, local video analysis, portrait rendering, motion graphics, product CGI, WAV export and hardware checks. Each mapping in capabilities.py lists a reviewed test module and inputs. Review the code first in an unfamiliar checkout. New skill manifests cannot register commands. Extend the mapping when dependencies change.
 
-A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, successful run without skips and matching inputs get L3. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
+A discovered skill without a mapping or a missing required input gets L0. A mapped implementation with inputs gets L2. Only a positive test count, a successful run and matching inputs get L3. A suite that passes but skips a test is reported as incomplete with the skip count and stays at L2, because the skipped part is unproven on this machine. Install the dependency the log names, then verify again. The registry does not automatically award L1 research credit, L4 production readiness or L5 benchmark status.
 
 Each local .aura-local/checks/ID.json contains the latest run, UTC time, suite, test output, platform, Python version and input hashes. Rerunning replaces the previous report. Changed tracked inputs or runtime invalidate a pass. These local reports are editable and do not prove authorship. Keep them out of Git and rerun verification on a fresh clone. The dashboard measures the declared inputs only.
 
 ## Hardware and portrait encoding
+
+`python aura.py doctor` also reports a readiness block: which local packages are importable (NumPy, Pillow, OpenCV, ONNX Runtime, PyTorch, kokoro-onnx, voxcpm, mcp) and whether the Kokoro model files and the VoxCPM2 snapshot are present, with the folders it checked. It reads the filesystem and import metadata only; it never loads a model.
 
 Run `python aura.py hardware` for a local snapshot. Windows reports CPU name, logical threads, usable and available physical RAM, and display adapters. Linux memory uses /proc/meminfo when present. NVIDIA memory uses nvidia-smi where available. Missing readings remain null or empty. Display enumeration can include integrated GPUs with no dedicated VRAM measurement.
 
@@ -207,7 +209,7 @@ The fastest passing median suggests an encoder. For a simple preview, the initia
 
 ## Optional local MCP server
 
-The CLI remains standard-library only. For the bridge, install the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk) in a separate environment. Tested on Windows with Python 3.11 and mcp 1.30.0.
+The CLI remains standard-library only. For the bridge, install the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk) in a separate environment. The pinned 1.30.0 and the current 2.x line both work: the bridge imports FastMCP on 1.x and the renamed MCPServer on 2.x, and the transport suite passes on both. Verified on Windows with Python 3.11 against mcp 1.30.0 and mcp 2.4.1.
 
 ~~~powershell
 python -m venv .venv
@@ -355,13 +357,37 @@ In comparison.wav the original plays first, followed by 800 ms of silence and th
 ### Direct Hindi narration
 
 ```sh
-python aura.py direct-voice kokoro examples/direction.json renders/moon-k
-python aura.py direct-voice voxcpm2 examples/direction.json renders/moon-v
+python aura.py direct-voice kokoro examples/direction.json renders/moon-k --channel veriova
+python aura.py direct-voice voxcpm2 examples/direction.json renders/moon-v --channel biz-blitz
+python aura.py direct-voice kokoro examples/direction.json renders/moon-dry --dry
 ```
 
 Use 1–30 cues, up to 300 characters each and 120 seconds total. Each cue needs text, delivery (neutral, curious, suspense or reveal) and pause_ms (0–5000). Both engines use FFmpeg tempo changes and relative line levels. VoxCPM2 also receives a style prompt. Separately generated takes can vary in speaker identity. Review by ear for consistency, pronunciation and intended emotion.
 
 Keep the original line WAVs. The joined directed.wav has a timeline.json with zero-based sample ranges (end excluded). Pauses add digital silence between padded takes. Use master-voice with --keep-pauses to preserve timing.
+
+### Channel voice profiles
+
+Each channel file carries a voice block: a Kokoro speaker, a VoxCPM2 style prompt, level matching and the processing preset. `--channel` loads it, `--speaker` and `--style` override one field, and `--dry` turns the processing off. A profile key that does not apply to the chosen engine is dropped, so Kokoro never receives a style prompt and VoxCPM2 never receives a speaker name. A production brief may carry its own voice block, which overrides the channel for that film.
+
+| Channel | speaker (Kokoro) | style (VoxCPM2) | level | process |
+|---|---|---|---|---|
+| veriova | hm_psi | Warm male Hindi documentary narrator | true | veriova |
+| biz-blitz | hm_omega | Energetic male Hindi business presenter | true | biz-blitz |
+
+With level matching on, every cue is moved to one spoken level, by at most 12 dB, before its delivery gain. Separately generated takes drift in loudness and the match removes that drift, so the only level differences left are the ones the direction asked for. Each cue records its own level_db.
+
+With a processing preset, direction writes a second file beside the dry take: directed-processed.wav, the same length and sample rate, carrying the channel high-pass, EQ and compression. The delivery emphasis is applied after that chain, so the compressor cannot flatten it. The dry directed.wav is never overwritten. The score records which file the mix must use, and report.json names it in dialogue_source. Measured on the eclipse brief: the four neutral lines went from a 1.67 dB spread to 0.36 dB, and the reveal line moved from 1.21 dB below the opening line to 0.88 dB above it, against an intended +1.2 dB.
+
+### Pronunciation dictionary
+
+A production brief may carry a pronunciations object mapping a written form to the spoken form. The storyboard stage rewrites the narration cues before synthesis, so the respelling reaches both the voice engine and the stored cue text, and the scenes stage keeps planning against the same words. Entries are applied longest first, on whole words when the entry starts and ends with a letter or digit, and are case sensitive. Use at most 200 entries, each 1-60 characters mapped to at most 120.
+
+```json
+{"pronunciations": {"AI": "ए आई", "API": "ए पी आई"}}
+```
+
+Use it for English abbreviations inside Hindi narration, product names and numbers the engine reads wrongly. It changes the spoken text only. It does not change the beat text in the brief, the sources or the evidence binding, so run gather again only when the narration itself changes.
 
 ### Review Hindi takes offline
 

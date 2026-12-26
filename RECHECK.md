@@ -17,7 +17,7 @@ Check the logs for failures and skips. The MCP transport tests require mcp==1.30
 
 ## 2. Reproduce the Dyatlov preview
 
-To work offline, unzip Dyatlov-Recheck.zip and use the path to Ural-Study/brief.json in place of renders/ural/brief.json below. Skip gather for that bundle. To fetch a fresh copy, run
+To work offline, point the commands below at a bundle you have already gathered and keep its brief.json path in place of renders/ural/brief.json. Skip gather for that bundle. To fetch a fresh copy, run
 
 ```sh
 python aura.py gather examples/dyatlov.json renders/ural --online

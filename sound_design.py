@@ -103,7 +103,10 @@ def mix(spec, takes, dest, bed=None):
         raise ValueError("Directed narration present. Re-plan the score against these takes.")
     if "directed" in config:
         track = config["directed"]
-        x = read(Path(takes)/"directed.wav",61,1).ravel()
+        name = track.get("file","directed.wav")
+        if name not in ("directed.wav","directed-processed.wav"):
+            raise ValueError("Unknown directed narration file")
+        x = read(Path(takes)/name,61,1).ravel()
         if any(tempo!=1 for _,tempo in config["lines"]) or np.max(abs(x))<.001:
             raise ValueError("Silent directed audio or double tempo processing")
         loc = region(track["offset"],len(x),n)
@@ -169,7 +172,8 @@ def mix(spec, takes, dest, bed=None):
             if w.getnframes()!=n:
                 raise ValueError("Mix duration changed")
         report = dict(seconds=n/RATE,lines=timings,master=stats,rate=RATE,
-                      dialogue_source="directed.wav" if "directed" in config else "raw lines",
+                      dialogue_source=config["directed"].get("file","directed.wav")
+                      if "directed" in config else "raw lines",
                       max_duck_db=round(float(-20*np.log10(gain.min())),2))
         (out/"report.json").write_text(json.dumps(report,indent=2),encoding="utf8")
         out.rename(target)

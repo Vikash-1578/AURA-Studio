@@ -93,6 +93,23 @@ def tone(data, rate, preset):
                          low_mid_hz=freq,low_mid_db=cut,warmth_db=warm)
 
 
+def sweeten(source, target, preset):
+    """Apply only the channel tone chain, keeping pacing, timing and length identical."""
+    if preset not in ("veriova","biz-blitz"):
+        raise ValueError("Unknown preset")
+    source, target = Path(source), Path(target)
+    if target.exists() or target.is_symlink():
+        raise ValueError("Choose a new processed filename")
+    data, rate = pcm(source)
+    filters, settings = tone(data, rate, preset)
+    ff(["-i",str(source),"-af",",".join(filters),"-c:a","pcm_s16le",str(target)])
+    processed, after = pcm(target)
+    if after != rate or len(processed) != len(data):
+        raise ValueError("Voice processing changed the take length")
+    settings["peak_dbfs"] = round(20*math.log10(max(1, abs(processed).max())/32768), 2)
+    return settings
+
+
 def master(source, destination, preset="veriova", keep_pauses=False):
     if preset not in ("veriova","biz-blitz"):
         raise ValueError("Unknown preset")

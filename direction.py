@@ -1,7 +1,9 @@
 """Render Hindi narration cues offline, keeping generated takes for review."""
 import json
+import math
 import os
 from pathlib import Path
+import re
 import tempfile
 
 import voice
@@ -14,6 +16,48 @@ MODES = {
     "suspense": ("quiet, restrained tension", .92, -1.5),
     "reveal": ("confident with a clear emphasis", .97, 1.2),
 }
+PRESETS = ("veriova", "biz-blitz")
+STYLE = "Warm male Hindi documentary narrator"
+LEVEL_DBFS = -20.0  # spoken level each cue is matched to before its delivery gain
+LEVEL_LIMIT = 12.0  # most a single cue may be moved to reach it
+
+
+def pronounce(text, table):
+    """Respell words the engine reads wrongly. Longest entry wins, case sensitive."""
+    if not isinstance(table, dict) or len(table) > 200:
+        raise ValueError("Use at most 200 pronunciation entries")
+    for word, spoken in sorted(table.items(), key=lambda pair: -len(pair[0])):
+        if (not isinstance(word, str) or not isinstance(spoken, str) or not word.strip()
+                or not spoken.strip() or not 1 <= len(word) <= 60 or len(spoken) > 120):
+            raise ValueError("Map 1-60 characters to 1-120 characters of spoken text")
+        pattern = re.escape(word)
+        if word[0].isalnum():
+            pattern = r"\b" + pattern
+        if word[-1].isalnum():
+            pattern += r"\b"
+        text = re.sub(pattern, lambda _, value=spoken: value, text)
+    return text
+
+
+def speech(engine, profile):
+    """Resolve the speaker, style prefix and processing for one channel profile."""
+    profile = dict(profile or {})
+    if set(profile) - {"speaker", "style", "level", "process"}:
+        raise ValueError("A voice profile takes speaker, style, level and process")
+    speaker, style = profile.get("speaker"), profile.get("style")
+    if speaker is not None and (not isinstance(speaker, str)
+                                or not re.fullmatch("[a-z]{2}_[a-z]+", speaker)):
+        raise ValueError("Invalid speaker name")
+    if style is not None and (not isinstance(style, str) or not 1 <= len(style.strip()) <= 120):
+        raise ValueError("Keep the voice style between 1 and 120 characters")
+    if not isinstance(profile.get("level", True), bool):
+        raise ValueError("Voice profile level is true or false")
+    preset = profile.get("process")
+    if preset is not None and preset not in PRESETS:
+        raise ValueError("Process with a known channel preset")
+    return dict(speaker=speaker if engine == "kokoro" else None,
+                style=(style or STYLE).strip() if engine == "voxcpm2" else None,
+                level=profile.get("level", True), process=preset)
 
 
 def validate(cues):
@@ -28,32 +72,34 @@ def validate(cues):
             raise ValueError(f"Invalid direction cue {i}")
 
 
-def render(engine, script, folder, *, selector=None):
+def render(engine, script, folder, *, selector=None, profile=None):
     import numpy as np
     dest = Path(folder).absolute()
     if dest.exists() or dest.is_symlink():
         raise ValueError("Choose a new output folder")
     cues = script if isinstance(script, list) else json.loads(Path(script).read_text(encoding="utf-8-sig"))
     validate(cues)
+    voiced = speech(engine, profile)
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     try:
         model = voice.load_model(engine) if selector is None else None
     except ImportError as exc:
         raise ValueError("Missing speech dependency: " + str(exc)) from exc
     dest.parent.mkdir(parents=True, exist_ok=True)
-    chunks, timeline, cursor, rate = [], [], 0, None
+    chunks, flats, timeline, cursor, rate = [], [], [], 0, None
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         out = Path(temp)/"takes"
         out.mkdir()
         for i, cue in enumerate(cues, 1):
             hint, tempo, gain = MODES[cue["delivery"]]
-            style = "Warm male Hindi documentary narrator, " + hint if engine == "voxcpm2" else None
+            style = f"{voiced['style']}, {hint}" if engine == "voxcpm2" else None
             raw = out/f"line-{i:02}.wav"
             if selector is None:
-                samples, hz = voice.synth(engine, cue["text"].strip(), "hi", style=style, model=model)
+                samples, hz = voice.synth(engine, cue["text"].strip(), "hi",
+                                          speaker=voiced["speaker"], style=style, model=model)
                 voice.export(samples, hz, raw)
             else:
-                hz = selector.pick(i, cue, style, raw)
+                hz = selector.pick(i, cue, style, raw, voiced["speaker"])
             if rate is not None and rate != hz:
                 raise ValueError("Inconsistent sample rate")
             rate = int(hz)
@@ -68,16 +114,43 @@ def render(engine, script, folder, *, selector=None):
             if fade:
                 audio[:fade] *= np.linspace(0,1,fade)
                 audio[-fade:] *= np.linspace(1,0,fade)
+            # Match every cue to one spoken level so the delivery gain is the only difference.
+            level = 0.0
+            if voiced["level"]:
+                loudness = float(np.sqrt(np.mean(audio**2)))
+                if loudness > 0:
+                    level = max(-LEVEL_LIMIT, min(LEVEL_LIMIT,
+                                                  LEVEL_DBFS-20*math.log10(loudness)))
             gap = round(rate*cue["pause_ms"]/1000)
-            chunks.extend([audio*10**(gain/20), np.zeros(gap)])
+            matched = audio*10**(level/20)
+            chunks.extend([matched*10**(gain/20), np.zeros(gap)])
+            flats.extend([matched, np.zeros(gap)])
             timeline.append(dict(**cue, start_frame=cursor, end_frame=cursor+len(audio),
-                                 tempo=tempo, gain_db=gain, take=raw.name))
+                                 tempo=tempo, gain_db=gain, level_db=round(level, 2),
+                                 take=raw.name))
             cursor += len(audio)+gap
             if cursor > rate*120:
                 raise ValueError("Split scripts longer than 120 seconds")
         mix = np.concatenate(chunks)
         write(out/"directed.wav", np.rint(mix*(.85*32767/np.max(abs(mix)))), rate)
-        result = dict(engine=engine, rate=rate, seconds=cursor/rate, cues=timeline)
+        result = dict(engine=engine, rate=rate, seconds=cursor/rate, voice=voiced, cues=timeline)
+        if voiced["process"]:
+            # Keep the dry take. Shape the evenly levelled speech, then put the delivery
+            # emphasis on top, so the compressor cannot flatten the direction.
+            import voice_edit
+            flat = np.concatenate(flats)
+            write(out/"flat.wav", np.rint(flat*(.85*32767/np.max(abs(flat)))), rate)
+            eq = voice_edit.sweeten(out/"flat.wav", out/"shaped.wav", voiced["process"])
+            shaped, hz = voice_edit.pcm(out/"shaped.wav")
+            shaped = shaped.astype(float)
+            for row in timeline:
+                shaped[row["start_frame"]:row["end_frame"]] *= 10**(row["gain_db"]/20)
+            write(out/"directed-processed.wav",
+                  np.rint(shaped*(.85*32767/np.max(abs(shaped)))), rate)
+            for name in ("flat.wav", "shaped.wav"):
+                (out/name).unlink()
+            result["processed"] = dict(file="directed-processed.wav",
+                                       preset=voiced["process"], eq=eq)
         if selector is not None:
             result["quality"] = selector.save(out)
         (out/"timeline.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")

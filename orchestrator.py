@@ -72,6 +72,16 @@ def inventory(root, folder):
             for p in folder.rglob("*") if p.is_file() and p != folder/"evidence.json"}
 
 
+def voice_profile(data):
+    """Channel voice profile, with the reviewed brief allowed to override it."""
+    profile = dict(aura.read(aura.ROOT/"channels"/(data["channel"]+".json")).get("voice") or {})
+    override = data.get("voice") or {}
+    if not isinstance(override, dict):
+        raise ValueError("Brief voice must be an object")
+    profile.update(override)
+    return profile
+
+
 def execute(stage, data, prev, out):
     import director
     beats = data["beats"]
@@ -93,10 +103,7 @@ def execute(stage, data, prev, out):
             for key in ("delivery","pause_ms"):
                 if key in beat:
                     cue[key] = beat[key]
-            for word,spoken in data.get("pronunciations",{}).items():
-                if not word.strip() or not isinstance(spoken,str) or not spoken.strip():
-                    raise ValueError("Invalid pronunciation entry")
-                cue["text"] = cue["text"].replace(word,spoken)
+            cue["text"] = direction.pronounce(cue["text"], data.get("pronunciations",{}))
         direction.validate(voice)
         creative.direct(board, beats)
         import field_media
@@ -105,7 +112,8 @@ def execute(stage, data, prev, out):
         aura.save(out/"voice.json", voice)
     elif stage == "voice":
         import direction
-        direction.render(data["engine"], prev["storyboard"]/"voice.json", out/"takes")
+        direction.render(data["engine"], prev["storyboard"]/"voice.json", out/"takes",
+                         profile=voice_profile(data))
     else:
         finish(stage, data, prev, out)
 

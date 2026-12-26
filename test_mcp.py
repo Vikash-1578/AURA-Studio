@@ -19,6 +19,15 @@ except ModuleNotFoundError as error:
 ROOT = Path(__file__).resolve().parent
 
 
+def failed(result):
+    """mcp 1.x reports isError, mcp 2.x reports is_error."""
+    return getattr(result, "isError", None) or getattr(result, "is_error", False)
+
+
+def payload(result):
+    return getattr(result, "structuredContent", None) or getattr(result, "structured_content", None)
+
+
 class Transport(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -43,8 +52,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
 
     async def invoke(self, client, name, **args):
         result = await client.call_tool("aura_" + name, args)
-        self.assertFalse(result.isError, result.content)
-        return result.structuredContent
+        self.assertFalse(failed(result), result.content)
+        return payload(result)
 
     async def test_read_only(self):
         async with self.client() as c:
@@ -55,8 +64,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             (self.path / "inbox/private.txt").write_text("private-test-note")
             self.assertEqual((await self.invoke(c, "learn", query="private-test-note"))["matches"], 0)
             self.assertEqual((await self.invoke(c, "learn", query="surat"))["matches"], 1)
-            self.assertTrue((await c.call_tool("aura_create_project", {
-                "project_id": "film", "channel": "veriova", "brief": "Demo"})).isError)
+            self.assertTrue(failed(await c.call_tool("aura_create_project", {
+                "project_id": "film", "channel": "veriova", "brief": "Demo"})))
             self.assertEqual((await self.invoke(c, "list_projects"))["projects"], [])
             self.assertTrue((await self.invoke(c, "skills", query="resume"))["skills"])
             self.assertIn("capabilities", await self.invoke(c, "capabilities"))
@@ -68,7 +77,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             await self.invoke(c, "create_project", project_id="film", channel="veriova", brief="Train")
             note = dict(project_id="film", revision=0, done="Outline", next_action="Find sources")
             await self.invoke(c, "checkpoint", **note)
-            self.assertTrue((await c.call_tool("aura_checkpoint", note)).isError)
+            self.assertTrue(failed(await c.call_tool("aura_checkpoint", note)))
             await self.invoke(c, "save_memory", project_id="film", scope="project",
                               revision=0, key="tone", note="Quiet", source="Brief")
             await self.invoke(c, "task", project_id="film", revision=1, task="research",
@@ -87,5 +96,5 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             for key, channel in [("../escape", "veriova"), ("film", "unknown")]:
                 result = await c.call_tool("aura_create_project", dict(
                     project_id=key, channel=channel, brief="Sample"))
-                self.assertTrue(result.isError)
+                self.assertTrue(failed(result))
             self.assertFalse((self.path / "projects").exists())

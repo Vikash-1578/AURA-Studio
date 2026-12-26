@@ -122,6 +122,17 @@ def directed_track(takes, lines):
             cursor = c["end_frame"]+round(rate*c["pause_ms"]/1000)
         if cursor!=w.getnframes() or len(w.readframes(cursor))!=2*cursor:
             raise ValueError("Directed track length mismatch")
+    processed = info.get("processed") or {}
+    if processed:
+        if processed.get("file")!="directed-processed.wav":
+            raise ValueError("Unexpected processed narration name")
+        copy = root/"directed-processed.wav"
+        if copy.is_symlink() or not copy.is_file():
+            raise ValueError("Missing or redirected processed narration")
+        with wave.open(str(copy),"rb") as w:
+            if (w.getframerate()!=rate or w.getnchannels()!=1 or w.getsampwidth()!=2
+                    or w.getnframes()!=cursor):
+                raise ValueError("Processed narration does not match the directed take")
     return info
 
 
@@ -185,7 +196,8 @@ def plan(channel, lines, takes=None):
     score = dict(seconds=round(cursor/FPS,6),lines=starts,effects=effects,quiet=quiet)
     if track:
         score["directed"] = dict(offset=starts[0][0],ends=[
-            starts[0][0]+c["end_frame"]/track["rate"] for c in track["cues"]])
+            starts[0][0]+c["end_frame"]/track["rate"] for c in track["cues"]],
+            file=(track.get("processed") or {}).get("file","directed.wav"))
         score["seconds"] = max(score["seconds"],math.ceil(max(
             start+duration for _,start,duration,*_ in effects)*FPS)/FPS)
         cursor = round(score["seconds"]*FPS)

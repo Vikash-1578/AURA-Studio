@@ -96,7 +96,7 @@ class Selector:
         drift = bool(pitch and self.anchor and abs(math.log2(pitch/self.anchor))>.4)
         return dict(file=path.name, **info, **match, tokens=tokens, pitch_shift=drift)
 
-    def pick(self, i, cue, style, raw):
+    def pick(self, i, cue, style, raw, speaker=None):
         src = self.source/raw.name
         if src.is_symlink() or not src.is_file():
             raise ValueError("Missing local line WAV")
@@ -107,7 +107,7 @@ class Selector:
                 break
             if self.model is None:
                 self.model = voice.load_model(self.engine)
-            samples, rate = voice.synth(self.engine,cue["text"],"hi",style=style,model=self.model)
+            samples, rate = voice.synth(self.engine,cue["text"],"hi",speaker,style,model=self.model)
             take = raw.with_name(f"{raw.stem}-retry-{attempt+1}.wav")
             voice.export(samples,rate,take)
             if rate != checks[0]["rate"]:
@@ -157,6 +157,7 @@ def review(source, folder, retries=0, trim_tail=False):
     try:
         from faster_whisper import WhisperModel
         asr = WhisperModel("small",device="cpu",compute_type="int8",local_files_only=True,cpu_threads=6)
-        return direction.render(engine,cues,folder,selector=Selector(source,engine,retries,asr,trim_tail))
+        return direction.render(engine,cues,folder,profile=timeline.get("voice"),
+                                selector=Selector(source,engine,retries,asr,trim_tail))
     except (ImportError,RuntimeError,wave.Error,EOFError) as exc:
         raise ValueError(f"Offline voice check failed: {exc}") from exc

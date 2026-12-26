@@ -108,18 +108,26 @@ def run_suite(root, key):
     before = inputs(root, key)
     suite = SUITES[key][0]
     command = [sys.executable, "-m", "unittest", "-v", suite]
+    skipped = 0
     try:
         result = run_tests(command, cwd=root, capture_output=True, timeout=120,
                                 encoding="utf-8", errors="replace")
         log = result.stderr.strip()
-        passed = result.returncode == 0 and log.endswith("\nOK")
+        # A run that only skipped tests ends "OK (skipped=2)". That is missing evidence,
+        # not a failure, so read the summary instead of matching a bare OK.
+        summary = re.fullmatch(r"OK(?: \((.*)\))?", log.rsplit("\n", 1)[-1].strip())
+        notes = (summary[1] or "") if summary else ""
+        skipped = int(re.search(r"skipped=(\d+)", notes)[1]) if "skipped=" in notes else 0
+        passed = (result.returncode == 0 and bool(summary)
+                  and not re.search(r"unexpected|failures|errors", notes))
     except subprocess.TimeoutExpired:
         log, passed = "Timed out after 120 seconds", False
     match = re.search(r"^Ran (\d+) tests? in ", log, re.MULTILINE)
     count = int(match[1]) if match else 0
     passed = bool(passed and count and before == inputs(root, key))
     record = dict(id=key, schema=1, inputs=before, passed=passed, tests=count,
-                  at=datetime.now(timezone.utc).isoformat(), suite=suite, log=log)
+                  skipped=skipped, at=datetime.now(timezone.utc).isoformat(),
+                  suite=suite, log=log)
     path = report_path(root, key)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
@@ -161,8 +169,16 @@ def inspect(root, key):
             return dict(row, status="stale")
         if not record["passed"]:
             return dict(row, status="failed")
-        if record["tests"] < 1 or not record["log"].endswith("\nOK"):
+        if record["tests"] < 1:
             raise ValueError("Incomplete test log")
+        skipped = record.get("skipped", 0)
+        if type(skipped) is not int or skipped < 0:
+            raise ValueError("Invalid skip count")
+        if skipped:
+            # Skipped tests leave part of the capability unproven on this machine.
+            return dict(row, status="incomplete", skipped=skipped,
+                        next=f"{skipped} test(s) skipped. Install the missing local "
+                             "dependency named in the log, then verify again")
         return dict(row, level="L3", status="tested", next="Review real production use")
     except (ValueError, OSError, TypeError, KeyError, RuntimeError):
         return dict(row, status="invalid-evidence")

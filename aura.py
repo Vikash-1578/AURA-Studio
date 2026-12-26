@@ -111,6 +111,24 @@ def checkpoint(a):
     return entry
 
 
+def readiness():
+    """Local packages and speech model files, without importing or loading them."""
+    from importlib.util import find_spec
+    packages = {}
+    for name in ("numpy", "PIL", "cv2", "onnxruntime", "torch", "kokoro_onnx", "voxcpm", "mcp"):
+        try:
+            packages[name] = find_spec(name) is not None
+        except (ImportError, ValueError):
+            packages[name] = False
+    kokoro = Path(os.environ.get("AURA_KOKORO_DIR", ROOT / ".aura-local/models/kokoro"))
+    voxcpm = os.environ.get("AURA_VOXCPM_DIR")
+    snapshot = Path(voxcpm) if voxcpm else (
+        Path.home() / ".cache/huggingface/hub/models--openbmb--VoxCPM2")
+    return dict(packages=packages, models=dict(
+        kokoro=all((kokoro / f).is_file() for f in ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")),
+        kokoro_dir=str(kokoro), voxcpm2=snapshot.is_dir(), voxcpm2_dir=str(snapshot)))
+
+
 def doctor():
     import hardware
     info = hardware.inventory()
@@ -119,7 +137,8 @@ def doctor():
                   cpu_threads=os.cpu_count(), free_gib=round(shutil.disk_usage(ROOT).free/2**30, 2),
                   paths=tools, gpu=info["nvidia"], displays=info["displays"],
                   ram=dict(total_mib=info["ram_mib"], available_mib=info["available_mib"]),
-                  cpu=info["cpu"], warnings=info["warnings"], smoke="unavailable")
+                  cpu=info["cpu"], warnings=info["warnings"], **readiness(),
+                  smoke="unavailable")
     if tools["ffmpeg"] and tools["ffprobe"]:
         with tempfile.TemporaryDirectory() as tmp:
             video = str(Path(tmp) / "probe.mp4")
@@ -281,6 +300,10 @@ def main():
     direct.add_argument("engine", choices=("voxcpm2", "kokoro"))
     direct.add_argument("script")
     direct.add_argument("folder")
+    direct.add_argument("--channel", choices=CHANNELS)
+    direct.add_argument("--speaker")
+    direct.add_argument("--style")
+    direct.add_argument("--dry", action="store_true")
     edit = cmd.add_parser("master-voice")
     edit.add_argument("source")
     edit.add_argument("folder")
@@ -416,7 +439,15 @@ def dispatch(a):
         return voice_qa.review(a.source, a.folder, a.retries, a.trim_tail)
     if a.op == "direct-voice":
         import direction
-        return direction.render(a.engine, a.script, a.folder)
+        profile = {}
+        if getattr(a, "channel", None):
+            profile = dict(read(ROOT / "channels" / (a.channel + ".json")).get("voice") or {})
+        for field in ("speaker", "style"):
+            if getattr(a, field, None):
+                profile[field] = getattr(a, field)
+        if getattr(a, "dry", False):
+            profile["process"] = None
+        return direction.render(a.engine, a.script, a.folder, profile=profile)
     if a.op == "master-voice":
         import voice_edit
         return voice_edit.master(a.source, a.folder, a.preset, a.keep_pauses)
@@ -490,6 +521,7 @@ def dispatch(a):
 if __name__ == "__main__":
     try:
         print(json.dumps(main(), ensure_ascii=True, indent=2))
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        raise SystemExit(f"AURA stopped safely: {error}")
+    except (OSError, ValueError, KeyError, TypeError, IndexError,
+            AttributeError, RuntimeError) as error:
+        raise SystemExit(f"AURA stopped safely: {type(error).__name__}: {error}")
 
