@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[Design new objects and render procedural materials](DESIGNER.md)
+
 [Create a 3D scene from a Hindi, Hinglish or English script](FACTORY.md)
 
 [Render the Hindi GPU explainer with the 3D workbench](WORKBENCH.md)

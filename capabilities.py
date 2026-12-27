@@ -20,6 +20,8 @@ def lesson_files(name):
 
 
 SUITES = {
+    "asset-designer": ("test_asset_design", ("asset_design.py","asset_factory.py","world_cycles.py",
+        "surface_nodes.py","factory-library/camera.json","factory-library/vase.json","factory-library/flask.json")),
     "asset-factory": ("test_asset_factory", ("asset_factory.py", "world_cycles.py", "aura.py",
         "creative.py", "script_desk.py", "orchestrator.py", "plates.py", "examples/factory.txt",
         "examples/observatory.json", "factory-library/observatory.json")),

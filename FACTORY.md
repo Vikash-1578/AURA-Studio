@@ -25,7 +25,7 @@ Text input has one shot per nonempty line (default 2.5 seconds). JSON accepts 1�
 
 Copy [the observatory](factory-library/observatory.json) under a new name in factory-library/. Use unique pipe-separated aliases. The first matching file in filename order supplies defaults. Explicit scene fields override those defaults. Explicit objects or model bypass automatic library lookup. A recipe can also combine built-in objects with custom dressing, place and light. For a one-off shot put the recipe directly in scene without aliases.
 
-Each model or dressing contains 1–96 primitives. Use box, cylinder, cone, sphere or ring. Each part specifies at and size as XYZ triples, color as six hex digits, optional rotation in XYZ degrees and optional boolean metal. Z points up, the camera starts toward negative Y. Model geometry is centered, grounded and uniformly scaled. Dressing stays in world coordinates. Use small positive sizes up to 12, positions from -12 to 12 and angles within ±360 degrees. No executable expressions. Keep recipes below 64 KiB.
+Each model or dressing contains 1–96 primitives. Use box, cylinder, cone, sphere, ring or [lathe](DESIGNER.md). Each part specifies at and size as XYZ triples, color as six hex digits or a named material, optional rotation in XYZ degrees and optional boolean metal. Z points up, the camera starts toward negative Y. Model geometry is centered, grounded and uniformly scaled. Dressing stays in world coordinates. Use small positive sizes up to 12, positions from -12 to 12 and angles within ±360 degrees. No executable expressions. Keep recipes below 64 KiB.
 
 ## Production
 

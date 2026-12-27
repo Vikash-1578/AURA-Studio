@@ -5,6 +5,8 @@ import sys
 import json
 import random
 import bpy
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from surface_nodes import surface,lathe
 from mathutils import Vector
 
 root=Path(sys.argv[sys.argv.index("--")+1]).resolve()
@@ -378,9 +380,43 @@ def environment():
             shape("rock",(x,y,0),(r,r*.9,r*.72),random.choice([ground,slate]))
 
 
+def finish(obj,name,tint=None):
+    key=(name,tint)
+    if key not in cache:cache[key]=surface(name,tint)
+    obj.data.materials.clear()
+    obj.data.materials.append(cache[key])
+
+
 def parts(items):
     for p in items:
-        shape(p["form"],p["at"],p["size"],p["color"],tuple(map(radians,p.get("rotation",[0]*3))),metal=p.get("metal",False))
+        rot=tuple(map(radians,p.get("rotation",[0]*3)))
+        if p["form"]=="lathe":
+            obj=lathe(p)
+            obj.parent=base
+            obj.location=p["at"]
+            obj.rotation_euler=rot
+            if "material" not in p:obj.data.materials.append(paint(p["color"],p.get("metal",False)))
+        else:
+            obj=shape(p["form"],p["at"],p["size"],p.get("color",cream),rot,
+                      bevel=p.get("bevel",.018),metal=p.get("metal",False))
+            if "material" in p and obj.modifiers:
+                obj.modifiers[0].segments=5
+                obj.modifiers[0].harden_normals=True
+                obj.modifiers.new("Normals","WEIGHTED_NORMAL")
+        if "material" in p:finish(obj,p["material"],p.get("color"))
+
+
+def softbox():
+    sc.world=bpy.data.worlds.new("Darkroom")
+    sc.world.color=(.035,.04,.05)
+    finish(box((0,0,-.11),(80,80,.22),iron),"stone","303034")
+    box((0,5,6),(50,.2,14),"25232a")
+    for loc,power,hue,w,h in [((-4,-3,5),810,"ffe3c5",3,5),((3,2,4),1000,"aecfff",1,5),
+                              ((-2,3,5),850,"ffbf84",3,.7),((2,-5,2),160,"fffaff",1,3)]:
+        lamp=light("AREA",loc,power,hue)
+        lamp.data.shape="RECTANGLE"
+        lamp.data.size=w
+        lamp.data.size_y=h
 
 
 def subject(name):
@@ -409,7 +445,11 @@ for j,job in enumerate(jobs,1):
     recipe=job["recipe"]
     place,tone,motion=recipe["place"],recipe["light"],recipe["motion"]
     base=None
-    environment()
+    premium=any("material" in part for part in recipe["model"] or [])
+    sc.cycles.samples=40 if premium else 8
+    sc.cycles.max_bounces=9 if premium else 3
+    if premium and place=="studio":softbox()
+    else:environment()
     parts(recipe.get("dressing",[]))
     names=([None] if recipe["model"] else [])+recipe["objects"]
     for i,name in enumerate(names):
@@ -417,6 +457,9 @@ for j,job in enumerate(jobs,1):
         base=empty(pos)
         scale=subject(name)*((.83 if len(names)>1 else 1) if not i else .36)
         base.scale=(scale,)*3
+        if premium and not i:
+            base_mesh=base
+            bpy.context.view_layer.update()
         if not i and motion=="turn":animate(base,"rotation_euler",(0,0,1.25))
         if not i and motion=="rise":animate(base,"location",(pos[0],0,1))
     base=None
@@ -424,13 +467,19 @@ for j,job in enumerate(jobs,1):
     data=bpy.data.cameras.new("Portrait")
     data.sensor_fit="VERTICAL"
     data.sensor_height=36
-    data.lens=42
+    data.lens=49 if premium else 42
+    if premium:
+        data.dof.use_dof=True
+        data.dof.focus_distance=9.95
+        data.dof.aperture_fstop=1.8
     camera=bpy.data.objects.new("Camera",data)
     sc.collection.objects.link(camera)
     sc.camera=camera
     camera.parent=cam
     camera.location=(3,-10,4.25)
     target=Vector((0,0,1.85 if motion=="rise" else 1.6))
+    if premium and place=="studio" and len(names)==1:
+        target.z=(max((o.matrix_local @ Vector(v)).z for o in base_mesh.children for v in o.bound_box)*scale*.5)
     camera.rotation_euler=(target-camera.location).to_track_quat("-Z","Y").to_euler()
     move=recipe["camera"]
     if move=="orbit":animate(cam,"rotation_euler",(0,0,-.46))

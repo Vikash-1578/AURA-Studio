@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import unicodedata
+import asset_design
 
 # The visual vocabulary is independent of the environment library.
 OBJECTS = {
@@ -32,7 +33,7 @@ PLACES = {
 LIGHTS = {"night":"night|midnight|moonlight|रात|रातों|raat|अंधेरा",
           "sunset":"dusk|sunset|evening|शाम|सूर्यास्त|shaam",
           "day":"daylight|morning|day|दिन|सुबह|subah"}
-FORMS = ("box","cylinder","cone","sphere","ring")
+FORMS = ("box","cylinder","cone","sphere","ring","lathe")
 
 
 def matches(text,terms):
@@ -53,17 +54,20 @@ def validate_model(parts):
     if not isinstance(parts,list) or not 1<=len(parts)<=96:
         raise ValueError("Supply 1–96 primitives")
     for p in parts:
-        if (not isinstance(p,dict) or set(p)-{"form","size","at","color","rotation","metal"}
-                or p.get("form") not in FORMS or not isinstance(p.get("color"),str)
-                or not re.fullmatch("[0-9a-fA-F]{6}",p.get("color",""))
+        if (not isinstance(p,dict) or set(p)-{"form","size","at","color","rotation","metal","material","profile","flutes","bevel"}
+                or p.get("form") not in FORMS or not ("material" in p or "color" in p) or not isinstance(p.get("color",""),str)
+                or not re.fullmatch("[0-9a-fA-F]{6}",p.get("color","ffffff"))
                 or type(p.get("metal",False)) is not bool):
             raise ValueError("Invalid primitive, material or colour")
+        asset_design.validate(p)
         for key,limit in (("size",12),("at",12),("rotation",360)):
             v=p.get(key,[0,0,0] if key=="rotation" else None)
             if not isinstance(v,list) or len(v)!=3 or any(
                     type(n) not in (int,float) or not math.isfinite(n) or abs(n)>limit
                     or (key=="size" and n<.001) for n in v):
                 raise ValueError("Invalid primitive "+key)
+    if sum(max(128,p.get("flutes",0)*6)*len(p.get("profile",[])) for p in parts)>160000:
+        raise ValueError("Reduce profile complexity")
     return parts
 
 
@@ -161,7 +165,7 @@ def materialize(spec,out,still=False):
                 im.verify()
 
 
-def run(script,out,mode):
+def run(script,out,mode,designer=None):
     import aura
     text=script.read_text(encoding="utf-8-sig")
     rows=json.loads(text) if script.suffix.lower()==".json" else [
@@ -173,7 +177,11 @@ def run(script,out,mode):
         if not isinstance(b,dict):
             raise ValueError("Each row needs a text field")
         try:
-            prev=plan(b.get("text"),b.get("scene"),prev)
+            line=b.get("text")
+            if designer and isinstance(line,str) and 1<=len(line)<=600 and "scene" not in b and not recognizes(line):
+                b["scene"]=asset_design.local(line,designer)
+                asset_design.check_assembly(validate_model(b["scene"]["model"]))
+            prev=plan(line,b.get("scene"),prev)
         except ValueError as e:
             missing.append(dict(line=i,reason=str(e)))
             continue
@@ -186,7 +194,11 @@ def run(script,out,mode):
     out.mkdir(parents=True,exist_ok=False)
     spec=dict(schema=1,fps=30,scenes=scenes)
     aura.save(out/"plan.json",dict(script=rows,timeline=spec,missing=missing,publish=False))
+    if designer and not missing:
+        aura.save(out/"designed.json",rows)
     if missing:
+        aura.save(out/"design-request.json",dict(instructions=asset_design.instructions(),
+                  lines=[rows[m["line"]-1] for m in missing]))
         raise ValueError(f"Resolve {len(missing)} missing visual(s) in {out/'plan.json'} before rendering")
     if mode!="plan":
         import creative,production

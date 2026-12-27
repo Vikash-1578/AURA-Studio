@@ -1,0 +1,7 @@
+{"aliases":"copper flask|तांबे का फ्लास्क","label":"flask","place":"studio","objects":[],"motion":"still","model":[{"form":"lathe","material":"copper","at":[0,0,1.36],"size":[1.55,1.55,2.72],"profile":[[0.88,0],[0.95,0.01],[0.992,0.04],[1,0.08],[1,0.8],[0.995,0.85],[0.96,0.88],[0.86,0.91],[0.71,0.94],[0.62,0.97],[0.62,1]]},
+{"form":"cylinder","material":"anodized","at":[0,0,0.07],"size":[1.55,1.55,0.14]},
+{"form":"cylinder","material":"steel","at":[0,0,2.7],"size":[1.02,1.02,0.14]},
+{"form":"cylinder","material":"rubber","at":[0,0,2.79],"size":[1.03,1.03,0.055]},
+{"form":"lathe","material":"walnut","at":[0,0,3.03],"size":[1.13,1.13,0.44],"profile":[[0.94,0],[1,0.08],[1,0.9],[0.95,1]]},
+{"form":"cylinder","material":"brass","at":[0,0,2.86],"size":[1.135,1.135,0.04]},
+{"form":"cylinder","material":"brass","at":[0,0,3.246],"size":[0.73,0.73,0.016]}]}
