@@ -7,9 +7,12 @@ For the more realistic version install Blender with Cycles on PATH alongside the
 ```powershell
 python render_product.py timeline.json preview.mp4 product.mp4 --samples 10
 python render_product.py timeline.json preview.mp4 clean.mp4 --samples 10 --clean
+python render_product.py timeline.json preview.mp4 workshop.mp4 --set workshop --samples 10
 ```
 
-Each command renders the 3D shots from scratch in a temporary folder next to the destination. Use a fresh output path. The second version omits captions. Both reuse the original local AAC track. The source must match the same script and edit. Duration and frame count are checked automatically. The tool cannot verify voice content from duration.
+Each command renders the 3D shots from scratch in a temporary folder next to the destination. Use a fresh output path. Add --clean to omit captions. All variants reuse the original local AAC track. The source must match the same script and edit. Duration and frame count are checked automatically. The tool cannot verify voice content from duration.
+
+The default --set slate keeps the original plain table. Choose --set workshop for a precision screwdriver, a shallow metal parts tray with fasteners and washers, a RAM module and a twelve-bit holder. These are stationary 3D models. Their perspective and reflections change with the camera. Each builder in bench_props.py works in local coordinates with its base at zero. LAYOUT supplies placement and rotation independently. To use these objects in a new scene, reuse the builders, adapt the placement to the new subject, and check clearance and framing again. The example's camera and disassembly tracks are specific to a graphics card.
 
 The product stage uses Blender Python and BMesh for bevels, normals and grouped moving parts. The shared bench_rig.py camera and motion tracks keep the narration aligned. Cycles traces five rectangular lights against materials with distinct roughness, colour and metallic response. The macro camera adds optical defocus and motion blur. AgX manages highlights. The frame sequence is denoised, composited with optional word highlights in Pillow, then encoded with FFmpeg.
 

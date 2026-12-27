@@ -11,7 +11,9 @@ from creative import BENCH
 from workbench import captions
 
 
-def describe(spec,samples):
+def describe(spec,samples,setting="slate"):
+    if setting not in ("slate","workshop"):
+        raise ValueError("Choose slate or workshop")
     if spec["fps"]!=30 or not 1<=samples<=256:
         raise ValueError("Expected 30 fps and 1–256 samples")
     shots=[]
@@ -21,7 +23,7 @@ def describe(spec,samples):
                 or scene.get("camera") or scene.get("treatment","original")!="original"):
             raise ValueError("Use a single ungraded workbench layer with its internal camera")
         shots.append(dict(name=art["preset"],frames=scene["frames"]))
-    return dict(shots=shots,samples=samples,preview=[])
+    return dict(shots=shots,samples=samples,preview=[],set=setting)
 
 
 def encode(spec,folder,source,output,clean=False):
@@ -67,10 +69,11 @@ def main():
     for key in ("timeline","source","output"):
         parser.add_argument(key,type=Path)
     parser.add_argument("--samples",type=int,default=10)
+    parser.add_argument("--set",choices=("slate","workshop"),default="slate")
     parser.add_argument("--clean",action="store_true",help="Omit caption overlays")
     args=parser.parse_args()
     spec=production.load(args.timeline)
-    job=describe(spec,args.samples)
+    job=describe(spec,args.samples,args.set)
     if args.output.exists() or not args.source.is_file():
         raise ValueError("Supply the matching local MP4 and a new output path")
     with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:

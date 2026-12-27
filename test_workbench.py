@@ -16,6 +16,28 @@ import workbench
 
 
 class Workbench(unittest.TestCase):
+    def test_props_on_table_and_clear_of_card(self):
+        import bench_props
+        self.assertEqual(set(bench_props.PROPS), {"driver","tray","memory","bits"})
+        bounds=[]
+        for name in bench_props.PROPS:
+            points=np.array([tri for tri,_ in bench_props.placed(name)]).reshape(-1,3)
+            self.assertTrue(np.isfinite(points).all())
+            lo,hi=points.min(axis=0),points.max(axis=0)
+            self.assertAlmostEqual(lo[2],.098,places=5)
+            self.assertTrue(lo[1]>1.43 or hi[1]<-1.43)
+            for a,b in bounds:
+                self.assertTrue(np.any(hi[:2]<a[:2]) or np.any(lo[:2]>b[:2]))
+            bounds.append((lo,hi))
+
+    def test_set_selection(self):
+        from render_product import describe
+        spec=dict(fps=30,scenes=[dict(frames=30,layers=[dict(kind="bench",preset="gpu-die")])])
+        self.assertEqual(describe(spec,10)["set"],"slate")
+        self.assertEqual(describe(spec,10,"workshop")["set"],"workshop")
+        with self.assertRaises(ValueError):
+            describe(spec,10,"unknown")
+
     def test_product_contract(self):
         from render_product import describe
         scene = dict(frames=120,layers=[dict(kind="bench",preset="gpu-open")])

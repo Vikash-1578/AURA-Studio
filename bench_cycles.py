@@ -154,6 +154,15 @@ bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,.098))
 bpy.context.object.data.materials.append(surface)
 
 
+if job.get("set")=="workshop":
+    import bench_props
+    finishes=dict(rubber=black,graphite=shroud,alloy=alloy,steel=steel,board=pcb,
+                  gold=gold,copper=copper,ceramic=ceramic,
+                  orange=mat("Vermilion enamel",(.89,.115,.015),.29,.29))
+    for key in bench_props.PROPS:
+        solid(key,[(tri,finishes[c]) for tri,c in bench_props.placed(key)],.002)
+
+
 def lettering(parent,txt,xyz,size,material,front=False):
     curve=bpy.data.curves.new(txt,"FONT")
     curve.body=txt

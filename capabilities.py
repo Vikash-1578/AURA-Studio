@@ -20,7 +20,7 @@ def lesson_files(name):
 
 
 SUITES = {
-    "gpu-workbench": ("test_workbench", ("workbench.py","bench_mesh.py","bench_shader.py","bench_rig.py","bench_cycles.py","render_product.py",
+    "gpu-workbench": ("test_workbench", ("workbench.py","bench_mesh.py","bench_shader.py","bench_rig.py","bench_cycles.py","bench_props.py","render_product.py",
         "creative.py","production.py","orchestrator.py","sound_design.py","script_desk.py",
         "examples/desk/gpu.json","examples/desk/gpu-review.json","examples/desk/msi.txt",
         "examples/desk/asus.txt","requirements-workbench.txt")),
