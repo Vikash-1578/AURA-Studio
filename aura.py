@@ -382,6 +382,10 @@ def main():
     gather.add_argument("spec", type=Path)
     gather.add_argument("folder", type=Path)
     gather.add_argument("--online",action="store_true")
+    factory = cmd.add_parser("factory")
+    factory.add_argument("script", type=Path)
+    factory.add_argument("output", type=Path)
+    factory.add_argument("--mode",choices=("plan","preview","movie"),default="plan")
     looks = cmd.add_parser("looks")
     looks.add_argument("timeline", type=Path)
     looks.add_argument("sheet", type=Path)
@@ -397,6 +401,9 @@ def main():
     produce.add_argument("--online", action="store_true")
     produce.add_argument("--until", choices=planner.STEPS, default="qa")
     a = parser.parse_args()
+    if a.op=="factory":
+        import asset_factory
+        return asset_factory.run(a.script,a.output,a.mode)
     if a.op == "looks":
         import art_direction
         return art_direction.compare(a.timeline, a.sheet)

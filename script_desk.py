@@ -25,7 +25,7 @@ def collect(data, base, online, folder):
             raise ValueError("Use distinct claim IDs")
         if not c.get("fact", "").strip() or "text" in c or not c.get("citations"):
             raise ValueError("Supply facts and citations before writing narration")
-        if not ("media" in c or "visual" in c) and data.get("library"):
+        if not ("media" in c or "visual" in c or "scene" in c) and data.get("library"):
             match = fieldwork.match(c["fact"], data["library"], used)
             if not match:
                 raise ValueError("No unique relevant asset for " + key)
@@ -94,7 +94,7 @@ def write(data, review):
         result.append(dict(text=text, claim_id=c["id"], source=c["citations"][0]["source"],
                            citations=[r["url"] for r in c["citations"]],
                            delivery=c.get("delivery", mode), pause_ms=c.get("pause_ms", gap),
-                           **{k:c[k] for k in ("visual", "media", "look", "captions", "finish") if k in c}))
+                           **{k:c[k] for k in ("scene", "visual", "media", "look", "captions", "finish") if k in c}))
     return result
 
 

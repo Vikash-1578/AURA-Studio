@@ -76,10 +76,22 @@ def direct(board, beats):
     import eclipse
     shots = board["shots"]
     astronomy = any(re.search(r"solar eclipse|सूर्य\s*ग्रहण", s["text"], re.I) for s in shots)
+    import asset_factory
+    previous = None
     changes, flags = [], []
     for i, (shot, beat) in enumerate(zip(shots, beats, strict=True)):
         sid = shot["id"]
         locked = "visual" in beat
+        automatic = not locked and "media" not in beat and asset_factory.recognizes(shot["text"])
+        if "scene" in beat or automatic:
+            if locked or "media" in beat:
+                raise ValueError("Choose one of scene, visual or media")
+            previous = asset_factory.plan(shot["text"], beat.get("scene"), previous)
+            asset_factory.direct(shot,previous)
+            shot.update(source=beat.get("source"), transition="Cut" if i else "Open",
+                        view="Portrait", emotion=beat.get("delivery","neutral"))
+            continue
+        previous = None
         key = beat["visual"] if locked else choose(shot, astronomy)
         if key == "lens" and not locked and "media" not in beat:
             flags.append([sid, "Generic insert. Review subject fit."])
@@ -198,6 +210,8 @@ def create(channel, script, folder, takes=None):
         out = Path(temp).resolve()/"direction"
         out.mkdir()
         field_media.snapshot(beats,Path(script).resolve().parent,out)
+        import asset_factory
+        asset_factory.materialize(spec,out)
         board["critique"]["frames"] = inspect(spec,out)
         aura.save(out/"direction.json",board)
         aura.save(out/"voice.json",voice)

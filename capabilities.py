@@ -20,6 +20,9 @@ def lesson_files(name):
 
 
 SUITES = {
+    "asset-factory": ("test_asset_factory", ("asset_factory.py", "world_cycles.py", "aura.py",
+        "creative.py", "script_desk.py", "orchestrator.py", "plates.py", "examples/factory.txt",
+        "examples/observatory.json", "factory-library/observatory.json")),
     "gpu-workbench": ("test_workbench", ("workbench.py","bench_mesh.py","bench_shader.py","bench_rig.py","bench_cycles.py","bench_props.py","render_product.py",
         "creative.py","production.py","orchestrator.py","sound_design.py","script_desk.py",
         "examples/desk/gpu.json","examples/desk/gpu-review.json","examples/desk/msi.txt",

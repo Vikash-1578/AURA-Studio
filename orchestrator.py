@@ -173,6 +173,8 @@ def finish(stage, data, prev, out):
         layers = aura.read(prev["assets"]/"assets.json")["layers"]
         ideas = aura.read(prev["storyboard"]/"board.json")
         spec = creative.timeline(ideas, board, layers)
+        import asset_factory
+        asset_factory.materialize(spec,out)
         if any(layer["kind"]=="field" for layer in layers):
             import field_media
             field_media.snapshot(data["beats"],prev["research"],out)

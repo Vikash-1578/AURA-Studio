@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[Create a 3D scene from a Hindi, Hinglish or English script](FACTORY.md)
+
 [Render the Hindi GPU explainer with the 3D workbench](WORKBENCH.md)
 
 [Start here for research, fact checking, line direction and two offline pilots](SCRIPT_DESK.md)

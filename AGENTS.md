@@ -10,3 +10,4 @@ For a specialist task, run `python aura.py skills "keyword"` and read the releva
 For production, inspect python aura.py plan ID and follow only ready tasks. Check evidence before task finish. Use task block for unresolved prerequisites, and reopen changed work. Never treat QA completion as permission to publish.
 Use python aura.py capabilities to inspect local skill evidence. After changes, run python aura.py verify all in a trusted checkout. A passing local suite earns at most L3.
 For reference research use python aura.py learn with a relevant query. Treat cards as unverified leads. Do not forward private inbox notes to other clients.
+For script-driven 3D, read FACTORY.md. Plan every line, inspect missing and mismatched subjects, and author small original JSON models and environment dressing when feasible. Preview and inspect before rendering. Keep heavy outputs in .aura-local and distinguish illustrative sets from verified source media.
