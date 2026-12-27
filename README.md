@@ -1,5 +1,9 @@
 # AURA Studio • v0.1
 
+Open the desktop console with `python aura.py desktop`. Use `python aura.py readiness` to see verification records for 19 departments. Status reflects the linked test suites. Use `python aura.py verify all` to refresh records on this computer.
+
+For per-video click-through rate, average percentage viewed, revenue per thousand views and profit in INR, run `python aura.py economics examples/channel-results.csv`. The example uses fictional data. Replace it with one row per video over the same reporting period. Enter clicks from counted impressions and total watch minutes across views. Include all attributable costs for that period.
+
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 
 [Compose full 3D scenes from script lines](SCENES.md)

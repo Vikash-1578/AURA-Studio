@@ -382,6 +382,10 @@ def main():
     gather.add_argument("spec", type=Path)
     gather.add_argument("folder", type=Path)
     gather.add_argument("--online",action="store_true")
+    cmd.add_parser("benchmark-results").add_argument("csv",type=Path)
+    cmd.add_parser("readiness")
+    cmd.add_parser("desktop")
+    cmd.add_parser("economics").add_argument("csv",type=Path)
     factory = cmd.add_parser("factory")
     factory.add_argument("--compose",action="store_true",help="Design a new interior using --designer")
     factory.add_argument("--designer",help="Installed local Ollama model for unknown subjects")
@@ -403,6 +407,14 @@ def main():
     produce.add_argument("--online", action="store_true")
     produce.add_argument("--until", choices=planner.STEPS, default="qa")
     a = parser.parse_args()
+    if a.op=="benchmark-results":
+        import production_benchmark
+        return production_benchmark.summarize(a.csv)
+    if a.op in ("desktop","readiness","economics"):
+        import studio_console
+        if a.op=="desktop":return studio_console.launch()
+        if a.op=="readiness":return studio_console.evidence()
+        return studio_console.business(a.csv)
     if a.op=="factory":
         import asset_factory
         return asset_factory.run(a.script,a.output,a.mode,a.designer,a.compose)

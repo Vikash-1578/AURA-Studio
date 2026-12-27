@@ -20,6 +20,8 @@ def lesson_files(name):
 
 
 SUITES = {
+    "channel-economics": ("test_console", ("studio_console.py","production_benchmark.py","test_console.py")),
+    "studio-console": ("test_console", ("studio_console.py","test_console.py")),
     "physics-lighting": ("test_physics", ("aura_physics.py","cinematic_fx.py",
         "world_cycles.py","asset_factory.py","examples/physics.txt","examples/lighting.txt")),
     "scene-geometry": ("test_scene_geometry", ("scene_geometry.py","environment_sets.py",
