@@ -383,6 +383,7 @@ def main():
     gather.add_argument("folder", type=Path)
     gather.add_argument("--online",action="store_true")
     factory = cmd.add_parser("factory")
+    factory.add_argument("--compose",action="store_true",help="Design a new interior using --designer")
     factory.add_argument("--designer",help="Installed local Ollama model for unknown subjects")
     factory.add_argument("script", type=Path)
     factory.add_argument("output", type=Path)
@@ -404,7 +405,7 @@ def main():
     a = parser.parse_args()
     if a.op=="factory":
         import asset_factory
-        return asset_factory.run(a.script,a.output,a.mode,a.designer)
+        return asset_factory.run(a.script,a.output,a.mode,a.designer,a.compose)
     if a.op == "looks":
         import art_direction
         return art_direction.compare(a.timeline, a.sheet)

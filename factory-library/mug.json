@@ -1,0 +1,4 @@
+{"aliases":"coffee mug|enamel mug|मग","label":"enamel mug","objects":[],"place":"studio","model":[{"form":"lathe","material":"enamel","at":[0,0,0.9],"size":[1.85,1.85,1.8],"color":"17484b","profile":[[0.8,0],[0.91,0.015],[0.96,0.05],[0.97,0.1],[1,0.97],[0.99,1],[0.94,1],[0.94,0.93],[0.91,0.12],[0.86,0.08],[0.01,0.08]]},
+{"form":"ring","material":"steel","at":[0,0,1.8],"size":[1.88,1.88,0.08]},
+{"form":"tube","material":"enamel","path":[[0.84,0,0.33],[1.39,0,0.47],[1.51,0,0.94],[1.39,0,1.39],[0.84,0,1.46]],"radius":0.095,"color":"17484b"},
+{"form":"cylinder","material":"walnut","at":[0,0,1.61],"size":[1.73,1.73,0.018],"color":"210e05"}]}

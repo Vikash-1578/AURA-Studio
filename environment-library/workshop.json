@@ -1,0 +1,8 @@
+{"aliases":"machine shop|workshop|वर्कशॉप|कार्यशाला","dressing":[{"form":"box","material":"anodized","at":[0,0,-0.21],"size":[12,12,0.42]},
+{"form":"box","material":"stone","at":[0,5,3],"size":[12,0.3,11],"color":"3a454a"},
+{"form":"box","material":"anodized","at":[-5.1,4.78,3],"size":[0.08,0.12,10],"repeat":{"count":18,"step":[0.6,0,0]}},
+{"form":"tube","material":"copper","path":[[-4,4.3,-1],[-4,4.3,3],[-3.5,4.3,3.5],[3.5,4.3,3.5],[4,4.3,4],[4,4.3,8]],"radius":0.1,"repeat":{"count":4,"step":[0.31,0,-0.33]}},
+{"form":"box","material":"steel","at":[-4,4,3],"size":[0.19,0.17,10],"repeat":{"count":5,"step":[2,0,0]}},
+{"form":"box","material":"enamel","at":[-4.4,2.9,0.6],"size":[1.55,1.15,1.2],"color":"823122","repeat":{"count":6,"step":[1.75,0,0]}},
+{"form":"box","material":"steel","at":[-4.4,2.31,0.88],"size":[0.85,0.08,0.08],"repeat":{"count":6,"step":[1.75,0,0]}},
+{"form":"box","material":"rubber","at":[-5,-2.1,0.007],"size":[0.16,0.5,0.014],"rotation":[0,0,-32],"repeat":{"count":30,"step":[0.35,0,0]}}]}

@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[Compose full 3D scenes from script lines](SCENES.md)
+
 [Design new objects and render procedural materials](DESIGNER.md)
 
 [Create a 3D scene from a Hindi, Hinglish or English script](FACTORY.md)

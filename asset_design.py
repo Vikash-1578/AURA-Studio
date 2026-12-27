@@ -57,7 +57,8 @@ def instructions():
             "Z up, camera on negative Y. Use realistic proportions, connected components, seams, fasteners, "
             "edge radii, material differences. Lathe requires profile of 3-48 [radius,height] pairs "
             "normalized to radius .001-1 and height 0-1, traced from base to rim, optional inner return, "
-            "optional flutes integer 0-64. Do not include paths, code or explanations.")
+            "optional flutes integer 0-64. A tube instead uses path of 2-32 XYZ points and radius .001-.5 "
+            "in place of at and size. No file names, code or explanations.")
 
 
 def schema():

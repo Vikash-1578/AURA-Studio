@@ -20,6 +20,9 @@ def lesson_files(name):
 
 
 SUITES = {
+    "scene-geometry": ("test_scene_geometry", ("scene_geometry.py","environment_sets.py",
+        "world_cycles.py","asset_factory.py","aura.py","environment-library/workshop.json",
+        "factory-library/mug.json","examples/sets.txt","examples/gallery.txt","examples/workshop.txt")),
     "asset-designer": ("test_asset_design", ("asset_design.py","asset_factory.py","world_cycles.py",
         "surface_nodes.py","factory-library/camera.json","factory-library/vase.json","factory-library/flask.json")),
     "asset-factory": ("test_asset_factory", ("asset_factory.py", "world_cycles.py", "aura.py",

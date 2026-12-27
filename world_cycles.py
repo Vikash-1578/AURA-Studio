@@ -7,6 +7,8 @@ import random
 import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from surface_nodes import surface,lathe
+import environment_sets
+from scene_geometry import layout
 from mathutils import Vector
 
 root=Path(sys.argv[sys.argv.index("--")+1]).resolve()
@@ -390,7 +392,10 @@ def finish(obj,name,tint=None):
 def parts(items):
     for p in items:
         rot=tuple(map(radians,p.get("rotation",[0]*3)))
-        if p["form"]=="lathe":
+        if p["form"]=="tube":
+            obj=environment_sets.tube(p["path"],p["radius"],base)
+            if "material" not in p:obj.data.materials.append(paint(p["color"],p.get("metal",False)))
+        elif p["form"]=="lathe":
             obj=lathe(p)
             obj.parent=base
             obj.location=p["at"]
@@ -434,6 +439,29 @@ def subject(name):
     return 3.35/max(hi-lo)
 
 
+def compose_set(kind):
+    global base
+    environment_sets.build(kind,tone,shape,finish,light)
+    parts(recipe.get("dressing",[]))
+    groups=[]
+    sizes=[]
+    for item in ([recipe["model"]] if recipe["model"] else [])+recipe.get("cast",[])+recipe["objects"]:
+        base=empty()
+        if isinstance(item,str):BUILD[item]()
+        else:parts(item)
+        bpy.context.view_layer.update()
+        pts=[o.matrix_world @ Vector(v) for o in base.children_recursive if o.type=="MESH" for v in o.bound_box]
+        lo,hi=[Vector(f(p[i] for p in pts) for i in range(3)) for f in (min,max)]
+        sizes.append(hi-lo)
+        groups.append((base,Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))))
+    base=None
+    positions=layout(sizes)
+    for (pivot,offset),(x,y,k) in zip(groups,positions):
+        pivot.scale=(k,)*3
+        pivot.location=Vector((x,y,0))-offset*k
+    return max(s.z*p[2] for s,p in zip(sizes,positions))
+
+
 for j,job in enumerate(jobs,1):
     random.seed(421)
     bpy.ops.object.select_all(action="SELECT")
@@ -445,13 +473,18 @@ for j,job in enumerate(jobs,1):
     recipe=job["recipe"]
     place,tone,motion=recipe["place"],recipe["light"],recipe["motion"]
     base=None
-    premium=any("material" in part for part in recipe["model"] or [])
+    setting=recipe.get("environment")
+    premium=bool(setting) or any("material" in part for part in recipe["model"] or [])
     sc.cycles.samples=40 if premium else 8
     sc.cycles.max_bounces=9 if premium else 3
-    if premium and place=="studio":softbox()
-    else:environment()
-    parts(recipe.get("dressing",[]))
-    names=([None] if recipe["model"] else [])+recipe["objects"]
+    if setting:
+        height=compose_set(setting)
+        names=[]
+    else:
+        if premium and place=="studio":softbox()
+        else:environment()
+        parts(recipe.get("dressing",[]))
+        names=([None] if recipe["model"] else [])+recipe["objects"]
     for i,name in enumerate(names):
         pos=[(-.32 if len(names)>1 else 0,0,0),(1.22,-1.24,0),(-1.25,-1.45,0),(1.44,1.18,0)][i]
         base=empty(pos)
@@ -480,12 +513,20 @@ for j,job in enumerate(jobs,1):
     target=Vector((0,0,1.85 if motion=="rise" else 1.6))
     if premium and place=="studio" and len(names)==1:
         target.z=(max((o.matrix_local @ Vector(v)).z for o in base_mesh.children for v in o.bound_box)*scale*.5)
+    if setting:
+        target.z=height*.53
+        camera.location=(1.7,-10.5,target.z+2.6)
+        data.lens=42
+        data.dof.focus_distance=(camera.location-target).length-.42
+        data.dof.aperture_fstop=.18
+        focus=empty((0,-.38,target.z))
+        data.dof.focus_object=focus
     camera.rotation_euler=(target-camera.location).to_track_quat("-Z","Y").to_euler()
     move=recipe["camera"]
     if move=="orbit":animate(cam,"rotation_euler",(0,0,-.46))
     if move=="push":animate(camera,"location",camera.location.lerp(target,.13))
     if move=="crane":
-        end=Vector((3,-10,7))
+        end=Vector((2,-10,5.6) if setting else (3,-10,7))
         animate(camera,"location",end)
         animate(camera,"rotation_euler",(target-end).to_track_quat("-Z","Y").to_euler())
     folder=root/job["folder"]

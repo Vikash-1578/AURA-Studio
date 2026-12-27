@@ -6,6 +6,7 @@ import re
 import subprocess
 import unicodedata
 import asset_design
+import scene_geometry
 
 # The visual vocabulary is independent of the environment library.
 OBJECTS = {
@@ -33,7 +34,7 @@ PLACES = {
 LIGHTS = {"night":"night|midnight|moonlight|रात|रातों|raat|अंधेरा",
           "sunset":"dusk|sunset|evening|शाम|सूर्यास्त|shaam",
           "day":"daylight|morning|day|दिन|सुबह|subah"}
-FORMS = ("box","cylinder","cone","sphere","ring","lathe")
+FORMS = ("box","cylinder","cone","sphere","ring","lathe","tube")
 
 
 def matches(text,terms):
@@ -53,13 +54,19 @@ def matches(text,terms):
 def validate_model(parts):
     if not isinstance(parts,list) or not 1<=len(parts)<=96:
         raise ValueError("Supply 1–96 primitives")
+    parts=scene_geometry.expand(parts)
     for p in parts:
-        if (not isinstance(p,dict) or set(p)-{"form","size","at","color","rotation","metal","material","profile","flutes","bevel"}
+        if (not isinstance(p,dict) or set(p)-{"form","size","at","color","rotation","metal","material","profile","flutes","bevel","path","radius"}
                 or p.get("form") not in FORMS or not ("material" in p or "color" in p) or not isinstance(p.get("color",""),str)
                 or not re.fullmatch("[0-9a-fA-F]{6}",p.get("color","ffffff"))
                 or type(p.get("metal",False)) is not bool):
             raise ValueError("Invalid primitive, material or colour")
         asset_design.validate(p)
+        if p["form"]=="tube":
+            scene_geometry.validate_path(p)
+            if set(p)&{"size","at","rotation","bevel"}:raise ValueError("Use tube path and radius")
+            continue
+        if "path" in p or "radius" in p:raise ValueError("Only tubes accept paths")
         for key,limit in (("size",12),("at",12),("rotation",360)):
             v=p.get(key,[0,0,0] if key=="rotation" else None)
             if not isinstance(v,list) or len(v)!=3 or any(
@@ -71,14 +78,21 @@ def validate_model(parts):
     return parts
 
 
-def library_match(line):
-    for path in sorted(Path(__file__).with_name("factory-library").glob("*.json")):
+def library_entries(line,folder="factory-library"):
+    candidates={}
+    aliases={}
+    for path in sorted(Path(__file__).with_name(folder).glob("*.json")):
         if path.is_symlink() or path.stat().st_size>65536:
             raise ValueError("Use small local JSON recipes")
         entry=json.loads(path.read_text(encoding="utf8"))
-        if matches(line,{"subject":entry.pop("aliases")}):
-            return entry
-    return {}
+        aliases[path.name]=entry.pop("aliases")
+        candidates[path.name]=entry
+    for key in matches(line,aliases):
+        yield candidates[key]
+
+
+def library_match(line):
+    return next(library_entries(line),{})
 
 
 def recognizes(line):
@@ -89,17 +103,34 @@ def plan(line, options=None, previous=None):
     opts={} if options is None else options
     if not isinstance(line,str) or not 1<=len(line.strip())<=600:
         raise ValueError("Use one short nonempty script line")
-    if not isinstance(opts,dict) or set(opts)-{"objects","place","light","camera","model","label","motion","dressing"}:
+    if not isinstance(opts,dict) or set(opts)-{"objects","place","light","camera","model","label","motion","dressing","environment","cast"}:
         raise ValueError("Unknown scene option")
+    env=opts.get("environment",next(iter(matches(line,scene_geometry.SETS)),None))
+    backdrop=next(library_entries(line,"environment-library"),None) if "environment" not in opts else None
+    if backdrop:
+        opts={**backdrop,**opts}
+        env="custom"
+    if env is not None and (not isinstance(env,str) or env not in (*scene_geometry.SETS,"custom")):
+        raise ValueError("Unknown composed environment")
     if not ("model" in opts or "objects" in opts):
-        opts={**library_match(line),**opts}
+        entries=list(library_entries(line))
+        if entries:
+            opts={**entries[0],**opts}
+            if env:
+                if "objects" not in (options or {}):
+                    opts["objects"]=matches(line,{k:v[1] for k,v in OBJECTS.items()})
+                opts.setdefault("cast",[e["model"] for e in entries[1:]])
+    cast=opts.get("cast",[])
+    if not isinstance(cast,list) or len(cast)>3 or (cast and not env):
+        raise ValueError("Use up to three supporting models in a composed environment")
+    cast=[validate_model(parts) for parts in cast]
     names=opts.get("objects",matches(line,{k:v[1] for k,v in OBJECTS.items()}))
     model=validate_model(opts["model"]) if "model" in opts else None
     if model and "objects" not in opts and "model" in (options or {}):
         names=[]
     if not isinstance(names,list) or any(not isinstance(n,str) or n not in OBJECTS for n in names):
         raise ValueError("Unknown object. Supply a model recipe.")
-    if len(names)+bool(model)>4 or len(set(names))!=len(names):
+    if len(names)+bool(model)+len(cast)>4 or len(set(names))!=len(names):
         raise ValueError("Use one to four distinct objects per shot")
     if not names and not model:
         raise ValueError("Missing relevant visual. Provide a model or licensed media for "+line[:80])
@@ -119,14 +150,22 @@ def plan(line, options=None, previous=None):
         raise ValueError("Choose a supported environment, light, camera and motion")
     if camera=="hold" and motion=="still" and "camera" not in opts:camera="orbit"
     dressing=validate_model(opts["dressing"]) if "dressing" in opts else []
-    return dict(objects=names,model=model,dressing=dressing,label=label,place=place,light=light,camera=camera,motion=motion)
+    if env=="custom" and not dressing:
+        raise ValueError("Custom environments require dressing")
+    if env:
+        if (options or {}).get("motion","still")!="still":
+            raise ValueError("Use camera motion for grounded composed scenes")
+        motion="still"
+        if not (options or {}).get("camera") and not same:camera="push"
+    return dict(objects=names,model=model,dressing=dressing,label=label,place=place,light=light,
+                camera=camera,motion=motion,environment=env,cast=cast)
 
 
 def direct(shot,recipe):
     subject=", ".join(([recipe["label"]] if recipe["model"] else [])+recipe["objects"])
     shot.update(visual="factory", medium="procedural 3D", asset=subject, title=subject,
                 selection="script recipe",camera="hold",lighting=recipe["light"],
-                action=f'{recipe["camera"]} / {recipe["place"]} / {recipe["motion"]}',
+                action=f'{recipe["camera"]} / {recipe.get("environment") or recipe["place"]} / {recipe["motion"]}',
                 plate=dict(kind="factory",recipe=recipe), rationale="Illustrative reconstruction")
 
 
@@ -165,7 +204,8 @@ def materialize(spec,out,still=False):
                 im.verify()
 
 
-def run(script,out,mode,designer=None):
+def run(script,out,mode,designer=None,compose=False):
+    if compose and not designer:raise ValueError("Use --compose with --designer MODEL")
     import aura
     text=script.read_text(encoding="utf-8-sig")
     rows=json.loads(text) if script.suffix.lower()==".json" else [
@@ -181,6 +221,8 @@ def run(script,out,mode,designer=None):
             if designer and isinstance(line,str) and 1<=len(line)<=600 and "scene" not in b and not recognizes(line):
                 b["scene"]=asset_design.local(line,designer)
                 asset_design.check_assembly(validate_model(b["scene"]["model"]))
+            if compose and isinstance(line,str) and 1<=len(line)<=600 and "environment" not in b.get("scene",{}):
+                b["scene"]={**scene_geometry.local_set(line,designer),**b.get("scene",{})}
             prev=plan(line,b.get("scene"),prev)
         except ValueError as e:
             missing.append(dict(line=i,reason=str(e)))
