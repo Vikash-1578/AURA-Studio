@@ -1,5 +1,7 @@
 # AURA Studio • v0.1
 
+[Render smoke, fire, water and cinematic lighting](PHYSICS.md)
+
 [Compose full 3D scenes from script lines](SCENES.md)
 
 [Design new objects and render procedural materials](DESIGNER.md)

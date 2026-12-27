@@ -8,6 +8,7 @@ import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from surface_nodes import surface,lathe
 import environment_sets
+import cinematic_fx
 from scene_geometry import layout
 from mathutils import Vector
 
@@ -343,13 +344,14 @@ def environment():
     if not tone=="day":
         shape("sphere",(-.1,11,4.9),(1.65,1.65,1.65),snow if night else hot,glow=4)
     if place=="coast":
-        box((0,0,-.87),(70,60,.6),"15647c",texture=3,metal=True)
+        if "water" not in recipe.get("effects",[]):
+            box((0,0,-.87),(70,60,.6),"15647c",texture=3,metal=True)
         cyl(0,0,-.39,2.32,.76,slate,texture=6)
         cyl(0,0,-.065,2.33,.13,"667858",texture=9)
         for i in range(28):
             x=i*tau/28
             shape("rock",(2.32*cos(x),2.32*sin(x),-.38),(1,.84,random.uniform(.6,1.25)),random.choice([iron,slate,"536272"]))
-        for i in range(45):
+        for i in range(0 if "water" in recipe.get("effects",[]) else 45):
             box((random.uniform(-8,8),random.uniform(-6,10),-.563),(random.uniform(.2,1),.035,.012),"92d2dd")
         return
     ground={"forest":"678346","snow":snow,"depot":slate,"desert":"cb8052"}[place]
@@ -439,6 +441,19 @@ def subject(name):
     return 3.35/max(hi-lo)
 
 
+def attach(pivot):
+    if recipe.get("source_xyz") is not None or not recipe.get("effects"):return
+    bpy.context.view_layer.update()
+    meshes=[o for o in pivot.children_recursive if o.type=="MESH"]
+    if not meshes:return
+    if recipe.get("label")=="mug" and "smoke" in recipe["effects"]:
+        # The coffee surface is the last part of the mug recipe.
+        recipe["source_xyz"]=list(meshes[-1].matrix_world.translation)
+    elif "smoke" in recipe["effects"] and "fire" not in recipe["effects"]:
+        high=max((o.matrix_world @ Vector(v)).z for o in meshes for v in o.bound_box)
+        recipe["source_xyz"]=[pivot.location.x,pivot.location.y,high]
+
+
 def compose_set(kind):
     global base
     environment_sets.build(kind,tone,shape,finish,light)
@@ -459,6 +474,7 @@ def compose_set(kind):
     for (pivot,offset),(x,y,k) in zip(groups,positions):
         pivot.scale=(k,)*3
         pivot.location=Vector((x,y,0))-offset*k
+    attach(groups[0][0])
     return max(s.z*p[2] for s,p in zip(sizes,positions))
 
 
@@ -477,7 +493,14 @@ for j,job in enumerate(jobs,1):
     premium=bool(setting) or any("material" in part for part in recipe["model"] or [])
     sc.cycles.samples=40 if premium else 8
     sc.cycles.max_bounces=9 if premium else 3
-    if setting:
+    solo=bool(recipe.get("effects")) and not (recipe["model"] or recipe["objects"])
+    if solo and setting:
+        environment_sets.build(setting,tone,shape,finish,light)
+        parts(recipe.get("dressing",[]))
+        names=[]
+    elif solo:
+        names=[]
+    elif setting:
         height=compose_set(setting)
         names=[]
     else:
@@ -493,9 +516,16 @@ for j,job in enumerate(jobs,1):
         if premium and not i:
             base_mesh=base
             bpy.context.view_layer.update()
+        if not i:attach(base)
         if not i and motion=="turn":animate(base,"rotation_euler",(0,0,1.25))
         if not i and motion=="rise":animate(base,"location",(pos[0],0,1))
     base=None
+    sc.frame_end=job["frames"]
+    updater=None
+    if recipe.get("effects") or recipe.get("rig","original")!="original":
+        updater=cinematic_fx.stage(sc,recipe,shape,finish,light,rgb,solo and not setting)
+        if updater:bpy.app.handlers.frame_change_pre.append(updater)
+        if solo:sc.cycles.samples=16
     cam=empty()
     data=bpy.data.cameras.new("Portrait")
     data.sensor_fit="VERTICAL"
@@ -513,7 +543,15 @@ for j,job in enumerate(jobs,1):
     target=Vector((0,0,1.85 if motion=="rise" else 1.6))
     if premium and place=="studio" and len(names)==1:
         target.z=(max((o.matrix_local @ Vector(v)).z for o in base_mesh.children for v in o.bound_box)*scale*.5)
-    if setting:
+    if solo:
+        sea="water" in recipe["effects"] and len(recipe["effects"])==1
+        target=Vector((0,0,.55 if sea else 1.62))
+        camera.location=(0,-8,1.28 if sea else 3.12)
+        data.lens=45 if sea else 50
+        data.dof.use_dof=not sea
+        data.dof.focus_distance=(camera.location-target).length
+        data.dof.aperture_fstop=.19
+    elif setting:
         target.z=height*.53
         camera.location=(1.7,-10.5,target.z+2.6)
         data.lens=42
@@ -534,4 +572,7 @@ for j,job in enumerate(jobs,1):
     sc.render.filepath=str(folder/"shot-")
     sc.frame_start=1
     sc.frame_end=job["frames"]
-    bpy.ops.render.render(animation=True)
+    try:
+        bpy.ops.render.render(animation=True)
+    finally:
+        if updater:bpy.app.handlers.frame_change_pre.remove(updater)

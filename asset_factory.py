@@ -6,6 +6,7 @@ import re
 import subprocess
 import unicodedata
 import asset_design
+import aura_physics
 import scene_geometry
 
 # The visual vocabulary is independent of the environment library.
@@ -96,14 +97,14 @@ def library_match(line):
 
 
 def recognizes(line):
-    return bool(matches(line,{k:v[1] for k,v in OBJECTS.items()}) or library_match(line))
+    return bool(matches(line,{k:v[1] for k,v in OBJECTS.items()}) or library_match(line) or aura_physics.cues(line,matches))
 
 
 def plan(line, options=None, previous=None):
     opts={} if options is None else options
     if not isinstance(line,str) or not 1<=len(line.strip())<=600:
         raise ValueError("Use one short nonempty script line")
-    if not isinstance(opts,dict) or set(opts)-{"objects","place","light","camera","model","label","motion","dressing","environment","cast"}:
+    if not isinstance(opts,dict) or set(opts)-{"objects","place","light","camera","model","label","motion","dressing","environment","cast","effects","rig","wind","intensity","source_xyz"}:
         raise ValueError("Unknown scene option")
     env=opts.get("environment",next(iter(matches(line,scene_geometry.SETS)),None))
     backdrop=next(library_entries(line,"environment-library"),None) if "environment" not in opts else None
@@ -132,7 +133,7 @@ def plan(line, options=None, previous=None):
         raise ValueError("Unknown object. Supply a model recipe.")
     if len(names)+bool(model)+len(cast)>4 or len(set(names))!=len(names):
         raise ValueError("Use one to four distinct objects per shot")
-    if not names and not model:
+    if not names and not model and not opts.get("effects",aura_physics.cues(line,matches)):
         raise ValueError("Missing relevant visual. Provide a model or licensed media for "+line[:80])
     label=opts.get("label","custom")
     if not isinstance(label,str) or not 1<=len(label)<=60:
@@ -149,6 +150,12 @@ def plan(line, options=None, previous=None):
     if not isinstance(place,str) or not isinstance(light,str) or place not in PLACES or light not in LIGHTS or camera not in ("orbit","push","crane","hold") or motion not in ("turn","still","rise"):
         raise ValueError("Choose a supported environment, light, camera and motion")
     if camera=="hold" and motion=="still" and "camera" not in opts:camera="orbit"
+    fx=aura_physics.direction(line,opts,matches,light)
+    if fx["effects"] and "motion" not in (options or {}):motion="still"
+    if fx["effects"] and not (names or model):
+        label=" + ".join(fx["effects"])
+        motion="still"
+        camera=opts.get("camera","hold")
     dressing=validate_model(opts["dressing"]) if "dressing" in opts else []
     if env=="custom" and not dressing:
         raise ValueError("Custom environments require dressing")
@@ -158,13 +165,13 @@ def plan(line, options=None, previous=None):
         motion="still"
         if not (options or {}).get("camera") and not same:camera="push"
     return dict(objects=names,model=model,dressing=dressing,label=label,place=place,light=light,
-                camera=camera,motion=motion,environment=env,cast=cast)
+                camera=camera,motion=motion,environment=env,cast=cast,**fx)
 
 
 def direct(shot,recipe):
-    subject=", ".join(([recipe["label"]] if recipe["model"] else [])+recipe["objects"])
+    subject=", ".join(([recipe["label"]] if recipe["model"] else [])+recipe["objects"]+recipe.get("effects",[]))
     shot.update(visual="factory", medium="procedural 3D", asset=subject, title=subject,
-                selection="script recipe",camera="hold",lighting=recipe["light"],
+                selection="script recipe",camera="hold",lighting=recipe["light"]+" / "+recipe.get("rig","original"),
                 action=f'{recipe["camera"]} / {recipe.get("environment") or recipe["place"]} / {recipe["motion"]}',
                 plate=dict(kind="factory",recipe=recipe), rationale="Illustrative reconstruction")
 

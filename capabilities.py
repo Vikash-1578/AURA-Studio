@@ -20,6 +20,8 @@ def lesson_files(name):
 
 
 SUITES = {
+    "physics-lighting": ("test_physics", ("aura_physics.py","cinematic_fx.py",
+        "world_cycles.py","asset_factory.py","examples/physics.txt","examples/lighting.txt")),
     "scene-geometry": ("test_scene_geometry", ("scene_geometry.py","environment_sets.py",
         "world_cycles.py","asset_factory.py","aura.py","environment-library/workshop.json",
         "factory-library/mug.json","examples/sets.txt","examples/gallery.txt","examples/workshop.txt")),
