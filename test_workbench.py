@@ -16,6 +16,17 @@ import workbench
 
 
 class Workbench(unittest.TestCase):
+    def test_caption_contrast_is_local(self):
+        from PIL import Image
+        from render_product import product_captions
+        canvas=Image.new("RGB",(720,1280),"white")
+        layer=dict(channel="veriova",captions=["garmi ko"],lead=3)
+        product_captions(canvas,layer,0,30)
+        self.assertEqual(canvas.getextrema()[0],(255,255))
+        product_captions(canvas,layer,12,30)
+        self.assertLess(canvas.getpixel((360,173))[0],130)
+        self.assertEqual(canvas.getpixel((360,300)),(255,255,255))
+
     def test_props_on_table_and_clear_of_card(self):
         import bench_props
         self.assertEqual(set(bench_props.PROPS), {"driver","tray","memory","bits"})

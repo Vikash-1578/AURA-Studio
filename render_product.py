@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 import production
 from creative import BENCH
 from workbench import captions
@@ -24,6 +24,21 @@ def describe(spec,samples,setting="slate"):
             raise ValueError("Use a single ungraded workbench layer with its internal camera")
         shots.append(dict(name=art["preset"],frames=scene["frames"]))
     return dict(shots=shots,samples=samples,preview=[],set=setting)
+
+
+def product_captions(frame,layer,f,count):
+    """Darken only the area beneath visible words on reflective surfaces."""
+    overlay=Image.new("RGBA",(frame.width,280))
+    captions(overlay,layer,f,count)
+    box=overlay.getbbox()
+    if not box:
+        return
+    x,y,r,b=box
+    mask=Image.new("L",overlay.size)
+    ImageDraw.Draw(mask).rounded_rectangle((x-18,y-7,r+18,b+8),14,198)
+    mask=mask.filter(ImageFilter.GaussianBlur(7))
+    frame.paste((5,10,16),(0,0,*overlay.size),mask)
+    frame.paste(overlay,(0,0),overlay)
 
 
 def encode(spec,folder,source,output,clean=False):
@@ -48,7 +63,7 @@ def encode(spec,folder,source,output,clean=False):
                             raise ValueError("Wrong image size")
                         frame=src.convert("RGB")
                     if not clean:
-                        captions(frame,scene["layers"][0],f,scene["frames"])
+                        product_captions(frame,scene["layers"][0],f,scene["frames"])
                     proc.stdin.write(frame.tobytes())
             proc.stdin.close()
             if proc.wait():
