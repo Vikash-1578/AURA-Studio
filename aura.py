@@ -379,6 +379,8 @@ def main():
         papercraft.register(cmd.add_parser("papercraft", help="paper collage films in thirty-eight styles"))
     if (ROOT/"casefile").is_dir():
         papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twenty shots"))
+    if (ROOT/"mapfilm").is_dir():
+        papercraft.register(cmd.add_parser("mapfilm", help="moving-map films in thirty styles"))
     story = cmd.add_parser("story")
     story.add_argument("topic")
     story.add_argument("folder", type=Path)
@@ -420,6 +422,9 @@ def main():
     revise.add_argument("--until", choices=planner.STEPS, default="qa")
     cmd.add_parser("cache", help="show the size of the reusable scene store")
     a = parser.parse_args()
+    if a.op == "mapfilm":
+        import mapfilm
+        return mapfilm.command(a)
     if a.op == "casefile":
         import casefile
         return casefile.command(a)

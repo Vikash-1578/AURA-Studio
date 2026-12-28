@@ -79,10 +79,10 @@ NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo
          "stickers": ("photo", "items"), "quill": ("card", "print"), "kirigami": ("print",), "marble": ("print",),
          "weave": ("print", "second"), "bunting": ("card", "items"), "cutaway": ("print",), "star": ("photo", "print"),
          "emboss": ("print",)}
-SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing")
-LISTS = ("back", "sheets", "plates")
+SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing", "base", "height", "night", "old")
+LISTS = ("back", "sheets", "plates", "levels")
 MAKES = ("photo", "torn", "cutout", "halftone", "trace", "silhouette", "ridge", "pieces",
-         "crumple", "window", "card", "strip", "emboss")
+         "crumple", "window", "card", "strip", "emboss", "height")
 LABELS = {"_paper": (240, 232, 214), "_red": (190, 44, 38), "_amber": (232, 163, 61), "_black": (34, 31, 29)}
 
 
@@ -94,6 +94,9 @@ def look(brief):
     if name == "casefile":
         import casefile
         return casefile.LOOK
+    if name == "map":
+        import mapfilm
+        return mapfilm.LOOK
     raise ValueError("Unknown look: "+str(name))
 
 
@@ -101,7 +104,7 @@ def names(scene):
     """Every picture a scene refers to."""
     found = [scene[k] for k in SINGLE if scene.get(k)]
     for key in LISTS:
-        found += scene.get(key) or []
+        found += [n for n in scene.get(key) or [] if isinstance(n, str)]
     found += [m[k] for m in scene.get("items") or [] for k in ("photo", "back") if m.get(k)]
     found += [m["photo"] for m in scene.get("bars") or [] if m.get("photo")]
     found += [scene["stamp"]["photo"]] if (scene.get("stamp") or {}).get("photo") else []
@@ -150,7 +153,7 @@ def validate(brief):
         wrong += [f"{where}: no picture called {n}" for n in names(scene) if n not in pictures]
         for key in ("items", "words", "notes", "marks", "pins", "routes", "strings", "type", "steps", "bars")+using.get("timed", ()):
             # Layers of a pop-up and frames of a contact strip carry no time of their own.
-            if style in ("popup", "contact") and key == "items":
+            if key == "items" and (style in ("popup", "contact") or style in using.get("untimed", ())):
                 continue
             for entry in scene.get(key) or []:
                 t = entry.get("t")
@@ -163,6 +166,8 @@ def validate(brief):
             wrong.append(f"{where}: cut type must be one of {', '.join(cuts)}")
         if kind == "sweep" and not scene["cut"].get("thing"):
             wrong.append(f"{where}: a sweep needs the cut-out that crosses the lens")
+    if not wrong and using.get("check"):
+        wrong += using["check"](brief)
     if wrong:
         raise ValueError("\n".join(dict.fromkeys(wrong)))
     return brief
@@ -259,6 +264,11 @@ def _make(folder, spec):
         return [(stock.trace(rgb, None, spec.get("ink", (38, 44, 58))), {})]
     if make == "emboss":
         return [(stock.emboss(rgb, None, spec.get("depth", 1)), {})]
+    if make == "height":
+        # Eight bits would leave steps in the ground, so the smoothed height goes into two channels.
+        h = cv2.GaussianBlur(rgb[..., 0].astype(np.float32), (0, 0), spec.get("smooth", 1.2))/255*65535
+        h = h.astype(np.uint16)
+        return [(np.dstack([h >> 8, h & 255, h*0, h*0+255]).astype(np.uint8), {})]
     if make == "ridge":
         return [(stock.ridge(rgb, spec.get("level", 95)), {})]
     art = stock.tone(rgb, spec.get("tone", "mono"), spec.get("contrast", 1.2), spec.get("gain", 1)) if spec.get("file") else rgb
@@ -314,9 +324,9 @@ def prepare(brief, media, cache=CACHE):
         rows = json.loads(index.read_text())
         url = lambda row: (folder/row["file"]).resolve().as_uri()
         whole = rows[0].get("whole") or [rows[0]["w"], rows[0]["h"]]
-        result[name] = dict(url=url(rows[0]), w=whole[0], h=whole[1])
+        result[name] = dict(url=url(rows[0]), w=whole[0], h=whole[1], **{k: spec[k] for k in ("bounds", "low", "high") if k in spec})
         if spec["make"] == "pieces":
-            result[name].update(bounds=spec.get("bounds"), pieces=[dict(url=url(r), x=r["x"], y=r["y"], w=r["w"], h=r["h"]) for r in rows])
+            result[name].update(pieces=[dict(url=url(r), x=r["x"], y=r["y"], w=r["w"], h=r["h"]) for r in rows])
         if spec["make"] == "crumple":
             result[name]["urls"] = [url(r) for r in rows]
         result[name]["path"] = str(folder/rows[0]["file"])
@@ -357,12 +367,24 @@ def _film(pairs, folder, brief, art, step, workers):
     if not (HERE/"node_modules/gsap").is_dir():
         raise ValueError("Run python aura.py papercraft setup first")
     art = {k: {a: b for a, b in v.items() if a != "path"} for k, v in art.items()}
-    jobs = [(pairs[i::workers], folder, brief, art, step) for i in range(workers) if pairs[i::workers]]
-    if len(jobs) == 1:
-        return _shoot(jobs[0])
+    few = look(brief).get("chunk")
+    if few:
+        # Big pictures: a page holds only a few scenes, so a long film never fills the memory.
+        jobs = []
+        for group in sorted({n//few for n, _ in pairs}):
+            part = [p for p in pairs if p[0]//few == group]
+            here = sorted({n for n, _ in part})
+            wanted = {n for i in here for n in names(brief["scenes"][i])}
+            jobs.append((part, folder, brief | dict(only=here), {k: v for k, v in art.items() if k in wanted or k[0] == "_"}, step))
+    else:
+        jobs = [(pairs[i::workers], folder, brief, art, step) for i in range(workers) if pairs[i::workers]]
+    if len(jobs) == 1 or workers == 1:
+        for job in jobs:
+            _shoot(job)
+        return
     from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
-    with ProcessPoolExecutor(len(jobs), get_context("spawn")) as pool:
+    with ProcessPoolExecutor(min(workers, len(jobs)), get_context("spawn")) as pool:
         list(pool.map(_shoot, jobs))
 
 

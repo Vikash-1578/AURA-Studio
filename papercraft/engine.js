@@ -77,8 +77,10 @@ window.boot = async (brief, pictures) => {
   if (/[\u0900-\u097f]/.test(JSON.stringify(brief.scenes))) css.insertRule("*{letter-spacing:0!important}", css.cssRules.length);
   await Promise.all(["Anton", "Elite", "Hand", "Playfair", "Abril", "Bowlby", "Oswald", "Old"].map(f => document.fonts.load("40px " + f)));
   if ([...document.fonts].some(f => f.status !== "loaded")) throw Error("A papercraft font did not load");
+  if (window.before) await window.before(brief, pictures);
   brief.scenes.forEach((s, i) => {
     const root = el("scene", document.body); root.id = "s" + i;
+    if (brief.only && !brief.only.includes(i)) return;
     if (!STYLES[s.style]) throw Error("Unknown paper style: " + s.style);
     // a and b run a little past the cut on both sides, because a tear shows both scenes
     s.a = Math.max(0, s.start - .25); s.b = s.end + .35;

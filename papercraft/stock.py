@@ -53,6 +53,14 @@ def tone(rgb, name="mono", contrast=1.2, gain=1.0):
         ramp = np.stack([np.interp(grey, (0, .5, 1), v) for v in
                          ((6, 40, 176), (14, 96, 226), (20, 108, 226))], -1)
         return (ramp*gain).clip(0, 255).astype(np.uint8)
+    if name == "chart":
+        # An old sea chart: the relief of the photograph stays, its colours become ink on parchment.
+        grey = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+        small = cv2.resize(grey, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+        soft = cv2.resize(cv2.GaussianBlur(small, (0, 0), max(4, small.shape[1]/150)), grey.shape[::-1], interpolation=cv2.INTER_LINEAR)
+        lift = (np.clip((grey.astype(np.float32)-soft)*contrast, -70, 34)/255)[..., None]
+        blot = cv2.resize(np.random.default_rng(3).normal(0, 1, (24, 48)).astype(np.float32), grey.shape[::-1], interpolation=cv2.INTER_CUBIC)[..., None]
+        return ((np.array([232, 208, 160], np.float32)*(1+lift*1.5+blot*.025))*gain).clip(0, 255).astype(np.uint8)
     raise ValueError("Unknown tone: "+str(name))
 
 

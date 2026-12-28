@@ -20,6 +20,9 @@ def lesson_files(name):
 
 
 SUITES = {
+    "mapfilm": ("test_mapfilm", ("mapfilm/__init__.py","mapfilm/core.js","mapfilm/relief.js","mapfilm/travel.js","mapfilm/places.js","mapfilm/page.html",
+        "mapfilm/borders-india.js","mapfilm/borders-world.js","mapfilm/package.json","mapfilm/package-lock.json","mapfilm/examples/thirty.json",
+        "papercraft/__init__.py","papercraft/engine.js","papercraft/stock.py","papercraft/sound.py")),
     "casefile": ("test_casefile", ("casefile/__init__.py","casefile/shots.js","casefile/more.js","casefile/examples/cooper-more.json","casefile/page.html",
         "casefile/examples/cooper.json","papercraft/__init__.py","papercraft/engine.js","papercraft/sound.py")),
     "papercraft": ("test_papercraft", ("papercraft/__init__.py","papercraft/stock.py","papercraft/transitions.py","papercraft/fonts.py",

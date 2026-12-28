@@ -22,6 +22,8 @@ Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first.
 
 [Make black-and-white case-file films in twenty shots](casefile/README.md)
 
+[Make moving-map films in thirty styles from real satellite pictures](mapfilm/README.md)
+
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 
 [Compose full 3D scenes from script lines](SCENES.md)

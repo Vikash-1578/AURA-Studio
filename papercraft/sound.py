@@ -46,6 +46,17 @@ def make(kind, over=None, seed=1):
     if kind == "pen":
         n = size(.4)
         return _peak(_band(rng.normal(size=n), 1800, 7000)*(.4+.6*np.abs(np.sin(np.linspace(0, 16, n))))*np.sin(np.linspace(0, np.pi, n))**.4)
+    if kind == "ping":
+        t = np.arange(size(1.1))/RATE
+        return _peak(np.sin(2*np.pi*1180*t)*np.exp(-t*5)+.4*np.sin(2*np.pi*2360*t)*np.exp(-t*9))
+    if kind == "step":
+        n = size(.13)
+        t = np.arange(n)/RATE
+        return _peak(_band(rng.normal(size=n), 180, 1500)*np.exp(-t*42)+.6*np.sin(2*np.pi*78*t)*np.exp(-t*38))
+    if kind == "engine":
+        n = size(1.2)
+        t = np.arange(n)/RATE
+        return _peak((_peak(_band(rng.normal(size=n), 60, 420))+.35*np.sin(2*np.pi*92*t)*(1+.4*np.sin(2*np.pi*11*t)))*np.minimum(1, np.minimum(t, t[::-1])/.25))
     if kind == "whoosh":
         n = size(.6)
         return _peak(_band(rng.normal(size=n), 250, 2200)*np.sin(np.linspace(0, np.pi, n))**2)

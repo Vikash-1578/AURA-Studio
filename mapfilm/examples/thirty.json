@@ -1,0 +1,2404 @@
+{
+ "look": "map",
+ "step": 30,
+ "borders": "india",
+ "credits": {
+  "gandhi.jpg": {
+   "title": "Marche sel",
+   "author": "Yann (talk)",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Marche_sel.jpg"
+  },
+  "titanic.jpg": {
+   "title": "RMS Titanic 3",
+   "author": "Francis Godolphin Osbourne Stuart",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg"
+  },
+  "katrina.jpg": {
+   "title": "Katrina 2005-08-28 1700Z",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Katrina_2005-08-28_1700Z.jpg"
+  },
+  "taj.jpg": {
+   "title": "Taj Mahal 2018",
+   "author": "Almbauer",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2018.jpg"
+  },
+  "wall.jpg": {
+   "title": "Great Wall of China July 2006",
+   "author": "Velatrix",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG"
+  },
+  "pyramids.jpg": {
+   "title": "Giza-pyramids",
+   "author": "Robster1983 at English Wikipedia",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Giza-pyramids.JPG"
+  },
+  "peak.jpg": {
+   "title": "Mount Everest from Rongbuk may 2005",
+   "author": "Ocrambo",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Mount_Everest_from_Rongbuk_may_2005.JPG"
+  },
+  "pole.jpg": {
+   "title": "Amundsen Expedition at South Pole",
+   "author": "Olav Bjaaland (1863-1961)",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Amundsen_Expedition_at_South_Pole.jpg"
+  },
+  "berlin.jpg": {
+   "title": "Berlin-Mauerfall-3-10-November-1989",
+   "author": "Vietinghoff",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Berlin-Mauerfall-3-10-November-1989.jpg"
+  },
+  "caravan.jpg": {
+   "title": "Desert caravan LCCN2001705578",
+   "author": "Frank and Frances Carpenter Collection",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Desert_caravan_LCCN2001705578.jpg"
+  },
+  "world-day.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "europe.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "gulf.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "atlantic.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "asia.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "world-night.jpg": {
+   "title": "Black Marble, VIIRS night lights",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "india-night.jpg": {
+   "title": "Black Marble, VIIRS night lights",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "giza0.jpg": {
+   "title": "Sentinel-2 cloudless 2016",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)",
+   "licence": "CC BY 4.0",
+   "source": "https://s2maps.eu"
+  },
+  "giza1.jpg": {
+   "title": "Sentinel-2 cloudless 2016",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)",
+   "licence": "CC BY 4.0",
+   "source": "https://s2maps.eu"
+  },
+  "giza2.jpg": {
+   "title": "Sentinel-2 cloudless 2016",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)",
+   "licence": "CC BY 4.0",
+   "source": "https://s2maps.eu"
+  },
+  "giza3.jpg": {
+   "title": "Sentinel-2 cloudless 2016",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)",
+   "licence": "CC BY 4.0",
+   "source": "https://s2maps.eu"
+  },
+  "everest.jpg": {
+   "title": "Sentinel-2 cloudless 2016",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)",
+   "licence": "CC BY 4.0",
+   "source": "https://s2maps.eu"
+  },
+  "gujarat.jpg": {
+   "title": "Sentinel-2 cloudless 2016",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)",
+   "licence": "CC BY 4.0",
+   "source": "https://s2maps.eu"
+  },
+  "everest-height.png": {
+   "title": "Terrain Tiles",
+   "author": "Mapzen, Tilezen and their sources, see the source page",
+   "licence": "Open data, attribution required",
+   "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  },
+  "planks.jpg": {
+   "title": "Weatherworn planks on top of wooden table",
+   "author": "W.carter",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Weatherworn_planks_on_top_of_wooden_table.jpg"
+  }
+ },
+ "pictures": {
+  "world": {
+   "make": "photo",
+   "file": "world-day.jpg",
+   "tone": "colour",
+   "bounds": [
+    -180,
+    -90,
+    180,
+    90
+   ]
+  },
+  "europe": {
+   "make": "photo",
+   "file": "europe.jpg",
+   "tone": "colour",
+   "bounds": [
+    -25,
+    33,
+    45,
+    72
+   ],
+   "gain": 1.25
+  },
+  "gulf": {
+   "make": "photo",
+   "file": "gulf.jpg",
+   "tone": "colour",
+   "bounds": [
+    -100,
+    14,
+    -70,
+    42
+   ],
+   "gain": 1.2
+  },
+  "atlantic": {
+   "make": "photo",
+   "file": "atlantic.jpg",
+   "tone": "colour",
+   "bounds": [
+    -75,
+    28,
+    5,
+    62
+   ],
+   "gain": 1.25
+  },
+  "asia": {
+   "make": "photo",
+   "file": "asia.jpg",
+   "tone": "colour",
+   "bounds": [
+    60,
+    0,
+    125,
+    55
+   ],
+   "gain": 1.15
+  },
+  "wnight": {
+   "make": "photo",
+   "file": "world-night.jpg",
+   "tone": "colour",
+   "bounds": [
+    -180,
+    -90,
+    180,
+    90
+   ]
+  },
+  "gujarat": {
+   "make": "photo",
+   "file": "gujarat.jpg",
+   "tone": "colour",
+   "bounds": [
+    70.2,
+    19.2,
+    75.4,
+    24.6
+   ]
+  },
+  "everest": {
+   "make": "photo",
+   "file": "everest.jpg",
+   "tone": "colour",
+   "bounds": [
+    86.67586,
+    27.768,
+    87.17414,
+    28.208
+   ],
+   "gain": 0.86
+  },
+  "everest_h": {
+   "make": "height",
+   "file": "everest-height.png",
+   "low": 2000,
+   "high": 9000
+  },
+  "w_chart": {
+   "make": "photo",
+   "file": "world-day.jpg",
+   "tone": "chart",
+   "contrast": 1.5,
+   "bounds": [
+    -180,
+    -90,
+    180,
+    90
+   ]
+  },
+  "e_chart": {
+   "make": "photo",
+   "file": "europe.jpg",
+   "tone": "chart",
+   "contrast": 1.4,
+   "bounds": [
+    -25,
+    33,
+    45,
+    72
+   ]
+  },
+  "e_grey": {
+   "make": "photo",
+   "file": "europe.jpg",
+   "tone": "mono",
+   "contrast": 1.0,
+   "gain": 1.9,
+   "bounds": [
+    -25,
+    33,
+    45,
+    72
+   ]
+  },
+  "planks": {
+   "make": "photo",
+   "file": "planks.jpg",
+   "tone": "colour",
+   "size": [
+    1080,
+    1920
+   ]
+  },
+  "storm": {
+   "make": "photo",
+   "file": "katrina.jpg",
+   "tone": "colour",
+   "crop": [
+    0.13,
+    0.155,
+    1,
+    0.81
+   ],
+   "width": 1100
+  },
+  "giza0": {
+   "make": "photo",
+   "file": "giza0.jpg",
+   "tone": "colour",
+   "bounds": [
+    24.20733,
+    23.978,
+    38.06067,
+    35.978
+   ],
+   "gain": 0.84
+  },
+  "giza1": {
+   "make": "photo",
+   "file": "giza1.jpg",
+   "tone": "colour",
+   "bounds": [
+    29.74867,
+    28.778,
+    32.51933,
+    31.178
+   ],
+   "gain": 0.84
+  },
+  "giza2": {
+   "make": "photo",
+   "file": "giza2.jpg",
+   "tone": "colour",
+   "bounds": [
+    30.85693,
+    29.738,
+    31.41107,
+    30.218
+   ],
+   "gain": 0.84
+  },
+  "giza3": {
+   "make": "photo",
+   "file": "giza3.jpg",
+   "tone": "colour",
+   "bounds": [
+    31.07628,
+    29.928,
+    31.19172,
+    30.028
+   ],
+   "gain": 0.84
+  },
+  "gandhi": {
+   "make": "photo",
+   "file": "gandhi.jpg",
+   "tone": "colour",
+   "width": 1100
+  },
+  "titanic": {
+   "make": "photo",
+   "file": "titanic.jpg",
+   "tone": "colour",
+   "width": 1100
+  },
+  "taj": {
+   "make": "photo",
+   "file": "taj.jpg",
+   "tone": "colour",
+   "width": 1100
+  },
+  "wall": {
+   "make": "photo",
+   "file": "wall.jpg",
+   "tone": "colour",
+   "width": 1100
+  },
+  "pyramids": {
+   "make": "photo",
+   "file": "pyramids.jpg",
+   "tone": "colour",
+   "width": 1100
+  },
+  "caravan": {
+   "make": "photo",
+   "file": "caravan.jpg",
+   "tone": "colour",
+   "width": 1100
+  }
+ },
+ "scenes": [
+  {
+   "style": "flight",
+   "start": 0,
+   "end": 2.7,
+   "tag": "01  FLYING PLANE",
+   "cut": {
+    "type": "cut"
+   },
+   "base": "atlantic",
+   "view": {
+    "at": [
+     -36,
+     45
+    ],
+    "span": 33.5
+   },
+   "follow": 1,
+   "curve": "great",
+   "dim": 0.05,
+   "path": [
+    {
+     "at": [
+      -73.6,
+      40.74
+     ],
+     "t": 0.2,
+     "name": "NEW YORK",
+     "side": "down"
+    },
+    {
+     "at": [
+      2.35,
+      48.86
+     ],
+     "t": 2.3,
+     "name": "PARIS",
+     "side": "down"
+    }
+   ],
+   "words": [
+    {
+     "text": "LINDBERGH, 1927",
+     "t": 0.3
+    },
+    {
+     "text": "33 HOURS 30 MINUTES",
+     "t": 1.1,
+     "y": 1710,
+     "size": 90,
+     "tone": "gold"
+    }
+   ]
+  },
+  {
+   "style": "walk",
+   "start": 2.7,
+   "end": 5.4,
+   "tag": "02  WALKING PERSON",
+   "cut": {
+    "type": "whip",
+    "over": 0.4
+   },
+   "base": "gujarat",
+   "view": {
+    "at": [
+     72.62,
+     21.75
+    ],
+    "span": 4.3
+   },
+   "print": "gandhi",
+   "printBox": {
+    "x": 285,
+    "y": 520,
+    "w": 450,
+    "h": 330,
+    "r": -3
+   },
+   "path": [
+    {
+     "at": [
+      72.58,
+      23.06
+     ],
+     "t": 2.8,
+     "name": "SABARMATI"
+    },
+    {
+     "at": [
+      72.86,
+      22.69
+     ],
+     "t": 3.5
+    },
+    {
+     "at": [
+      72.95,
+      22.3
+     ],
+     "t": 3.9
+    },
+    {
+     "at": [
+      72.99,
+      21.7
+     ],
+     "t": 4.4
+    },
+    {
+     "at": [
+      72.83,
+      21.2
+     ],
+     "t": 4.75
+    },
+    {
+     "at": [
+      72.8,
+      20.89
+     ],
+     "t": 5.1,
+     "name": "DANDI",
+     "side": "right"
+    }
+   ],
+   "words": [
+    {
+     "text": "SALT MARCH, 1930",
+     "t": 3.0
+    },
+    {
+     "text": "24 DAYS ON FOOT",
+     "t": 3.8,
+     "y": 1710,
+     "size": 90,
+     "tone": "gold"
+    }
+   ]
+  },
+  {
+   "style": "ride",
+   "start": 5.4,
+   "end": 8.3,
+   "tag": "03  TRAIN AND SHIP",
+   "cut": {
+    "type": "whip",
+    "over": 0.4
+   },
+   "base": "europe",
+   "view": [
+    {
+     "t": 5.4,
+     "at": [
+      12,
+      46.5
+     ],
+     "span": 26
+    },
+    {
+     "t": 7.8,
+     "at": [
+      21,
+      45
+     ],
+     "span": 25
+    }
+   ],
+   "path": [
+    {
+     "at": [
+      2.35,
+      48.86
+     ],
+     "t": 5.5,
+     "name": "PARIS",
+     "by": "train",
+     "side": "up"
+    },
+    {
+     "at": [
+      7.75,
+      48.57
+     ],
+     "t": 5.8,
+     "by": "train"
+    },
+    {
+     "at": [
+      11.56,
+      48.14
+     ],
+     "t": 6.05,
+     "name": "MUNICH",
+     "by": "train",
+     "side": "down"
+    },
+    {
+     "at": [
+      16.37,
+      48.2
+     ],
+     "t": 6.35,
+     "name": "VIENNA",
+     "by": "train",
+     "side": "up"
+    },
+    {
+     "at": [
+      19.04,
+      47.5
+     ],
+     "t": 6.55,
+     "by": "train"
+    },
+    {
+     "at": [
+      26.1,
+      44.43
+     ],
+     "t": 7.0,
+     "name": "BUCHAREST",
+     "by": "train",
+     "side": "up"
+    },
+    {
+     "at": [
+      27.95,
+      43.2
+     ],
+     "t": 7.2,
+     "name": "VARNA",
+     "by": "ship",
+     "side": "right"
+    },
+    {
+     "at": [
+      29.3,
+      42.1
+     ],
+     "t": 7.5,
+     "by": "ship"
+    },
+    {
+     "at": [
+      29.05,
+      41.1
+     ],
+     "t": 7.85,
+     "name": "CONSTANTINOPLE",
+     "side": "down"
+    }
+   ],
+   "words": [
+    {
+     "text": "ORIENT EXPRESS, 1883",
+     "t": 5.7,
+     "y": 1640
+    }
+   ]
+  },
+  {
+   "style": "meet",
+   "start": 8.3,
+   "end": 10.8,
+   "tag": "04  TWO ROUTES MEET",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "europe",
+   "view": {
+    "at": [
+     14.7,
+     52.2
+    ],
+    "span": 38
+   },
+   "paths": [
+    [
+     {
+      "at": [
+       -1.2,
+       49.4
+      ],
+      "t": 8.4,
+      "name": "NORMANDY",
+      "side": "up"
+     },
+     {
+      "at": [
+       2.35,
+       48.9
+      ],
+      "t": 8.8
+     },
+     {
+      "at": [
+       6.8,
+       50.9
+      ],
+      "t": 9.3
+     },
+     {
+      "at": [
+       13.0,
+       51.56
+      ],
+      "t": 9.85,
+      "name": "TORGAU"
+     }
+    ],
+    [
+     {
+      "at": [
+       30.5,
+       50.45
+      ],
+      "t": 8.4,
+      "name": "KYIV",
+      "side": "down"
+     },
+     {
+      "at": [
+       24,
+       49.9
+      ],
+      "t": 8.9
+     },
+     {
+      "at": [
+       18.5,
+       50.6
+      ],
+      "t": 9.35
+     },
+     {
+      "at": [
+       13.0,
+       51.56
+      ],
+      "t": 9.85
+     }
+    ]
+   ],
+   "words": [
+    {
+     "text": "25 APRIL 1945",
+     "t": 9.85,
+     "tone": "gold"
+    }
+   ]
+  },
+  {
+   "style": "stops",
+   "start": 10.8,
+   "end": 13.8,
+   "tag": "05  PHOTO STOPS",
+   "cut": {
+    "type": "whip",
+    "over": 0.4
+   },
+   "base": "world",
+   "view": [
+    {
+     "t": 10.8,
+     "at": [
+      40,
+      26
+     ],
+     "span": 60
+    },
+    {
+     "t": 13.2,
+     "at": [
+      108,
+      32
+     ],
+     "span": 60
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      31.13,
+      29.98
+     ],
+     "t": 10.95,
+     "name": "GIZA",
+     "photo": "pyramids"
+    },
+    {
+     "at": [
+      78.04,
+      27.17
+     ],
+     "t": 11.95,
+     "name": "AGRA",
+     "photo": "taj"
+    },
+    {
+     "at": [
+      116.57,
+      40.43
+     ],
+     "t": 12.9,
+     "name": "GREAT WALL",
+     "photo": "wall"
+    }
+   ]
+  },
+  {
+   "style": "clock",
+   "start": 13.8,
+   "end": 16.3,
+   "tag": "06  RUNNING CLOCK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "atlantic",
+   "view": {
+    "at": [
+     -37,
+     45.5
+    ],
+    "span": 32
+   },
+   "follow": 1,
+   "clock": [
+    0,
+    173
+   ],
+   "path": [
+    {
+     "at": [
+      -73.78,
+      40.64
+     ],
+     "t": 14.0,
+     "name": "NEW YORK",
+     "side": "up"
+    },
+    {
+     "at": [
+      -0.45,
+      51.47
+     ],
+     "t": 15.9,
+     "name": "LONDON",
+     "side": "up"
+    }
+   ],
+   "words": [
+    {
+     "text": "CONCORDE RECORD, 1996",
+     "t": 14.0,
+     "y": 440,
+     "size": 88
+    }
+   ]
+  },
+  {
+   "style": "globe",
+   "start": 16.3,
+   "end": 19.0,
+   "tag": "07  SPINNING GLOBE",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "world",
+   "at": [
+    79,
+    22
+   ],
+   "turn": 150,
+   "mark": "IND",
+   "markAt": 18.0,
+   "arrive": 18.1,
+   "places": [
+    {
+     "at": [
+      77.2,
+      28.6
+     ],
+     "t": 18.25,
+     "name": "NEW DELHI"
+    }
+   ],
+   "words": [
+    {
+     "text": "ONE PLANET. ONE PLACE.",
+     "t": 16.6,
+     "size": 110,
+     "y": 1620
+    }
+   ]
+  },
+  {
+   "style": "dive",
+   "start": 19.0,
+   "end": 21.9,
+   "tag": "08  SPACE TO STREET",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "levels": [
+    "world",
+    "giza0",
+    "giza1",
+    "giza2",
+    "giza3"
+   ],
+   "at": [
+    31.134,
+    29.978
+   ],
+   "to": 0.045,
+   "words": [
+    {
+     "text": "GIZA, EGYPT",
+     "t": 21.3,
+     "tone": "gold"
+    }
+   ],
+   "from": 70
+  },
+  {
+   "style": "relief",
+   "start": 21.9,
+   "end": 24.5,
+   "tag": "09  RISING MOUNTAINS",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "everest",
+   "height": "everest_h",
+   "tall": 1.3,
+   "rise": 22.35,
+   "places": [
+    {
+     "at": [
+      86.925,
+      27.988
+     ],
+     "t": 23.1,
+     "name": "EVEREST"
+    }
+   ],
+   "words": [
+    {
+     "text": "THE MAP STANDS UP",
+     "t": 22.3,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "style": "orbit",
+   "start": 24.5,
+   "end": 27.1,
+   "tag": "10  ORBIT A PEAK",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "everest",
+   "height": "everest_h",
+   "at": [
+    86.925,
+    27.988
+   ],
+   "places": [
+    {
+     "at": [
+      86.925,
+      27.988
+     ],
+     "t": 24.8,
+     "name": "8,849 M"
+    }
+   ],
+   "words": [
+    {
+     "text": "MOUNT EVEREST",
+     "t": 24.9,
+     "tone": "gold"
+    }
+   ]
+  },
+  {
+   "style": "section",
+   "start": 27.1,
+   "end": 29.8,
+   "tag": "11  CUT MOUNTAIN",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "everest",
+   "height": "everest_h",
+   "at": [
+    86.925,
+    27.988
+   ],
+   "levels": [
+    {
+     "h": 8849,
+     "t": 28.6,
+     "text": "SUMMIT 8,849 M",
+     "tone": "gold"
+    },
+    {
+     "h": 5364,
+     "t": 29.0,
+     "text": "BASE CAMP 5,364 M",
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "style": "antique",
+   "start": 29.8,
+   "end": 32.4,
+   "tag": "12  OLD SEA CHART",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "w_chart",
+   "view": {
+    "at": [
+     -39,
+     28
+    ],
+    "span": 118
+   },
+   "roseY": 430,
+   "lines": 10,
+   "path": [
+    {
+     "at": [
+      -6.9,
+      37.2
+     ],
+     "t": 29.9,
+     "name": "PALOS",
+     "side": "up"
+    },
+    {
+     "at": [
+      -17.1,
+      28.1
+     ],
+     "t": 30.6,
+     "name": "CANARY ISLANDS",
+     "side": "down"
+    },
+    {
+     "at": [
+      -45,
+      27.5
+     ],
+     "t": 31.3
+    },
+    {
+     "at": [
+      -74.5,
+      24.0
+     ],
+     "t": 32.1,
+     "name": "SAN SALVADOR",
+     "side": "down"
+    }
+   ],
+   "words": [
+    {
+     "text": "COLUMBUS, 1492",
+     "t": 30.1
+    }
+   ]
+  },
+  {
+   "style": "treasure",
+   "start": 32.4,
+   "end": 34.9,
+   "tag": "13  TREASURE MAP",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "w_chart",
+   "ground": "planks",
+   "view": {
+    "at": [
+     -77.7,
+     9.9
+    ],
+    "span": 18.5
+   },
+   "path": [
+    {
+     "at": [
+      -79.65,
+      9.6
+     ],
+     "t": 32.5,
+     "name": "PORTOBELO",
+     "side": "up"
+    },
+    {
+     "at": [
+      -78.6,
+      10.7
+     ],
+     "t": 33.1
+    },
+    {
+     "at": [
+      -77,
+      10.9
+     ],
+     "t": 33.6
+    },
+    {
+     "at": [
+      -75.9,
+      10.2
+     ],
+     "t": 34.1,
+     "name": "SAN JOSE, 1708",
+     "side": "down",
+     "dy": 70
+    }
+   ],
+   "words": [
+    {
+     "text": "SUNK WITH ITS GOLD",
+     "t": 33.4,
+     "y": 1640,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "style": "thennow",
+   "start": 34.9,
+   "end": 37.5,
+   "tag": "14  THEN AND NOW",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "europe",
+   "old": "e_chart",
+   "wipe": 35.7,
+   "view": {
+    "at": [
+     30.2,
+     39.6
+    ],
+    "span": 14.5
+   },
+   "items": [
+    {
+     "at": [
+      28.98,
+      41.01
+     ],
+     "old": "CONSTANTINOPLE",
+     "name": "ISTANBUL"
+    },
+    {
+     "at": [
+      32.85,
+      39.93
+     ],
+     "old": "ANGORA",
+     "name": "ANKARA"
+    },
+    {
+     "at": [
+      27.14,
+      38.42
+     ],
+     "old": "SMYRNA",
+     "name": "IZMIR",
+     "side": "right"
+    }
+   ],
+   "words": [
+    {
+     "text": "SAME CITIES, NEW NAMES",
+     "t": 35.2,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "style": "warroom",
+   "start": 37.5,
+   "end": 40.1,
+   "tag": "15  WAR ROOM TABLE",
+   "cut": {
+    "type": "whip",
+    "over": 0.4
+   },
+   "base": "europe",
+   "ground": "planks",
+   "view": {
+    "at": [
+     -0.6,
+     50.1
+    ],
+    "span": 6.2
+   },
+   "places": [
+    {
+     "at": [
+      -1.4,
+      50.9
+     ],
+     "name": "SOUTHAMPTON",
+     "side": "up"
+    },
+    {
+     "at": [
+      -0.37,
+      49.18
+     ],
+     "name": "CAEN",
+     "side": "down"
+    }
+   ],
+   "moves": [
+    {
+     "from": [
+      -2.0,
+      50.6
+     ],
+     "to": [
+      -1.25,
+      49.45
+     ],
+     "t": 37.9,
+     "tone": "ice",
+     "bend": -30
+    },
+    {
+     "from": [
+      -0.6,
+      50.75
+     ],
+     "to": [
+      -0.75,
+      49.4
+     ],
+     "t": 38.2,
+     "tone": "ice",
+     "bend": 20
+    },
+    {
+     "from": [
+      0.5,
+      50.7
+     ],
+     "to": [
+      -0.2,
+      49.4
+     ],
+     "t": 38.5,
+     "tone": "ice",
+     "bend": 50
+    }
+   ],
+   "words": [
+    {
+     "text": "6 JUNE 1944",
+     "t": 38.0,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "newsmap",
+   "start": 40.1,
+   "end": 42.6,
+   "tag": "16  NEWSPAPER MAP",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "e_grey",
+   "title": "BERLIN CUT OFF",
+   "deck": "Only the sky is left open, 1948",
+   "view": {
+    "at": [
+     11.6,
+     51.7
+    ],
+    "span": 7.4
+   },
+   "places": [
+    {
+     "at": [
+      13.4,
+      52.52
+     ],
+     "name": "BERLIN",
+     "side": "right"
+    },
+    {
+     "at": [
+      10,
+      53.55
+     ],
+     "name": "HAMBURG",
+     "side": "up"
+    },
+    {
+     "at": [
+      9.73,
+      52.37
+     ],
+     "name": "HANOVER",
+     "side": "left",
+     "size": 40
+    },
+    {
+     "at": [
+      8.68,
+      50.11
+     ],
+     "name": "FRANKFURT",
+     "side": "down"
+    }
+   ],
+   "moves": [
+    {
+     "from": [
+      10,
+      53.55
+     ],
+     "to": [
+      13.1,
+      52.65
+     ],
+     "t": 40.8
+    },
+    {
+     "from": [
+      9.73,
+      52.37
+     ],
+     "to": [
+      12.95,
+      52.48
+     ],
+     "t": 41.1
+    },
+    {
+     "from": [
+      8.68,
+      50.11
+     ],
+     "to": [
+      13.1,
+      52.3
+     ],
+     "t": 41.4
+    }
+   ]
+  },
+  {
+   "style": "radar",
+   "start": 42.6,
+   "end": 45.4,
+   "tag": "17  RADAR SWEEP",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "gulf",
+   "view": {
+    "at": [
+     -79.4,
+     26.6
+    ],
+    "span": 14
+   },
+   "at": [
+    -80.1,
+    26.1
+   ],
+   "name": "FORT LAUDERDALE",
+   "every": 1.3,
+   "items": [
+    {
+     "at": [
+      -78.6,
+      26.6
+     ],
+     "out": 44.2
+    },
+    {
+     "at": [
+      -78.0,
+      27.0
+     ],
+     "out": 44.3
+    },
+    {
+     "at": [
+      -78.3,
+      27.4
+     ],
+     "out": 44.4
+    },
+    {
+     "at": [
+      -77.8,
+      26.4
+     ],
+     "out": 44.5
+    },
+    {
+     "at": [
+      -77.6,
+      27.5
+     ],
+     "out": 44.6
+    }
+   ],
+   "words": [
+    {
+     "text": "FLIGHT 19. FIVE PLANES.",
+     "t": 42.9,
+     "size": 100
+    },
+    {
+     "text": "NEVER FOUND",
+     "t": 44.3,
+     "y": 1710,
+     "tone": "red",
+     "size": 100
+    }
+   ]
+  },
+  {
+   "style": "radius",
+   "start": 45.4,
+   "end": 48.0,
+   "tag": "18  SPREADING CIRCLE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "world",
+   "view": {
+    "at": [
+     -83,
+     29
+    ],
+    "span": 62
+   },
+   "at": [
+    -83.2,
+    22.7
+   ],
+   "km": 2000,
+   "name": "CUBA",
+   "bearing": 318,
+   "over": 1.3,
+   "places": [
+    {
+     "at": [
+      -80.2,
+      25.8
+     ],
+     "name": "MIAMI"
+    },
+    {
+     "at": [
+      -95.4,
+      29.8
+     ],
+     "name": "HOUSTON",
+     "side": "left"
+    },
+    {
+     "at": [
+      -77.04,
+      38.9
+     ],
+     "name": "WASHINGTON"
+    },
+    {
+     "at": [
+      -87.6,
+      41.9
+     ],
+     "name": "CHICAGO",
+     "side": "up"
+    }
+   ],
+   "words": [
+    {
+     "text": "MISSILE RANGE, 1962",
+     "t": 45.8
+    }
+   ]
+  },
+  {
+   "style": "grid",
+   "start": 48.0,
+   "end": 50.8,
+   "tag": "19  SEARCH GRID",
+   "cut": {
+    "type": "whip",
+    "over": 0.4
+   },
+   "base": "atlantic",
+   "view": {
+    "at": [
+     -49.9,
+     41.9
+    ],
+    "span": 5.2
+   },
+   "area": [
+    -51.2,
+    40.7,
+    -48.6,
+    43.1
+   ],
+   "cells": [
+    5,
+    6
+   ],
+   "at": [
+    -49.95,
+    41.73
+   ],
+   "name": "TITANIC",
+   "side": "down",
+   "found": 49.9,
+   "words": [
+    {
+     "text": "73 YEARS ON THE SEA FLOOR",
+     "t": 48.3,
+     "size": 92
+    },
+    {
+     "text": "FOUND, 1 SEPTEMBER 1985",
+     "t": 50.0,
+     "y": 1710,
+     "tone": "gold",
+     "size": 80
+    }
+   ]
+  },
+  {
+   "style": "lens",
+   "start": 50.8,
+   "end": 53.4,
+   "tag": "20  MAGNIFIER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "giza0",
+   "view": {
+    "at": [
+     31.134,
+     29.978
+    ],
+    "span": 10.5
+   },
+   "levels": [
+    "giza1",
+    "giza2",
+    "giza3"
+   ],
+   "at": [
+    31.1325,
+    29.977
+   ],
+   "zoom": 130,
+   "push": 0.03,
+   "words": [
+    {
+     "text": "LOOK CLOSER",
+     "t": 51.2
+    }
+   ]
+  },
+  {
+   "style": "threads",
+   "start": 53.4,
+   "end": 56.2,
+   "tag": "21  PINS AND THREAD",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "world",
+   "view": {
+    "at": [
+     69,
+     33
+    ],
+    "span": 126
+   },
+   "items": [
+    {
+     "at": [
+      108.9,
+      34.3
+     ],
+     "t": 53.55,
+     "name": "XI'AN"
+    },
+    {
+     "at": [
+      94.7,
+      40.1
+     ],
+     "t": 53.95,
+     "name": "DUNHUANG",
+     "photo": "caravan",
+     "x": 800,
+     "y": 480
+    },
+    {
+     "at": [
+      67,
+      39.65
+     ],
+     "t": 54.4,
+     "name": "SAMARKAND"
+    },
+    {
+     "at": [
+      44.4,
+      33.3
+     ],
+     "t": 54.85,
+     "name": "BAGHDAD"
+    },
+    {
+     "at": [
+      29,
+      41
+     ],
+     "t": 55.3,
+     "name": "CONSTANTINOPLE"
+    }
+   ],
+   "words": [
+    {
+     "text": "THE SILK ROAD",
+     "t": 53.8
+    }
+   ]
+  },
+  {
+   "style": "borders",
+   "start": 56.2,
+   "end": 58.8,
+   "tag": "22  BREAKING BORDERS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "world",
+   "view": {
+    "at": [
+     52,
+     51
+    ],
+    "span": 66
+   },
+   "union": [
+    "RUS",
+    "UKR",
+    "BLR",
+    "KAZ",
+    "UZB",
+    "TKM",
+    "KGZ",
+    "TJK",
+    "GEO",
+    "AZE",
+    "ARM",
+    "MDA",
+    "LTU",
+    "LVA",
+    "EST"
+   ],
+   "split": 57.2,
+   "before": "SOVIET UNION",
+   "beforeAt": [
+    56,
+    57
+   ],
+   "items": [
+    {
+     "id": "RUS",
+     "name": "RUSSIA",
+     "at": [
+      52,
+      58
+     ],
+     "size": 52
+    },
+    {
+     "id": "UKR",
+     "name": "UKRAINE"
+    },
+    {
+     "id": "KAZ",
+     "name": "KAZAKHSTAN"
+    },
+    {
+     "id": "UZB",
+     "name": "UZBEKISTAN",
+     "size": 28
+    },
+    {
+     "id": "BLR",
+     "name": "BELARUS",
+     "size": 26
+    }
+   ],
+   "words": [
+    {
+     "text": "1991",
+     "t": 56.4,
+     "out": 57.2,
+     "size": 170
+    },
+    {
+     "text": "FIFTEEN COUNTRIES",
+     "t": 57.25,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "storm",
+   "start": 58.8,
+   "end": 61.6,
+   "tag": "23  STORM TRACK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "gulf",
+   "print": "storm",
+   "view": {
+    "at": [
+     -84.4,
+     27.2
+    ],
+    "span": 24.5
+   },
+   "path": [
+    {
+     "at": [
+      -75.1,
+      23.1
+     ],
+     "t": 58.9,
+     "cat": 0
+    },
+    {
+     "at": [
+      -76.9,
+      25.4
+     ],
+     "t": 59.15,
+     "cat": 0
+    },
+    {
+     "at": [
+      -79.6,
+      26.2
+     ],
+     "t": 59.45,
+     "cat": 0
+    },
+    {
+     "at": [
+      -80.3,
+      25.9
+     ],
+     "t": 59.6,
+     "cat": 1
+    },
+    {
+     "at": [
+      -83.3,
+      24.6
+     ],
+     "t": 59.95,
+     "cat": 2
+    },
+    {
+     "at": [
+      -85.9,
+      24.8
+     ],
+     "t": 60.25,
+     "cat": 3
+    },
+    {
+     "at": [
+      -87.7,
+      25.7
+     ],
+     "t": 60.55,
+     "cat": 5
+    },
+    {
+     "at": [
+      -89.0,
+      26.9
+     ],
+     "t": 60.8,
+     "cat": 5
+    },
+    {
+     "at": [
+      -89.6,
+      29.1
+     ],
+     "t": 61.15,
+     "cat": 3,
+     "name": "LANDFALL",
+     "side": "left"
+    }
+   ],
+   "words": [
+    {
+     "text": "KATRINA, AUGUST 2005",
+     "t": 59.1
+    }
+   ]
+  },
+  {
+   "style": "nightlights",
+   "start": 61.6,
+   "end": 64.2,
+   "tag": "24  CITY LIGHTS",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "asia",
+   "night": "wnight",
+   "mark": "IND",
+   "view": {
+    "at": [
+     81.6,
+     22.4
+    ],
+    "span": 44.5
+   },
+   "dusk": 62.0,
+   "places": [
+    {
+     "at": [
+      77.2,
+      28.6
+     ],
+     "t": 62.9,
+     "name": "DELHI"
+    },
+    {
+     "at": [
+      72.9,
+      19.1
+     ],
+     "t": 63.1,
+     "name": "MUMBAI",
+     "side": "right"
+    },
+    {
+     "at": [
+      88.36,
+      22.57
+     ],
+     "t": 63.3,
+     "name": "KOLKATA",
+     "side": "down"
+    },
+    {
+     "at": [
+      77.6,
+      12.97
+     ],
+     "t": 63.5,
+     "name": "BENGALURU",
+     "side": "right"
+    }
+   ],
+   "words": [
+    {
+     "text": "WHEN NIGHT FALLS",
+     "t": 62.0,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "style": "depth",
+   "start": 64.2,
+   "end": 67.2,
+   "tag": "25  SEA DEPTH",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "atlantic",
+   "print": "titanic",
+   "at": [
+    -49.95,
+    41.73
+   ],
+   "items": [
+    {
+     "h": 200,
+     "text": "SUNLIGHT FADES  200 M"
+    },
+    {
+     "h": 1000,
+     "text": "NO SUNLIGHT  1,000 M"
+    },
+    {
+     "h": 3800,
+     "text": "TITANIC  3,800 M"
+    }
+   ]
+  },
+  {
+   "style": "spread",
+   "start": 67.2,
+   "end": 70.1,
+   "tag": "26  SPREADING PLAGUE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "europe",
+   "view": {
+    "at": [
+     9.5,
+     49.5
+    ],
+    "span": 33
+   },
+   "speed": 420,
+   "items": [
+    {
+     "at": [
+      15.55,
+      38.19
+     ],
+     "t": 67.3,
+     "name": "MESSINA, 1347"
+    },
+    {
+     "at": [
+      8.93,
+      44.41
+     ],
+     "t": 67.75
+    },
+    {
+     "at": [
+      5.37,
+      43.3
+     ],
+     "t": 67.85
+    },
+    {
+     "at": [
+      2.35,
+      48.86
+     ],
+     "t": 68.25,
+     "name": "PARIS, 1348",
+     "side": "up"
+    },
+    {
+     "at": [
+      -0.13,
+      51.5
+     ],
+     "t": 68.65,
+     "name": "LONDON"
+    },
+    {
+     "at": [
+      5.32,
+      60.39
+     ],
+     "t": 69.05,
+     "name": "BERGEN, 1349"
+    },
+    {
+     "at": [
+      10,
+      53.55
+     ],
+     "t": 69.25
+    },
+    {
+     "at": [
+      16.4,
+      48.2
+     ],
+     "t": 68.9
+    }
+   ],
+   "words": [
+    {
+     "text": "THE BLACK DEATH",
+     "t": 67.6,
+     "y": 1720,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "fill",
+   "start": 70.1,
+   "end": 73.0,
+   "tag": "27  FILLING COLOUR",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "europe",
+   "view": {
+    "at": [
+     10,
+     51.5
+    ],
+    "span": 37
+   },
+   "items": [
+    {
+     "big": "1957",
+     "small": "SIX COUNTRIES",
+     "ids": [
+      "BEL",
+      "FRA",
+      "DEU",
+      "ITA",
+      "LUX",
+      "NLD"
+     ],
+     "t": 70.3
+    },
+    {
+     "big": "1973",
+     "small": "NINE",
+     "ids": [
+      "DNK",
+      "IRL",
+      "GBR"
+     ],
+     "t": 70.67
+    },
+    {
+     "big": "1986",
+     "small": "TWELVE",
+     "ids": [
+      "GRC",
+      "ESP",
+      "PRT"
+     ],
+     "t": 71.04
+    },
+    {
+     "big": "1995",
+     "small": "FIFTEEN",
+     "ids": [
+      "AUT",
+      "FIN",
+      "SWE"
+     ],
+     "t": 71.41
+    },
+    {
+     "big": "2004",
+     "small": "TWENTY-FIVE",
+     "ids": [
+      "CYP",
+      "CZE",
+      "EST",
+      "HUN",
+      "LVA",
+      "LTU",
+      "MLT",
+      "POL",
+      "SVK",
+      "SVN"
+     ],
+     "t": 71.78
+    },
+    {
+     "big": "2013",
+     "small": "TWENTY-EIGHT",
+     "ids": [
+      "BGR",
+      "ROU",
+      "HRV"
+     ],
+     "t": 72.15
+    }
+   ],
+   "words": [
+    {
+     "text": "HOW EUROPE JOINED",
+     "t": 70.5,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "style": "dots",
+   "start": 73.0,
+   "end": 75.7,
+   "tag": "28  PEOPLE AS DOTS",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "world",
+   "size": 8,
+   "view": {
+    "at": [
+     101,
+     27
+    ],
+    "span": 106
+   },
+   "items": [
+    {
+     "id": "IND",
+     "n": 145,
+     "t": 73.25,
+     "over": 1.0,
+     "name": "INDIA",
+     "value": 1451,
+     "unit": " MILLION",
+     "label": [
+      79.5,
+      1
+     ],
+     "tone": "gold"
+    },
+    {
+     "id": "CHN",
+     "n": 142,
+     "t": 73.6,
+     "over": 1.1,
+     "name": "CHINA",
+     "value": 1419,
+     "unit": " MILLION",
+     "label": [
+      104,
+      57
+     ],
+     "tone": "red"
+    }
+   ],
+   "words": [
+    {
+     "text": "1 DOT = 10 MILLION PEOPLE",
+     "t": 73.3,
+     "y": 1740,
+     "size": 88
+    }
+   ]
+  },
+  {
+   "style": "swell",
+   "start": 75.7,
+   "end": 78.4,
+   "tag": "29  SIZE BY PEOPLE",
+   "cut": {
+    "type": "fade",
+    "over": 0.4
+   },
+   "base": "world",
+   "view": {
+    "at": [
+     103,
+     31
+    ],
+    "span": 62
+   },
+   "items": [
+    {
+     "id": "MNG",
+     "k": 0.12,
+     "t": 76.3,
+     "name": "MONGOLIA",
+     "note": "3.5 MILLION",
+     "ty": -70
+    },
+    {
+     "id": "BGD",
+     "k": 2.8,
+     "t": 76.7,
+     "name": "BANGLADESH",
+     "note": "174 MILLION",
+     "dx": 30,
+     "dy": 70,
+     "ty": 190
+    }
+   ],
+   "words": [
+    {
+     "text": "SIZED BY POPULATION",
+     "t": 76.1,
+     "y": 1740,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "style": "trade",
+   "start": 78.4,
+   "end": 81.3,
+   "tag": "30  TRADE LINES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   },
+   "base": "world",
+   "view": {
+    "at": [
+     29.5,
+     8
+    ],
+    "span": 166
+   },
+   "flows": [
+    {
+     "path": [
+      [
+       4,
+       51.9
+      ],
+      [
+       -6,
+       48.5
+      ],
+      [
+       -11,
+       40
+      ],
+      [
+       -18,
+       20
+      ],
+      [
+       -14,
+       4
+      ],
+      [
+       4,
+       -18
+      ],
+      [
+       17,
+       -35.5
+      ],
+      [
+       28,
+       -35.5
+      ],
+      [
+       43,
+       -22
+      ],
+      [
+       56,
+       2
+      ],
+      [
+       72.5,
+       18.9
+      ]
+     ],
+     "t": 78.55,
+     "over": 1.7,
+     "tone": "red",
+     "name": "ROUND AFRICA",
+     "label": [
+      3,
+      -24
+     ],
+     "size": 52
+    },
+    {
+     "path": [
+      [
+       4,
+       51.9
+      ],
+      [
+       -6,
+       48.5
+      ],
+      [
+       -10,
+       40
+      ],
+      [
+       -5.6,
+       35.95
+      ],
+      [
+       10,
+       37.8
+      ],
+      [
+       25,
+       34
+      ],
+      [
+       32.4,
+       31.2
+      ],
+      [
+       33.2,
+       28
+      ],
+      [
+       38.5,
+       20
+      ],
+      [
+       43.3,
+       12.6
+      ],
+      [
+       52,
+       13
+      ],
+      [
+       72.5,
+       18.9
+      ]
+     ],
+     "t": 79.4,
+     "over": 1.2,
+     "tone": "gold",
+     "name": "VIA SUEZ",
+     "label": [
+      50,
+      22
+     ],
+     "size": 52
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      4,
+      51.9
+     ],
+     "name": "ROTTERDAM",
+     "t": 78.5,
+     "side": "up"
+    },
+    {
+     "at": [
+      72.8,
+      18.9
+     ],
+     "name": "MUMBAI",
+     "t": 78.6,
+     "side": "up"
+    }
+   ],
+   "words": [
+    {
+     "text": "41% SHORTER, SINCE 1869",
+     "t": 80.1,
+     "tone": "gold",
+     "size": 100
+    }
+   ]
+  }
+ ]
+}
