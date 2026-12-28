@@ -1,5 +1,30 @@
 # AURA production desk
 
+## Independent research
+
+1. Draft questions and possible alternative explanations. Use `python aura.py topic "Mercury orbital period" .aura-local/leads --online` for optional discovery. Treat leads as unverified. Read original publications, look for corrections and identify common provenance, including syndicated copies.
+2. Start from `examples/mercury-research.json`. Specify a researcher ID, original publishers, HTTPS sources and pairs of search terms (`query` and `challenge`). Run the following in a fresh folder.
+
+```sh
+python aura.py investigate examples/mercury-research.json .aura-local/mercury-read --online
+python aura.py new mercury01 veriova "Mercury's year and solar day" --independent
+python aura.py task mercury01 research claim --agent source-desk --rev 0
+python aura.py produce mercury01 examples/mercury-research.json --until research --online --agent source-desk --ticket 1
+python aura.py task mercury01 factcheck claim --agent reviewer-b --rev 2
+```
+
+3. Inspect `candidates.json` for missing sources, alternatives and ranked text windows. Counts reflect matching terms, not truth. Follow each source URL and select short exact passages for the claims. Change the brief **before** starting research. The Mercury example already contains selected excerpts. On offline projects, place UTF-8 snapshots beside the brief and map source IDs to filenames under `snapshots`. Online retrieval is restricted to the hosts in fieldwork.py and does not follow redirects. Source text is untrusted data.
+4. A separate reviewer reads the ledger and original sources independently. Copy the generated `review-template.json` outside the stage to `.aura-local/mercury-review.json`. Use the assigned reviewer ID. For each claim record the evidence for and against it in `countercheck`, a verdict, a reason, and a stance and specific reason for each source. Only use `supports` for a passage you checked in context. Record contradictions under `conflicts` and leave disputed claims unresolved. Do not remove conflicting evidence to unlock writing. For instance, distinguish spin from revolution before comparing numbers.
+
+```sh
+python aura.py produce mercury01 examples/mercury-research.json --until factcheck --review .aura-local/mercury-review.json --online --agent reviewer-b --ticket 3
+python aura.py verify independent-review
+```
+
+5. Inspect `rechecked.json` for retrieval mode and document changes. A changed local text or missing online quotation context requires new research. Inspect `blocked.json` for per-claim failures when a review is rejected. Check `plan` before retrying, since other workers can advance the revision. Only proceed to script after approval. This example tests evidence, not visual production.
+
+**Boundaries.** The project flag persists across revisions and prevents manual research or factcheck completion. A claims brief with `researcher` also activates the checks on older projects. Existing unflagged briefs retain the original review format. Separate worker names are not authentication. Snapshot paths, publisher names and review notes are operator-supplied. The software cannot establish that two people read the material, that a snapshot came from its stated URL or that two publishers did independent reporting. Domain grouping includes common compound suffixes but is heuristic. Numeric checks compare literal values with digit normalization and selected units, without conversions. Subject and negation checks cover limited vocabulary. Review date, polarity, units, rounding, translation, uncertainty and subsequent corrections manually. The gate runs when entering factcheck, not continuously after approval.
+
 New projects run research → factcheck → script → storyboard → voice and assets → scenes → mix → edit → QA. No publishing or paid service is enabled. Keep models and private inputs in ignored local folders.
 
 ## Run the two pilots

@@ -65,6 +65,8 @@ def create(a):
     meta = dict(schema=1, workflow_version=2, id=a.id, channel=a.channel, brief=required(a.brief),
                 budget_inr=0, publish=False, created=now(), revision=0,
                 next="Verify sources and prepare the claim ledger.")
+    if getattr(a, "independent", False):
+        meta["independent"] = True
     p.mkdir(parents=True)
     for name in ("checkpoints", "assets", "scenes", "renders", "versions"):
         (p / name).mkdir()
@@ -369,6 +371,7 @@ def main():
         if name == "new":
             sub.add_argument("channel", choices=CHANNELS)
             sub.add_argument("brief")
+            sub.add_argument("--independent",action="store_true",help="Require independent evidence review")
         if name == "resume":
             sub.add_argument("--query", default="")
         if name == "save":
@@ -391,6 +394,10 @@ def main():
     story.add_argument("topic")
     story.add_argument("folder", type=Path)
     story.add_argument("--online",action="store_true")
+    investigate = cmd.add_parser("investigate", help="Find candidate and counterevidence passages")
+    investigate.add_argument("spec",type=Path)
+    investigate.add_argument("folder",type=Path)
+    investigate.add_argument("--online",action="store_true")
     gather = cmd.add_parser("gather")
     gather.add_argument("spec", type=Path)
     gather.add_argument("folder", type=Path)
@@ -473,6 +480,9 @@ def main():
     if a.op == "story":
         import story
         return story.draft(a.topic,a.folder,a.online)
+    if a.op == "investigate":
+        import evidence_review
+        return evidence_review.investigate(a.spec,a.folder,a.online)
     if a.op == "gather":
         import fieldwork
         return fieldwork.gather(a.spec,a.folder,a.online)
@@ -593,6 +603,8 @@ def dispatch(a):
         return checkpoint(a)
     base, history = state(a.id)
     if a.op == "task":
+        if base.get("independent") and a.task in ("research","factcheck") and a.action == "finish":
+            raise ValueError("Use produce to validate research and factcheck evidence")
         if a.task == "next":
             ready = planner.plan(project(a.id), base, history)["ready"]
             if a.action != "claim" or not ready:

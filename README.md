@@ -1,5 +1,9 @@
 # AURA Studio • v0.1
 
+For new factual work follow [Independent research](SCRIPT_DESK.md#independent-research).
+Use `topic` to find leads, `investigate` to compare passages, and `new ... --independent`
+to require a separate source review before scriptwriting. The Mercury example stops before writing.
+
 ## Agent coordination
 
 Claude Code, Codex, Gemini or another operator can share **one local project directory**

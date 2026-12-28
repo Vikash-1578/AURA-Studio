@@ -1,0 +1,33 @@
+{
+  "brief": "Mercury's year and solar day",
+  "researcher": "source-desk",
+  "channel": "veriova",
+  "engine": "kokoro",
+  "sources": {
+    "nasa": "https://science.nasa.gov/mercury/facts/",
+    "esa": "https://www.esa.int/de/articles/about-us/directorates/science/bepicolombo/meet-mercury"
+  },
+  "publishers": {"nasa": "NASA", "esa": "European Space Agency"},
+  "questions": [
+    {"query": "88 Earth days Sun", "challenge": "rotation axis solar day"},
+    {"query": "176 solar day", "challenge": "orbital period year"}
+  ],
+  "claims": [
+    {
+      "id": "year",
+      "fact": "बुध ग्रह सूर्य का एक चक्कर लगभग ८८ दिन में पूरा करता है",
+      "citations": [
+        {"source": "nasa", "support": "around the Sun every 88 Earth days"},
+        {"source": "esa", "support": "88 Earth days to orbit the Sun"}
+      ]
+    },
+    {
+      "id": "solar-day",
+      "fact": "बुध पर एक सौर दिन पृथ्वी के लगभग 176 दिन के बराबर है",
+      "citations": [
+        {"source": "nasa", "support": "one full day-night cycle) equals 176 Earth days"},
+        {"source": "esa", "support": "176 days for the Sun to return"}
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import tempfile
 from urllib.parse import urlsplit, urlencode, quote
 import research
 
-HOSTS = ("en.wikipedia.org","hi.wikipedia.org","www.nature.com","www.nasa.gov",
+HOSTS = ("en.wikipedia.org","hi.wikipedia.org","www.nature.com","www.nasa.gov","www.esa.int",
          "science.nasa.gov","nssdc.gsfc.nasa.gov","www.si.edu","www.epfl.ch")
 LICENSES = {"Public domain","CC0","CC BY 4.0","CC BY-SA 4.0","CC BY 3.0","CC BY-SA 3.0"}
 KINDS = {"archive","context","illustration","map","reconstruction"}
@@ -98,34 +98,48 @@ def fetch(url):
                          "Retry or use a local source snapshot.") from None
 
 
+def document(data, key, base, online):
+    url = data["sources"][key]
+    host = validate_url(url)
+    name = data.get("snapshots", {}).get(key)
+    if name:
+        path = local(base, name)
+        if path.suffix.lower() != ".txt" or path.stat().st_size > 3_000_000:
+            raise ValueError("Use a UTF-8 text snapshot under 3 MB")
+        raw = path.read_bytes()
+        body = raw.decode("utf-8-sig")
+    else:
+        if not online or host not in HOSTS:
+            raise ValueError("Provide a local snapshots entry or use --online for supported public sites")
+        raw = fetch(url)
+        page = research.Text()
+        page.feed(raw.decode("utf8","replace"))
+        body = " ".join(page.parts)
+    return normalized(body), sha256(raw).hexdigest(), "local snapshot" if name else "public page"
+
+
 def evidence(data,base,online):
     cache = {}
     for i,b in enumerate(data["beats"],1):
         key = b["source"]
         url = data["sources"].get(key,"")
-        host = validate_url(url)
+        validate_url(url)
         if key not in cache:
-            name = data.get("snapshots",{}).get(key)
-            if name:
-                path = local(base,name)
-                if path.suffix.lower()!=".txt" or path.stat().st_size>3_000_000:
-                    raise ValueError("Use a UTF-8 text snapshot under 3 MB")
-                raw = path.read_bytes()
-                body = raw.decode("utf-8-sig")
-            else:
-                if not online or host not in HOSTS:
-                    raise ValueError("Provide a local snapshots entry or use --online for supported public sites")
-                raw = fetch(url)
-                page = research.Text()
-                page.feed(raw.decode("utf8","replace"))
-                body = " ".join(page.parts)
-            cache[key] = (normalized(body),sha256(raw).hexdigest(),"local snapshot" if name else "public page")
+            cache[key] = document(data,key,base,online)
         body,doc,mode = cache[key]
         quote_text = normalized(b.get("support",""))
         if len(quote_text)<12 or quote_text not in body:
             raise ValueError(f"Shot {i} source passage not found. Check support and source.")
         b["evidence"] = dict(document=doc,mode=mode,binding=binding(url,b),
                              checked_at=datetime.now(timezone.utc).isoformat())
+        if "researcher" in data:
+            start = body.index(quote_text)
+            end = start + len(quote_text)
+            if ((start and body[start-1].isdigit() and quote_text[0].isdigit())
+                    or (body[end:end+1].isdigit() and quote_text[-1].isdigit())):
+                raise ValueError("Quotation splits a number. Include the full passage.")
+            b["evidence"].update(offset=start, context=body[max(0,start-110):start+len(quote_text)+110],
+                                 text_hash=sha256(body.encode()).hexdigest())
 
 
 def commons(query,exact=False):

@@ -5,16 +5,22 @@ import re
 
 import aura
 import fieldwork
+import evidence_review as audit
 
 
 def fingerprint(claim):
     content = [claim["id"], claim["fact"], [
         [c["url"], c["support"], c["evidence"]["document"]] for c in claim["citations"]]]
+    if "provenance" in claim:
+        content.append(claim["provenance"])
     return sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()
 
 
 def collect(data, base, online, folder):
     claims = data["claims"]
+    strict = "researcher" in data
+    if strict:
+        audit.validate(data)
     if not isinstance(claims, list) or not 1 <= len(claims) <= 30:
         raise ValueError("Expected 1–30 claims per chapter")
     rows, template = [], {}
@@ -33,6 +39,12 @@ def collect(data, base, online, folder):
             used.add(match["file"])
             c["media"] = match
         template[key] = dict(verdict="pending", reason="")
+        c.pop("provenance", None)
+        if strict:
+            keys = [r["source"] for r in c["citations"]]
+            c["provenance"] = [data["researcher"], [[k, data["publishers"][k]] for k in keys]]
+            template[key].update(countercheck="", sources={
+                k:dict(stance="pending", reason="") for k in keys})
         for ref in c["citations"]:
             ref.update(text=c["fact"], url=data["sources"].get(ref["source"]))
             rows.append(ref)
@@ -54,28 +66,38 @@ def check(data, review, out):
     decisions = review["claims"]
     if set(decisions) != {c["id"] for c in data["claims"]}:
         raise ValueError("Review every claim exactly once")
-    blocked = []
+    blocked = {}
+    strict = "researcher" in data
+    if strict:
+        audit.validate(data)
+        if audit.identity(review["reviewer"]) == audit.identity(data["researcher"]):
+            raise ValueError("Independent review requires a different reviewer")
     for c in data["claims"]:
         row = decisions[c["id"]]
-        refs = c["citations"]
-        domains = {".".join(fieldwork.validate_url(r["url"]).split(".")[-2:]) for r in refs}
-        numbers = set(re.findall(r"\d+(?:[.,]\d+)?", c["fact"]))
-        if (row.get("binding") != fingerprint(c) or row.get("verdict") != "supported"
-                or len(row.get("reason", "").strip()) < 12 or row.get("conflicts")
-                or c.get("conflicts") or len(domains) < 2
-                or len({r["evidence"]["document"] for r in refs}) < 2
-                or len({fieldwork.normalized(r["support"]) for r in refs}) < 2
-                or any(not numbers.issubset(re.findall(r"\d+(?:[.,]\d+)?", r["support"])) for r in refs)):
-            blocked.append(c["id"])
+        reasons = audit.problems(data, c, row)
+        if row.get("binding") != fingerprint(c):
+            reasons.append("stale review")
+        if row.get("verdict") != "supported":
+            reasons.append("verdict is not supported")
+        if len(row.get("reason", "").strip()) < 12:
+            reasons.append("missing rationale")
+        if row.get("conflicts") or c.get("conflicts"):
+            reasons.append("unresolved conflict")
+        if reasons:
+            blocked[c["id"]] = reasons
     if blocked:
-        aura.save(out/"blocked.json", dict(blocked=blocked, review=review))
+        if out is not None:
+            aura.save(out/"blocked.json", dict(blocked=list(blocked), reasons=blocked, review=review))
         raise ValueError("Unresolved or insufficient evidence: " + ", ".join(blocked))
-    aura.save(out/"factcheck.json", review)
+    if out is not None:
+        aura.save(out/"factcheck.json", review)
 
 
 def write(data, review):
     if "claims" not in data:
         return data["beats"]
+    if "researcher" in data:
+        check(data, review, None)
     result = []
     for i, c in enumerate(data["claims"]):
         decision = review["claims"][c["id"]]

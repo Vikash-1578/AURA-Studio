@@ -22,6 +22,8 @@ def run(key, spec, until="qa", review=None, online=False, agent="", ticket=None)
         raise ValueError("Supply either claims or a legacy beats brief")
     data.pop("_review", None)
     base, history = aura.state(key)
+    if base.get("independent") and not ("researcher" in data and "claims" in data):
+        raise ValueError("Independent projects require a researcher and claims")
     if (base["channel"], base["brief"]) != (data["channel"], data["brief"]):
         raise ValueError("Project and brief differ")
     if data["engine"] not in ("kokoro", "voxcpm2") or until not in planner.STEPS:
@@ -55,11 +57,19 @@ def run(key, spec, until="qa", review=None, online=False, agent="", ticket=None)
                 if stage=="research":
                     import field_media
                     base_dir = Path(spec).resolve().parent
+                    if assigned and "researcher" in data and agent != data["researcher"]:
+                        raise ValueError("Researcher must match the assigned agent")
                     if "claims" in data:
                         editorial.collect(data, base_dir, online, folder)
                     field_media.snapshot(data.get("claims", data.get("beats")), base_dir, folder)
                 if stage == "factcheck" and review:
                     data["_review"] = aura.read(review)
+                    if "researcher" in data:
+                        import evidence_review
+                        if assigned and data["_review"].get("reviewer") != agent:
+                            raise ValueError("Reviewer must match the assigned agent")
+                        ledger = aura.read(outputs["research"]/"ledger.json")
+                        evidence_review.recheck(ledger, Path(spec).resolve().parent, online, folder)
                 execute(stage, data, outputs, folder)
                 files = inventory(root, folder)
                 if not files:
@@ -106,7 +116,10 @@ def revise(old, new, spec, until="qa", review=None, online=False):
     if old == new:
         raise ValueError("Choose a new project ID. The previous version is kept for comparison.")
     if not aura.project(new).exists():
-        aura.create(SimpleNamespace(id=new, channel=data["channel"], brief=data["brief"]))
+        aura.create(SimpleNamespace(id=new, channel=data["channel"], brief=data["brief"],
+                                    independent=base.get("independent", False)))
+    if base.get("independent") and not aura.state(new)[0].get("independent"):
+        raise ValueError("Use an independent project for this revision")
     result = run(new, spec, until, review, online)
     result.update(previous=old, changes=compare(old, result["artifacts"]))
     return result

@@ -72,9 +72,9 @@ def build(writable=False):
 
     @server.tool()
     def aura_create_project(project_id: str, channel: Literal["veriova", "biz-blitz"],
-                            brief: str) -> dict[str, Any]:
+                            brief: str, independent: bool = False) -> dict[str, Any]:
         """Create a local project with zero budget and publishing disabled."""
-        return call("new", id=project_id, channel=channel, brief=brief)
+        return call("new", id=project_id, channel=channel, brief=brief, independent=independent)
 
     @server.tool()
     def aura_checkpoint(project_id: str, revision: int, done: str, next_action: str,
