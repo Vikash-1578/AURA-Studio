@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>AURA papercraft</title>
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Elite;src:url(node_modules/@fontsource/special-elite/files/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:Hand;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Playfair;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Abril;src:url(node_modules/@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2)}
+@font-face{font-family:Bowlby;src:url(node_modules/@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2)}
+@font-face{font-family:Oswald;src:url(node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Old;src:url(node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#111;position:relative}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#111 center/cover}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.o img{display:block}
+.fill{position:absolute;inset:0}
+.lift{filter:drop-shadow(10px 22px 16px rgba(0,0,0,.55))}
+.near{filter:drop-shadow(5px 9px 7px rgba(0,0,0,.6))}
+.strip{display:flex;align-items:center;justify-content:center;background-size:100% 100%;white-space:nowrap;line-height:1}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style>
+<body><script src="node_modules/gsap/dist/gsap.min.js"></script><script src="engine.js"></script><script src="styles.js"></script></body>

@@ -1,0 +1,63 @@
+# Papercraft: fifteen paper styles without Blender
+
+A film made of paper, from a JSON brief and real photographs. Photographs are torn, cut out, traced or printed in halftone. Each scene is one paper set, and scenes change by a rip, a page peel, a sheet dropped on top or an object crossing the lens. Everything runs on this computer. No image model is used, and a missing photograph stops the render.
+
+## Set up once
+
+Needs Python 3.11, Node.js 20 and FFmpeg.
+
+```sh
+pip install -r requirements-papercraft.txt
+python -m playwright install chromium
+python aura.py papercraft setup
+```
+
+`setup` installs GSAP and the fonts at pinned versions with install scripts disabled. Set `AURA_CHROME` to use a Chrome that is already installed.
+
+## Make a film
+
+```sh
+python aura.py papercraft styles
+python aura.py papercraft check papercraft/examples/cooper.json --media inbox/cooper
+python aura.py papercraft still papercraft/examples/cooper.json renders/sheet.jpg --media inbox/cooper
+python aura.py papercraft render papercraft/examples/cooper.json renders/paper.mp4 --media inbox/cooper --voice inbox/cooper/voice.wav
+```
+
+`still` draws two frames from every scene on one sheet. Look at it before a full render. `--voice` mixes paper sounds under the narration. Use `--audio` for a mix that is already finished. Photographs stay in `inbox/`, outside Git. The example lists the source page of each one.
+
+## The styles
+
+| Style | What it does | Good for | Weak at |
+|---|---|---|---|
+| `torn` | Torn prints and cut-outs piled on card, counting figures | Money, objects, lists | Long quotes |
+| `newsprint` | A clipping with a headline, a halftone photo and red pen | A claim, a doubt | Fast cuts under 2 s |
+| `magazine` | A cover that turns to the story inside | Introducing a person | Several facts at once |
+| `scrapbook` | Photo corners, tape, handwriting, a stamp | A find, a place, a date | Tension |
+| `popup` | A book that folds open and shut in 3D | Opening or closing a chapter | Small detail |
+| `ransom` | Letters cut from print, glued one by one | The question at the end | Long sentences |
+| `polaroid` | Instant photos that develop, with a red cross | What was found and what was not | Wide landscapes |
+| `mapjoin` | A torn map joined up, then a route, rings and pins | Where it happened | Exact navigation |
+| `shadow` | Silhouettes behind a lit screen, rain and lightning | Events nobody filmed | Faces |
+| `tracing` | A drawing on tracing paper that lifts off the photo | Something missing, then and now | Busy photos |
+| `evidence` | Pinned prints, red thread, a walking camera | Linking clues | One single fact |
+| `calendar` | A pad that tears through years or days | Time passing | Anything else |
+| `crumple` | A crushed print opening on the desk | A document that surfaced | Delicate images |
+| `tunnel` | A flight through layers of cut card | Falling, entering, depth | Reading text |
+| `riso` | A two-ink poster sliding into register | The first two seconds | Realistic colour |
+
+## The brief
+
+- `credits` holds title, author, licence and source for each file. A picture without a credit is refused.
+- `pictures` names each paper piece and how it is made: `photo`, `torn`, `cutout`, `halftone`, `trace`, `silhouette`, `ridge`, `pieces`, `crumple`, `window`, `card` or `strip`. Cut-outs need a transparent PNG in `cut`, or rembg installed. `tone` is `mono`, `red`, `night` or `colour`.
+- `scenes` run back to back. Each has a `style`, `start`, `end`, its pictures, and entries with a time `t` on the film's clock. `cut` describes how the scene arrives: `rip`, `peel`, `drop`, `sweep` with a cut-out in `thing`, or `cut`.
+- `tag` prints a small label in the corner. It is there for the demo. Leave it out of a real film.
+
+Labels size their type to the paper, so words cannot run off. Pictures are cached in `.aura-local/papercraft` and redrawn when the photograph, its settings or the drawing code changes.
+
+## Limits
+
+- The film is always 1080 by 1920.
+- Motion is stepped at 15 frames a second to look hand made. Set `step` to 30 for smooth motion.
+- A map line is as exact as the points given to it. Ring an area when the place is not certain.
+- Check facts and picture rights before publishing. This command never publishes.
+- The set code and layouts here were written for AURA. GSAP keeps its own [no-charge licence](https://gsap.com/standard-license), which does not allow building a visual animation builder that competes with Webflow.

@@ -1,0 +1,1374 @@
+{
+ "title": "D.B. Cooper, fifteen paper styles",
+ "channel": "veriova",
+ "step": 15,
+ "credits": {
+  "northwest-727.jpg": {
+   "title": "Northwest Orient 727",
+   "author": "clipperarctic",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_727_(6961699414).jpg"
+  },
+  "northwest-tail.jpg": {
+   "title": "Northwest Boeing 727 airstair (1975)",
+   "author": "Robert Rynerson",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Northwest_Boeing_727_airstair_(1975).jpg"
+  },
+  "aft-stairs.jpg": {
+   "title": "Aft airstair of PYTCHAir Boeing 727",
+   "author": "Johnny Palmer (PYTCH)",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aft_airstair_of_PYTCHAir_Boeing_727.jpg"
+  },
+  "evergreen.jpg": {
+   "title": "Evergreen forest in snow",
+   "author": "Dorel Gnatiuc",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Evergreen_forest_in_snow_(Unsplash).jpg"
+  },
+  "mountain-fog.jpg": {
+   "title": "Fog covered mountain forest",
+   "author": "Emily Morter",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fog_covered_mountain_forest_(Unsplash).jpg"
+  },
+  "lightning.jpg": {
+   "title": "Lightning in Dallas 2015",
+   "author": "NOAA Photo Library",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Lightning_in_Dallas_2015.jpg"
+  },
+  "round-canopy.jpg": {
+   "title": "Operation Market Garden 80th Anniversary, Round Canopy Parachuting Team Jump",
+   "author": "U.S. Army photo by Sgt. Austin",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Operation_Market_Garden_80th_Anniversary-_Round_Canopy_Parachuting_Team_Jump_(8644200).jpg"
+  },
+  "loafer.jpg": {
+   "title": "A Penny Loafer",
+   "author": "Wikipedia-ce",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Penny_Loafer.jpg"
+  },
+  "columbia-beach.jpg": {
+   "title": "Aldridge Point Beach, Columbia River",
+   "author": "Gary Halvorson, Oregon State Archives",
+   "licence": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aldridge_Point_Beach,_Columbia_River_-_DPLA_-_5dcd4b1ae5772a7b311c12c86b7c4693.jpg"
+  },
+  "fbi-building.jpg": {
+   "title": "FBI Headquarters, J. Edgar Hoover Building",
+   "author": "ajay_suresh",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoover_Building_(53840035941).jpg"
+  },
+  "planks.jpg": {
+   "title": "Weatherworn planks on top of wooden table",
+   "author": "W.carter",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Weatherworn_planks_on_top_of_wooden_table.jpg"
+  },
+  "nasa-lewis-river.jpg": {
+   "title": "Landsat WELD true colour, Lewis River area",
+   "author": "NASA GIBS / Worldview Snapshots",
+   "licence": "Public domain",
+   "source": "https://wvs.earthdata.nasa.gov/api/v1/snapshot"
+  },
+  "ransom-notes.jpg": {
+   "title": "Recovered D.B. Cooper ransom money",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  },
+  "ransom-serial.jpg": {
+   "title": "Recovered D.B. Cooper ransom note",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  },
+  "fbi-sketch.jpg": {
+   "title": "D.B. Cooper composite sketch",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  }
+ },
+ "pictures": {
+  "amber": {
+   "make": "card",
+   "colour": [
+    226,
+    150,
+    38
+   ]
+  },
+  "slate": {
+   "make": "card",
+   "colour": [
+    74,
+    99,
+    124
+   ],
+   "seed": 2
+  },
+  "green": {
+   "make": "card",
+   "colour": [
+    46,
+    82,
+    62
+   ],
+   "seed": 3
+  },
+  "clay": {
+   "make": "card",
+   "colour": [
+    196,
+    104,
+    84
+   ],
+   "seed": 4
+  },
+  "kraft": {
+   "make": "card",
+   "colour": [
+    92,
+    72,
+    54
+   ],
+   "seed": 5
+  },
+  "teal": {
+   "make": "card",
+   "colour": [
+    36,
+    92,
+    102
+   ],
+   "seed": 6
+  },
+  "man": {
+   "make": "cutout",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "width": 980,
+   "border": 24,
+   "contrast": 1.12
+  },
+  "man_small": {
+   "make": "cutout",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "width": 520,
+   "border": 14,
+   "contrast": 1.12
+  },
+  "man_dots": {
+   "make": "halftone",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "subject": true,
+   "width": 1100,
+   "cell": 10,
+   "angle": 45
+  },
+  "man_dots2": {
+   "make": "halftone",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "subject": true,
+   "width": 1100,
+   "cell": 14,
+   "angle": 75
+  },
+  "man_trace": {
+   "make": "trace",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "subject": true,
+   "width": 820,
+   "ink": [
+    32,
+    38,
+    58
+   ]
+  },
+  "plane": {
+   "make": "cutout",
+   "file": "northwest-727.jpg",
+   "cut": "northwest-727.png",
+   "width": 1500,
+   "border": 20,
+   "tone": "red"
+  },
+  "tail": {
+   "make": "cutout",
+   "file": "northwest-tail.jpg",
+   "cut": "northwest-tail.png",
+   "width": 1400,
+   "border": 18,
+   "tone": "red"
+  },
+  "chute": {
+   "make": "cutout",
+   "file": "round-canopy.jpg",
+   "cut": "round-canopy.png",
+   "width": 640,
+   "border": 0,
+   "whole": true,
+   "contrast": 1.3
+  },
+  "note": {
+   "make": "cutout",
+   "file": "ransom-notes.jpg",
+   "cut": "banknote.png",
+   "width": 430,
+   "border": 0,
+   "tone": "colour",
+   "whole": true
+  },
+  "money": {
+   "make": "torn",
+   "file": "ransom-notes.jpg",
+   "tone": "colour",
+   "size": [
+    1000,
+    1380
+   ],
+   "cx": 0.3
+  },
+  "money_card": {
+   "make": "photo",
+   "file": "ransom-notes.jpg",
+   "tone": "colour",
+   "size": [
+    1100,
+    900
+   ],
+   "cx": 0.3
+  },
+  "serial": {
+   "make": "crumple",
+   "file": "ransom-serial.jpg",
+   "tone": "colour",
+   "size": [
+    1000,
+    1240
+   ],
+   "cy": 0.75,
+   "stages": 9
+  },
+  "serial_photo": {
+   "make": "photo",
+   "file": "ransom-serial.jpg",
+   "tone": "colour",
+   "size": [
+    900,
+    800
+   ],
+   "cy": 0.85
+  },
+  "storm": {
+   "make": "photo",
+   "file": "lightning.jpg",
+   "tone": "night",
+   "size": [
+    1500,
+    2300
+   ],
+   "cx": 0.6
+  },
+  "storm_mono": {
+   "make": "photo",
+   "file": "lightning.jpg",
+   "size": [
+    1200,
+    1000
+   ],
+   "contrast": 1.35
+  },
+  "forest": {
+   "make": "photo",
+   "file": "evergreen.jpg",
+   "size": [
+    1500,
+    2300
+   ],
+   "cx": 0.75,
+   "contrast": 1.25,
+   "gain": 1.15
+  },
+  "forest_night": {
+   "make": "photo",
+   "file": "evergreen.jpg",
+   "size": [
+    1500,
+    2300
+   ],
+   "cx": 0.75,
+   "tone": "night",
+   "gain": 0.8
+  },
+  "forest_ridge": {
+   "make": "ridge",
+   "file": "evergreen.jpg",
+   "width": 2300
+  },
+  "hills": {
+   "make": "photo",
+   "file": "mountain-fog.jpg",
+   "size": [
+    1300,
+    2100
+   ],
+   "cx": 0.4,
+   "cy": 0.9,
+   "contrast": 1.3
+  },
+  "hills_card": {
+   "make": "photo",
+   "file": "mountain-fog.jpg",
+   "size": [
+    1100,
+    1100
+   ],
+   "cx": 0.5,
+   "cy": 0.8,
+   "contrast": 1.3
+  },
+  "desk": {
+   "make": "photo",
+   "file": "planks.jpg",
+   "size": [
+    1300,
+    2100
+   ],
+   "contrast": 1.05,
+   "gain": 0.9
+  },
+  "desk_tile": {
+   "make": "photo",
+   "file": "planks.jpg",
+   "size": [
+    1600,
+    1600
+   ],
+   "contrast": 1.05,
+   "gain": 0.9
+  },
+  "stairs": {
+   "make": "photo",
+   "file": "aft-stairs.jpg",
+   "size": [
+    900,
+    1280
+   ],
+   "cy": 0.3,
+   "contrast": 1.25
+  },
+  "stairs_card": {
+   "make": "photo",
+   "file": "aft-stairs.jpg",
+   "size": [
+    700,
+    900
+   ],
+   "cy": 0.35
+  },
+  "plane_page": {
+   "make": "photo",
+   "file": "northwest-tail.jpg",
+   "tone": "red",
+   "size": [
+    900,
+    1280
+   ],
+   "cx": 0.35,
+   "cy": 0.2
+  },
+  "plane_card": {
+   "make": "photo",
+   "file": "northwest-727.jpg",
+   "tone": "red",
+   "size": [
+    900,
+    640
+   ],
+   "cx": 0.5,
+   "cy": 0.75
+  },
+  "fbi_dots": {
+   "make": "halftone",
+   "file": "fbi-building.jpg",
+   "size": [
+    1000,
+    700
+   ],
+   "cell": 8,
+   "cx": 0.1
+  },
+  "beach": {
+   "make": "photo",
+   "file": "columbia-beach.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    900
+   ],
+   "gain": 0.95
+  },
+  "beach_mono": {
+   "make": "photo",
+   "file": "columbia-beach.jpg",
+   "size": [
+    1300,
+    2100
+   ],
+   "cx": 0.3,
+   "contrast": 1.15
+  },
+  "map": {
+   "make": "pieces",
+   "file": "nasa-lewis-river.jpg",
+   "tone": "colour",
+   "gain": 1.25,
+   "stretch": [
+    1234,
+    1300
+   ],
+   "count": 8,
+   "bounds": [
+    45.35,
+    -123.25,
+    46.45,
+    -121.75
+   ]
+  },
+  "sheet1": {
+   "make": "window",
+   "colour": [
+    36,
+    92,
+    102
+   ],
+   "hole": 0.3,
+   "seed": 1
+  },
+  "sheet2": {
+   "make": "window",
+   "colour": [
+    226,
+    150,
+    38
+   ],
+   "hole": 0.33,
+   "seed": 2
+  },
+  "sheet3": {
+   "make": "window",
+   "colour": [
+    74,
+    99,
+    124
+   ],
+   "hole": 0.31,
+   "seed": 3
+  },
+  "sheet4": {
+   "make": "window",
+   "colour": [
+    190,
+    70,
+    56
+   ],
+   "hole": 0.34,
+   "seed": 4
+  },
+  "sh_tail": {
+   "make": "silhouette",
+   "file": "northwest-tail.jpg",
+   "cut": "northwest-tail.png",
+   "width": 1250
+  },
+  "sh_plane": {
+   "make": "silhouette",
+   "file": "northwest-727.jpg",
+   "cut": "northwest-727.png",
+   "width": 900
+  },
+  "sh_jumper": {
+   "make": "silhouette",
+   "file": "round-canopy.jpg",
+   "cut": "jumper.png",
+   "width": 170
+  },
+  "sh_chute": {
+   "make": "silhouette",
+   "file": "round-canopy.jpg",
+   "cut": "round-canopy.png",
+   "width": 620
+  },
+  "sh_shoe": {
+   "make": "silhouette",
+   "file": "loafer.jpg",
+   "cut": "loafer.png",
+   "width": 760
+  },
+  "tail_pop": {
+   "make": "cutout",
+   "file": "northwest-727.jpg",
+   "cut": "northwest-727.png",
+   "width": 860,
+   "border": 16,
+   "tone": "red"
+  },
+  "man_pop": {
+   "make": "cutout",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "width": 430,
+   "border": 14,
+   "contrast": 1.12
+  },
+  "trees_pop": {
+   "make": "ridge",
+   "file": "evergreen.jpg",
+   "width": 980,
+   "level": 105
+  },
+  "forest_page": {
+   "make": "photo",
+   "file": "evergreen.jpg",
+   "size": [
+    1000,
+    1000
+   ],
+   "cx": 0.75,
+   "cy": 0.4,
+   "tone": "night"
+  },
+  "jumper_big": {
+   "make": "cutout",
+   "file": "round-canopy.jpg",
+   "cut": "jumper.png",
+   "width": 190,
+   "border": 5,
+   "whole": true,
+   "contrast": 1.5
+  },
+  "man_shape": {
+   "make": "silhouette",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "width": 1100
+  },
+  "forest_floor": {
+   "make": "photo",
+   "file": "mountain-fog.jpg",
+   "size": [
+    1000,
+    760
+   ],
+   "cy": 0.2,
+   "tone": "mono",
+   "gain": 0.8
+  }
+ },
+ "scenes": [
+  {
+   "style": "riso",
+   "tag": "01  RISO POSTER",
+   "start": 0,
+   "end": 2.95,
+   "plates": [
+    "man_dots2",
+    "man_dots"
+   ],
+   "w": 960,
+   "y": 900,
+   "sunY": 250,
+   "type": [
+    {
+     "text": "GOT AWAY",
+     "t": 1.7,
+     "y": 1500,
+     "w": 930
+    },
+    {
+     "text": "WITH IT?",
+     "t": 2.14,
+     "y": 1715,
+     "w": 560,
+     "ink": "a"
+    }
+   ],
+   "mask": "man_shape"
+  },
+  {
+   "style": "newsprint",
+   "tag": "02  NEWSPRINT",
+   "start": 2.95,
+   "end": 6.15,
+   "cut": {
+    "type": "rip",
+    "angle": -34
+   },
+   "photo": "forest",
+   "print": "fbi_dots",
+   "kicker": [
+    "VERIOVA FILES",
+    "FLIGHT 305"
+   ],
+   "headline": [
+    "FBI AGENTS",
+    "DOUBTED IT"
+   ],
+   "body": "The agents who chased the hijacker did not believe he lived. He left the plane at night, in the rain, over forest, with a parachute he could not steer. He wore a business suit and loafers. Searchers on foot and in the air covered the ground below the flight path and found nothing that belonged to him. The case stayed open for decades. No one has ever proved who he was, or that he walked away.",
+   "marks": [
+    {
+     "word": 0,
+     "kind": "ring",
+     "t": 3.62
+    },
+    {
+     "word": 2,
+     "kind": "line",
+     "t": 5.2
+    }
+   ],
+   "dim": 0.55
+  },
+  {
+   "style": "magazine",
+   "tag": "03  MAGAZINE",
+   "start": 6.15,
+   "end": 10.15,
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "desk",
+   "masthead": "VERIOVA",
+   "cover": "man",
+   "inside": "plane_page",
+   "ground": "amber",
+   "lines": [
+    "1971",
+    "THE MAN IN A SUIT"
+   ],
+   "turn": 8.72,
+   "story": [
+    "HIJACKED",
+    "FLIGHT 305"
+   ]
+  },
+  {
+   "style": "torn",
+   "tag": "04  TORN LAYERS",
+   "start": 10.15,
+   "end": 12.6,
+   "cut": {
+    "type": "peel",
+    "angle": 58,
+    "back": [
+     226,
+     150,
+     38
+    ]
+   },
+   "card": "green",
+   "back": [
+    "money"
+   ],
+   "items": [
+    {
+     "photo": "note",
+     "t": 10.4
+    },
+    {
+     "photo": "note",
+     "t": 10.6
+    },
+    {
+     "photo": "note",
+     "t": 10.8
+    },
+    {
+     "photo": "note",
+     "t": 11.0
+    }
+   ],
+   "words": [
+    {
+     "count": [
+      0,
+      200000
+     ],
+     "prefix": "$",
+     "t": 10.75,
+     "over": 1.0
+    }
+   ]
+  },
+  {
+   "style": "tunnel",
+   "tag": "05  CARD TUNNEL",
+   "start": 12.6,
+   "end": 15.5,
+   "cut": {
+    "type": "sweep",
+    "thing": "note"
+   },
+   "photo": "storm",
+   "sheets": [
+    "sheet1",
+    "sheet2",
+    "sheet3",
+    "sheet4"
+   ],
+   "items": [
+    {
+     "photo": "chute",
+     "t": 12.7,
+     "x": 330,
+     "y": 640,
+     "w": 520,
+     "z": 1500,
+     "dy": 160,
+     "dr": 6
+    },
+    {
+     "photo": "chute",
+     "t": 12.8,
+     "x": 780,
+     "y": 560,
+     "w": 520,
+     "z": 1750,
+     "dy": 160,
+     "dr": -7
+    },
+    {
+     "photo": "chute",
+     "t": 12.95,
+     "x": 300,
+     "y": 1240,
+     "w": 520,
+     "z": 1900,
+     "dy": 160,
+     "dr": 5
+    },
+    {
+     "photo": "chute",
+     "t": 13.1,
+     "x": 790,
+     "y": 1250,
+     "w": 520,
+     "z": 1620,
+     "dy": 160,
+     "dr": -5
+    },
+    {
+     "photo": "tail",
+     "t": 13.95,
+     "x": 700,
+     "y": 700,
+     "w": 1250,
+     "z": 2350,
+     "dx": -60
+    },
+    {
+     "photo": "jumper_big",
+     "t": 14.3,
+     "x": 600,
+     "y": 880,
+     "w": 170,
+     "z": 2300,
+     "dx": -170,
+     "dy": 520,
+     "dr": 160,
+     "over": 1.3
+    }
+   ],
+   "to": 1250,
+   "words": [
+    {
+     "text": "4 PARACHUTES",
+     "t": 12.85,
+     "out": 14.0,
+     "tone": "amber"
+    },
+    {
+     "text": "OUT THE BACK STAIRS",
+     "t": 14.5
+    }
+   ]
+  },
+  {
+   "style": "shadow",
+   "tag": "06  SHADOW PUPPET",
+   "start": 15.5,
+   "end": 18.95,
+   "cut": {
+    "type": "rip",
+    "angle": 70
+   },
+   "photo": "forest_ridge",
+   "photoY": 1560,
+   "items": [
+    {
+     "photo": "sh_plane",
+     "t": 15.5,
+     "x": 300,
+     "y": 400,
+     "w": 820,
+     "dx": 200,
+     "to": {
+      "x": -300,
+      "y": 330,
+      "r": -4
+     },
+     "over": 1.5
+    },
+    {
+     "photo": "sh_chute",
+     "t": 15.5,
+     "x": 620,
+     "y": 700,
+     "w": 560,
+     "dy": -260,
+     "r": 9,
+     "to": {
+      "x": 470,
+      "y": 930,
+      "r": -8
+     },
+     "out": 17.62,
+     "over": 2.2,
+     "rodR": 6
+    },
+    {
+     "photo": "sh_shoe",
+     "t": 17.7,
+     "x": 540,
+     "y": 820,
+     "w": 780,
+     "dy": -120,
+     "r": -14,
+     "to": {
+      "x": 540,
+      "y": 880,
+      "r": -6
+     },
+     "over": 1.2,
+     "ease": "back.out(1.4)"
+    }
+   ],
+   "rain": 15.6,
+   "flash": [
+    15.86,
+    16.02
+   ],
+   "words": [
+    {
+     "text": "STORM",
+     "t": 15.84,
+     "y": 1330,
+     "out": 16.86,
+     "w": 800
+    },
+    {
+     "text": "AT NIGHT",
+     "t": 16.9,
+     "y": 1330,
+     "out": 17.66,
+     "w": 800
+    },
+    {
+     "text": "IN LOAFERS",
+     "t": 17.98,
+     "y": 1330,
+     "w": 880
+    }
+   ]
+  },
+  {
+   "style": "tracing",
+   "tag": "07  TRACING PAPER",
+   "start": 18.95,
+   "end": 21.3,
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "forest",
+   "panX": -60,
+   "items": [
+    {
+     "photo": "man_trace",
+     "t": 19.15,
+     "x": 495,
+     "y": 690,
+     "w": 760,
+     "over": 0.95
+    }
+   ],
+   "notes": [
+    {
+     "text": "died that night?",
+     "t": 20.15,
+     "x": 500,
+     "y": 1330,
+     "size": 132
+    }
+   ],
+   "lift": 20.72
+  },
+  {
+   "style": "evidence",
+   "tag": "08  EVIDENCE WALL",
+   "start": 21.3,
+   "end": 24.25,
+   "cut": {
+    "type": "peel",
+    "angle": -40,
+    "back": [
+     196,
+     104,
+     84
+    ]
+   },
+   "photo": "desk_tile",
+   "dim": 0.5,
+   "items": [
+    {
+     "photo": "man_small",
+     "plain": true,
+     "x": 0,
+     "y": 0,
+     "w": 560,
+     "t": 21.3,
+     "caption": "1971"
+    },
+    {
+     "photo": "hills_card",
+     "x": 820,
+     "y": -520,
+     "w": 620,
+     "t": 21.3,
+     "r": 5,
+     "caption": "SEARCHED"
+    },
+    {
+     "photo": "stairs_card",
+     "x": 900,
+     "y": 440,
+     "w": 520,
+     "t": 21.3,
+     "r": -4,
+     "caption": "THE STAIRS"
+    },
+    {
+     "photo": "plane_card",
+     "x": 60,
+     "y": 940,
+     "w": 700,
+     "t": 21.3,
+     "r": 3,
+     "caption": "FLIGHT 305"
+    }
+   ],
+   "strings": [
+    {
+     "from": 0,
+     "to": 1,
+     "t": 21.55
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "t": 22.3
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "t": 22.9
+    }
+   ],
+   "camera": [
+    {
+     "t": 21.3,
+     "x": 0,
+     "y": -40,
+     "z": 1.35
+    },
+    {
+     "t": 21.62,
+     "x": 800,
+     "y": -420,
+     "z": 1.3,
+     "over": 0.6
+    },
+    {
+     "t": 22.36,
+     "x": 900,
+     "y": 480,
+     "z": 1.35,
+     "over": 0.55
+    },
+    {
+     "t": 23.0,
+     "x": 440,
+     "y": 190,
+     "z": 0.68,
+     "over": 0.7
+    }
+   ],
+   "words": [
+    {
+     "text": "NO BODY FOUND",
+     "t": 23.42,
+     "tone": "red",
+     "y": 1700
+    }
+   ]
+  },
+  {
+   "style": "calendar",
+   "tag": "09  TEAR-OFF PAD",
+   "start": 24.25,
+   "end": 25.62,
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "forest_night",
+   "dim": 0.8,
+   "from": 1971,
+   "to": 1980,
+   "head": "YEAR",
+   "first": 24.35,
+   "rest": 25.2
+  },
+  {
+   "style": "mapjoin",
+   "tag": "10  TORN MAP",
+   "start": 25.62,
+   "end": 27.85,
+   "cut": {
+    "type": "rip",
+    "angle": 20
+   },
+   "card": "slate",
+   "map": "map",
+   "w": 1040,
+   "y": 880,
+   "step": 0.06,
+   "routes": [
+    {
+     "points": [
+      [
+       46.42,
+       -122.63
+      ],
+      [
+       46.0,
+       -122.6
+      ],
+      [
+       45.7,
+       -122.66
+      ],
+      [
+       45.38,
+       -122.82
+      ]
+     ],
+     "t": 26.2,
+     "over": 0.55
+    }
+   ],
+   "pins": [
+    {
+     "at": [
+      45.95,
+      -122.56
+     ],
+     "ring": 150,
+     "t": 26.55,
+     "text": "JUMP AREA",
+     "dx": 230,
+     "dy": -190,
+     "w": 330
+    },
+    {
+     "at": [
+      45.717,
+      -122.76
+     ],
+     "t": 27.0,
+     "text": "THE RIVERBANK",
+     "dx": -60,
+     "dy": 110,
+     "w": 430,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "scrapbook",
+   "tag": "11  SCRAPBOOK",
+   "start": 27.85,
+   "end": 32.05,
+   "cut": {
+    "type": "drop"
+   },
+   "card": "kraft",
+   "items": [
+    {
+     "photo": "beach",
+     "t": 27.85,
+     "x": 540,
+     "y": 560,
+     "w": 930,
+     "h": 640,
+     "r": -3,
+     "enter": "none"
+    },
+    {
+     "photo": "money_card",
+     "t": 28.45,
+     "x": 330,
+     "y": 1270,
+     "w": 560,
+     "h": 460,
+     "r": -6,
+     "fix": "tape"
+    },
+    {
+     "photo": "note",
+     "plain": true,
+     "t": 29.3,
+     "x": 850,
+     "y": 1270,
+     "w": 290,
+     "r": 12
+    }
+   ],
+   "notes": [
+    {
+     "text": "1980, Columbia River",
+     "t": 28.0,
+     "x": 420,
+     "y": 965,
+     "size": 92
+    },
+    {
+     "text": "rotting in the sand",
+     "t": 30.6,
+     "x": 560,
+     "y": 1790,
+     "size": 120
+    }
+   ],
+   "stamp": {
+    "text": "$5,800",
+    "t": 28.95,
+    "x": 560,
+    "y": 1600,
+    "size": 190,
+    "r": -6
+   }
+  },
+  {
+   "style": "crumple",
+   "tag": "12  CRUSHED PRINT",
+   "start": 32.05,
+   "end": 33.9,
+   "cut": {
+    "type": "sweep",
+    "thing": "note"
+   },
+   "photo": "beach_mono",
+   "print": "serial",
+   "open": 32.2,
+   "over": 0.62,
+   "marks": [
+    {
+     "x": 0.42,
+     "y": 0.44,
+     "rx": 0.36,
+     "ry": 0.17,
+     "t": 33.0
+    }
+   ],
+   "words": [
+    {
+     "text": "SERIALS MATCHED",
+     "t": 33.2,
+     "tone": "red"
+    }
+   ],
+   "dim": 0.7
+  },
+  {
+   "style": "polaroid",
+   "tag": "13  INSTANT PHOTOS",
+   "start": 33.9,
+   "end": 38.5,
+   "cut": {
+    "type": "rip",
+    "angle": -20
+   },
+   "photo": "desk",
+   "items": [
+    {
+     "photo": "serial_photo",
+     "t": 34.0,
+     "caption": "all they found"
+    },
+    {
+     "photo": "hills_card",
+     "t": 36.2,
+     "caption": "no body",
+     "cross": 36.75
+    },
+    {
+     "photo": "chute",
+     "t": 37.3,
+     "caption": "no parachute",
+     "cross": 37.8,
+     "zoom": "contain"
+    }
+   ]
+  },
+  {
+   "style": "popup",
+   "tag": "14  POP-UP BOOK",
+   "start": 38.5,
+   "end": 42.3,
+   "cut": {
+    "type": "drop"
+   },
+   "card": "teal",
+   "binding": "clay",
+   "page": "forest_page",
+   "title": "CASE CLOSED?",
+   "items": [
+    {
+     "photo": "trees_pop",
+     "w": 980,
+     "depth": 150
+    },
+    {
+     "photo": "tail_pop",
+     "w": 700,
+     "x": 60,
+     "up": 520,
+     "depth": 240
+    },
+    {
+     "photo": "man_pop",
+     "w": 360,
+     "x": -250,
+     "depth": 430
+    },
+    {
+     "photo": "chute",
+     "w": 300,
+     "x": 270,
+     "up": 170,
+     "depth": 520
+    }
+   ],
+   "open": 38.6,
+   "close": 41.0,
+   "words": [
+    {
+     "text": "FBI, 2016",
+     "t": 39.1,
+     "w": 640,
+     "out": 40.68
+    },
+    {
+     "text": "STOPPED LOOKING",
+     "t": 40.72,
+     "tone": "red",
+     "out": 41.5
+    }
+   ],
+   "floor": "forest_floor"
+  },
+  {
+   "style": "ransom",
+   "tag": "15  CUT LETTERS",
+   "start": 42.3,
+   "end": 47.7,
+   "cut": {
+    "type": "peel",
+    "angle": 58,
+    "back": [
+     36,
+     92,
+     102
+    ]
+   },
+   "photo": "forest_night",
+   "dim": 0.75,
+   "panY": -80,
+   "notes": [
+    {
+     "text": "WHERE IS\nTHE OTHER",
+     "t": 42.45,
+     "y": 330,
+     "size": 170,
+     "step": 0.06
+    },
+    {
+     "text": "$194,000",
+     "t": 43.9,
+     "y": 700,
+     "size": 230,
+     "step": 0.09,
+     "hot": true
+    },
+    {
+     "text": "DID HE\nSURVIVE?",
+     "t": 46.28,
+     "y": 1590,
+     "size": 190,
+     "step": 0.05
+    }
+   ],
+   "items": [
+    {
+     "photo": "man",
+     "t": 45.05,
+     "x": 540,
+     "y": 1290,
+     "w": 820,
+     "r": 2,
+     "enter": "rise"
+    }
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "kind": "thunder",
+   "t": 15.84
+  },
+  {
+   "kind": "thunder",
+   "t": 16.0,
+   "gain": 0.6
+  },
+  {
+   "kind": "rain",
+   "t": 15.5,
+   "over": 2.3
+  },
+  {
+   "kind": "whoosh",
+   "t": 14.2,
+   "over": 1.0
+  }
+ ]
+}

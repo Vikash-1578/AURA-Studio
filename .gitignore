@@ -22,3 +22,4 @@ inbox/*
 *.safetensors
 /.mcp-*/
 /AURA-Studio-review.md
+node_modules/

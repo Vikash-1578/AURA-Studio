@@ -374,6 +374,9 @@ def main():
     if (ROOT/"studio_tools.py").is_file():
         import studio_tools
         studio_tools.register(cmd.add_parser("tools"))
+    if (ROOT/"papercraft").is_dir():
+        import papercraft
+        papercraft.register(cmd.add_parser("papercraft", help="paper collage films in fifteen styles"))
     story = cmd.add_parser("story")
     story.add_argument("topic")
     story.add_argument("folder", type=Path)
@@ -415,6 +418,9 @@ def main():
     revise.add_argument("--until", choices=planner.STEPS, default="qa")
     cmd.add_parser("cache", help="show the size of the reusable scene store")
     a = parser.parse_args()
+    if a.op == "papercraft":
+        import papercraft
+        return papercraft.command(a)
     if a.op == "revise":
         import orchestrator
         return orchestrator.revise(a.id, a.new_id, a.spec, a.until, a.review, a.online)

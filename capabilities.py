@@ -20,6 +20,9 @@ def lesson_files(name):
 
 
 SUITES = {
+    "papercraft": ("test_papercraft", ("papercraft/__init__.py","papercraft/stock.py","papercraft/transitions.py",
+        "papercraft/sound.py","papercraft/engine.js","papercraft/styles.js","papercraft/page.html",
+        "papercraft/package.json","papercraft/package-lock.json","papercraft/examples/cooper.json")),
     "channel-economics": ("test_console", ("studio_console.py","production_benchmark.py","test_console.py")),
     "studio-console": ("test_console", ("studio_console.py","test_console.py")),
     "physics-lighting": ("test_physics", ("aura_physics.py","cinematic_fx.py",
