@@ -1,0 +1,426 @@
+{
+ "look": "toon",
+ "step": 30,
+ "pictures": {},
+ "scenes": [
+  {
+   "style": "play",
+   "start": 0,
+   "end": 3.6,
+   "place": "courtyard",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 540,
+     "size": 1.3,
+     "do": [
+      {
+       "t": 0,
+       "act": "eat"
+      }
+     ],
+     "feel": [
+      {
+       "t": 0,
+       "face": "taste good"
+      }
+     ],
+     "say": [
+      {
+       "t": 0.5,
+       "end": 2.5,
+       "text": "वाह! दादी की खीर! ये पूरी मेरी है!"
+      }
+     ]
+    }
+   ],
+   "title": [
+    "खीर किसकी?",
+    "कोको की कहानी"
+   ],
+   "camera": [
+    {
+     "t": 0.3,
+     "over": 3,
+     "zoom": 1.12
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 3.6,
+   "end": 8.6,
+   "place": "courtyard",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 310,
+     "do": [
+      {
+       "t": 3.6,
+       "act": "eat"
+      },
+      {
+       "t": 6.2,
+       "act": "stand"
+      }
+     ],
+     "feel": [
+      {
+       "t": 3.6,
+       "face": "smile"
+      },
+      {
+       "t": 6.2,
+       "face": "angry"
+      }
+     ],
+     "say": [
+      {
+       "t": 6.3,
+       "end": 8.3,
+       "text": "नहीं! ये सिर्फ़ मेरी है!"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "voice": "hf_alpha",
+     "pitch": 1.38,
+     "x": 820,
+     "look": -0.6,
+     "do": [
+      {
+       "t": 3.6,
+       "act": "stand"
+      }
+     ],
+     "feel": [
+      {
+       "t": 3.6,
+       "face": "smile"
+      },
+      {
+       "t": 7.0,
+       "face": "single tear"
+      }
+     ],
+     "say": [
+      {
+       "t": 3.9,
+       "end": 5.9,
+       "text": "कोको, थोड़ी खीर मुझे भी दोगे?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 8.6,
+   "end": 13.2,
+   "place": "village lane",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 120,
+     "do": [
+      {
+       "t": 8.6,
+       "act": "run",
+       "to": 540,
+       "end": 10.0
+      },
+      {
+       "t": 10.0,
+       "act": "fall and get up",
+       "end": 13.2
+      }
+     ],
+     "feel": [
+      {
+       "t": 8.6,
+       "face": "laugh"
+      },
+      {
+       "t": 10.0,
+       "face": "shock"
+      },
+      {
+       "t": 10.6,
+       "face": "dizzy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 13.2,
+   "end": 17.2,
+   "place": "village lane",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 540,
+     "size": 1.35,
+     "do": [
+      {
+       "t": 13.2,
+       "act": "stand"
+      }
+     ],
+     "feel": [
+      {
+       "t": 13.2,
+       "face": "cry"
+      }
+     ],
+     "say": [
+      {
+       "t": 13.6,
+       "end": 15.6,
+       "text": "अरे! मेरी सारी खीर गिर गई!"
+      }
+     ]
+    }
+   ],
+   "cut": {
+    "type": "zoom"
+   },
+   "camera": [
+    {
+     "t": 13.4,
+     "over": 3,
+     "zoom": 1.15,
+     "y": -120
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 17.2,
+   "end": 22.2,
+   "place": "village lane",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 230,
+     "size": 1.0,
+     "do": [
+      {
+       "t": 17.2,
+       "act": "stand"
+      }
+     ],
+     "feel": [
+      {
+       "t": 17.2,
+       "face": "single tear"
+      },
+      {
+       "t": 20.2,
+       "face": "surprise"
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "voice": "hm_omega",
+     "pitch": 1.12,
+     "x": 1180,
+     "size": 1.0,
+     "do": [
+      {
+       "t": 17.2,
+       "act": "walk",
+       "to": 830,
+       "end": 18.4
+      },
+      {
+       "t": 18.4,
+       "act": "stand"
+      }
+     ],
+     "feel": [
+      {
+       "t": 17.2,
+       "face": "smile"
+      }
+     ],
+     "say": [
+      {
+       "t": 18.5,
+       "end": 20.5,
+       "text": "रो मत कोको! आओ, हमारी खीर मिलकर खाते हैं।"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "voice": "hf_alpha",
+     "pitch": 1.38,
+     "x": 540,
+     "y": 1690,
+     "do": [
+      {
+       "t": 17.2,
+       "act": "hop",
+       "end": 18.7
+      },
+      {
+       "t": 18.7,
+       "act": "wave"
+      }
+     ],
+     "feel": [
+      {
+       "t": 17.2,
+       "face": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 22.2,
+   "end": 27.2,
+   "place": "courtyard",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 540,
+     "do": [
+      {
+       "t": 22.2,
+       "act": "stand"
+      }
+     ],
+     "feel": [
+      {
+       "t": 22.2,
+       "face": "shy smile"
+      },
+      {
+       "t": 24.8,
+       "face": "smile"
+      }
+     ],
+     "say": [
+      {
+       "t": 22.5,
+       "end": 24.5,
+       "text": "माफ़ करना दोस्तों! अब मैं हमेशा बाँटकर खाऊँगा।"
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "voice": "hm_omega",
+     "pitch": 1.12,
+     "x": 190,
+     "size": 0.8,
+     "y": 1500,
+     "do": [
+      {
+       "t": 22.2,
+       "act": "eat"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "voice": "hf_alpha",
+     "pitch": 1.38,
+     "x": 900,
+     "size": 1.0,
+     "y": 1500,
+     "do": [
+      {
+       "t": 22.2,
+       "act": "clap"
+      }
+     ]
+    }
+   ],
+   "cut": {
+    "type": "iris",
+    "over": 0.8
+   }
+  },
+  {
+   "style": "play",
+   "start": 27.2,
+   "end": 32.2,
+   "place": "banyan square",
+   "cast": [
+    {
+     "who": "koko",
+     "voice": "hm_psi",
+     "pitch": 1.32,
+     "x": 540,
+     "y": 1680,
+     "do": [
+      {
+       "t": 27.2,
+       "act": "dance"
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "voice": "hm_omega",
+     "pitch": 1.12,
+     "x": 230,
+     "y": 1540,
+     "size": 0.95,
+     "do": [
+      {
+       "t": 27.2,
+       "act": "dance"
+      }
+     ],
+     "say": [
+      {
+       "t": 27.8,
+       "end": 29.8,
+       "text": "बाँटकर खाने से, खुशी दुगुनी हो जाती है!"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "voice": "hf_alpha",
+     "pitch": 1.38,
+     "x": 860,
+     "y": 1560,
+     "do": [
+      {
+       "t": 27.2,
+       "act": "dance"
+      }
+     ]
+    }
+   ],
+   "title": [
+    "मिलकर खाओ!"
+   ],
+   "cut": {
+    "type": "fade"
+   }
+  }
+ ]
+}

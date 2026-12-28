@@ -1,0 +1,1080 @@
+{
+ "look": "toon",
+ "step": 30,
+ "pictures": {},
+ "scenes": [
+  {
+   "style": "play",
+   "start": 0.0,
+   "end": 3.0,
+   "place": "village lane",
+   "skin": "soft",
+   "title": [
+    "चलना · बोलना",
+    "गाँव की गली"
+   ],
+   "cast": [
+    {
+     "who": "koko",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 0.0,
+       "act": "walk",
+       "to": 470,
+       "end": 3.0
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 0.0,
+       "face": "talk"
+      }
+     ],
+     "say": [
+      {
+       "t": 0.2,
+       "end": 2.8,
+       "text": "नमस्ते दोस्तों, मैं आ गया"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 3.0,
+   "end": 6.0,
+   "place": "thatched hut",
+   "skin": "soft",
+   "title": [
+    "थकी चाल · फुसफुसाना",
+    "फूस की झोपड़ी"
+   ],
+   "cast": [
+    {
+     "who": "chiku",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 3.0,
+       "act": "tired walk",
+       "to": 470,
+       "end": 6.0
+      }
+     ]
+    },
+    {
+     "who": "golu",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 3.0,
+       "face": "whisper"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 6.0,
+   "end": 9.0,
+   "place": "cowshed",
+   "skin": "soft",
+   "title": [
+    "दबे पाँव · चिल्लाना",
+    "गौशाला"
+   ],
+   "cast": [
+    {
+     "who": "golu",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 6.0,
+       "act": "sneak",
+       "to": 470,
+       "end": 9.0
+      }
+     ]
+    },
+    {
+     "who": "dada",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 6.0,
+       "face": "shout"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 9.0,
+   "end": 12.0,
+   "place": "courtyard",
+   "skin": "soft",
+   "title": [
+    "पंजों पर · गाना",
+    "आँगन"
+   ],
+   "cast": [
+    {
+     "who": "guddi",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 9.0,
+       "act": "tiptoe",
+       "to": 470,
+       "end": 12.0
+      }
+     ]
+    },
+    {
+     "who": "mithu",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 9.0,
+       "face": "sing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 12.0,
+   "end": 15.0,
+   "place": "playground",
+   "skin": "soft",
+   "title": [
+    "दौड़ना · हँसना",
+    "खेल का मैदान"
+   ],
+   "cast": [
+    {
+     "who": "kisan",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 12.0,
+       "act": "run",
+       "to": 470,
+       "end": 15.0
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 12.0,
+       "face": "laugh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 15.0,
+   "end": 18.0,
+   "place": "school building",
+   "skin": "gouache flat",
+   "title": [
+    "उछलती चाल · पेट पकड़कर हँसना",
+    "स्कूल"
+   ],
+   "cast": [
+    {
+     "who": "dadi",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 15.0,
+       "act": "skip",
+       "to": 470,
+       "end": 18.0
+      }
+     ]
+    },
+    {
+     "who": "dada",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 15.0,
+       "face": "belly laugh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 18.0,
+   "end": 21.0,
+   "place": "mud house",
+   "skin": "gouache flat",
+   "title": [
+    "फुदकना · मुस्कान",
+    "मिट्टी का घर"
+   ],
+   "cast": [
+    {
+     "who": "koko",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 18.0,
+       "act": "hop"
+      }
+     ]
+    },
+    {
+     "who": "gauri",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 18.0,
+       "face": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 21.0,
+   "end": 24.0,
+   "place": "weekly market",
+   "skin": "gouache flat",
+   "title": [
+    "कूदना · शर्मीली मुस्कान",
+    "हाट बाज़ार"
+   ],
+   "cast": [
+    {
+     "who": "mithu",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 21.0,
+       "act": "jump"
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 21.0,
+       "face": "shy smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 24.0,
+   "end": 27.0,
+   "place": "mango orchard",
+   "skin": "gouache flat",
+   "title": [
+    "चढ़ना · रोना",
+    "आम का बाग"
+   ],
+   "cast": [
+    {
+     "who": "koko",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 24.0,
+       "act": "climb"
+      }
+     ]
+    },
+    {
+     "who": "guddi",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 24.0,
+       "face": "cry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 27.0,
+   "end": 30.0,
+   "place": "bedroom",
+   "skin": "gouache flat",
+   "title": [
+    "रेंगना · एक आँसू",
+    "सोने का कमरा"
+   ],
+   "cast": [
+    {
+     "who": "chiku",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 27.0,
+       "act": "crawl"
+      }
+     ]
+    },
+    {
+     "who": "kisan",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 27.0,
+       "face": "single tear"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 30.0,
+   "end": 33.0,
+   "place": "river bank",
+   "skin": "soft",
+   "title": [
+    "तैरना · गुस्सा",
+    "नदी किनारा"
+   ],
+   "cast": [
+    {
+     "who": "golu",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 30.0,
+       "act": "swim"
+      }
+     ]
+    },
+    {
+     "who": "koko",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 30.0,
+       "face": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 33.0,
+   "end": 36.0,
+   "place": "wheat field",
+   "skin": "soft",
+   "title": [
+    "उड़ना · रूठना",
+    "गेहूँ का खेत"
+   ],
+   "cast": [
+    {
+     "who": "pip",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 33.0,
+       "act": "fly"
+      }
+     ]
+    },
+    {
+     "who": "golu",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 33.0,
+       "face": "sulk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 36.0,
+   "end": 39.0,
+   "place": "banyan square",
+   "skin": "watercolour wash",
+   "title": [
+    "झूला · गर्व",
+    "बरगद का चौक"
+   ],
+   "cast": [
+    {
+     "who": "golu",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 36.0,
+       "act": "swing"
+      }
+     ]
+    },
+    {
+     "who": "dada",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 36.0,
+       "face": "proud"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 39.0,
+   "end": 42.0,
+   "place": "bus stop",
+   "skin": "watercolour wash",
+   "title": [
+    "साइकिल · डर",
+    "बस स्टॉप"
+   ],
+   "cast": [
+    {
+     "who": "guddi",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 39.0,
+       "act": "ride a cycle",
+       "to": 470,
+       "end": 42.0
+      }
+     ]
+    },
+    {
+     "who": "mithu",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 39.0,
+       "face": "afraid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 42.0,
+   "end": 45.0,
+   "place": "railway station",
+   "skin": "watercolour wash",
+   "title": [
+    "धकेलना · झटका",
+    "रेलवे स्टेशन"
+   ],
+   "cast": [
+    {
+     "who": "kisan",
+     "x": 230,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 42.0,
+       "act": "push"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "x": 870,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 42.0,
+       "face": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 45.0,
+   "end": 48.0,
+   "place": "wooden bridge",
+   "skin": "watercolour wash",
+   "title": [
+    "खींचना · हैरानी",
+    "लकड़ी का पुल"
+   ],
+   "cast": [
+    {
+     "who": "dadi",
+     "x": 230,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 45.0,
+       "act": "pull"
+      }
+     ]
+    },
+    {
+     "who": "dada",
+     "x": 870,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 45.0,
+       "face": "surprise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 48.0,
+   "end": 51.0,
+   "place": "hand pump",
+   "skin": "soft",
+   "title": [
+    "भारी उठाना · उलझन",
+    "चापाकल"
+   ],
+   "cast": [
+    {
+     "who": "koko",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 48.0,
+       "act": "lift heavy"
+      }
+     ]
+    },
+    {
+     "who": "gauri",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 48.0,
+       "face": "confused"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 51.0,
+   "end": 54.0,
+   "place": "well",
+   "skin": "soft",
+   "title": [
+    "सिर पर मटका · सोचना",
+    "कुआँ"
+   ],
+   "cast": [
+    {
+     "who": "guddi",
+     "x": 150,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 51.0,
+       "act": "carry on head",
+       "to": 470,
+       "end": 54.0
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 51.0,
+       "face": "thinking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 54.0,
+   "end": 57.0,
+   "place": "pond",
+   "skin": "child crayon",
+   "title": [
+    "फेंकना · आइडिया",
+    "तालाब"
+   ],
+   "cast": [
+    {
+     "who": "dada",
+     "x": 230,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 54.0,
+       "act": "throw"
+      }
+     ]
+    },
+    {
+     "who": "guddi",
+     "x": 870,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 54.0,
+       "face": "sudden idea"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 57.0,
+   "end": 60.0,
+   "place": "playground",
+   "skin": "child crayon",
+   "title": [
+    "गेंद मारना · ऊबना",
+    "खेल का मैदान"
+   ],
+   "cast": [
+    {
+     "who": "chiku",
+     "x": 230,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 57.0,
+       "act": "kick a ball"
+      }
+     ]
+    },
+    {
+     "who": "kisan",
+     "x": 870,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 57.0,
+       "face": "bored"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 60.0,
+   "end": 63.0,
+   "place": "mustard field",
+   "skin": "child crayon",
+   "title": [
+    "खोदना · जम्हाई",
+    "सरसों का खेत"
+   ],
+   "cast": [
+    {
+     "who": "kisan",
+     "x": 230,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 60.0,
+       "act": "dig"
+      }
+     ]
+    },
+    {
+     "who": "koko",
+     "x": 870,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 60.0,
+       "face": "yawn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 63.0,
+   "end": 66.0,
+   "place": "school building",
+   "skin": "child crayon",
+   "title": [
+    "पौधे सींचना · चक्कर",
+    "स्कूल"
+   ],
+   "cast": [
+    {
+     "who": "kisan",
+     "x": 230,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 63.0,
+       "act": "water plants"
+      }
+     ]
+    },
+    {
+     "who": "golu",
+     "x": 870,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 63.0,
+       "face": "dizzy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 66.0,
+   "end": 69.0,
+   "place": "tea stall",
+   "skin": "soft",
+   "title": [
+    "झाड़ू · छींक",
+    "चाय की दुकान"
+   ],
+   "cast": [
+    {
+     "who": "dadi",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 66.0,
+       "act": "sweep"
+      }
+     ]
+    },
+    {
+     "who": "dada",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 66.0,
+       "face": "sneeze"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 69.0,
+   "end": 72.0,
+   "place": "sweet shop",
+   "skin": "soft",
+   "title": [
+    "खाना · स्वादिष्ट",
+    "मिठाई की दुकान"
+   ],
+   "cast": [
+    {
+     "who": "dada",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 69.0,
+       "act": "eat"
+      }
+     ]
+    },
+    {
+     "who": "mithu",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 69.0,
+       "face": "taste good"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 72.0,
+   "end": 75.0,
+   "place": "kitchen with chulha",
+   "skin": "cut-line sticker",
+   "title": [
+    "पीना · बेस्वाद",
+    "चूल्हे वाली रसोई"
+   ],
+   "cast": [
+    {
+     "who": "kisan",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 72.0,
+       "act": "drink"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 72.0,
+       "face": "taste bad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 75.0,
+   "end": 78.0,
+   "place": "bedroom",
+   "skin": "cut-line sticker",
+   "title": [
+    "सोना · पलक झपकाना",
+    "सोने का कमरा"
+   ],
+   "cast": [
+    {
+     "who": "chiku",
+     "x": 450,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 75.0,
+       "act": "sleep"
+      }
+     ]
+    },
+    {
+     "who": "dadi",
+     "x": 880,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 75.0,
+       "face": "blink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 78.0,
+   "end": 81.0,
+   "place": "classroom",
+   "skin": "cut-line sticker",
+   "title": [
+    "हाथ हिलाना · आँख मारना",
+    "कक्षा"
+   ],
+   "cast": [
+    {
+     "who": "koko",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 78.0,
+       "act": "wave"
+      }
+     ]
+    },
+    {
+     "who": "gauri",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 78.0,
+       "face": "wink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 81.0,
+   "end": 84.0,
+   "place": "rooftop at night",
+   "skin": "torch-lit silhouettes",
+   "title": [
+    "ताली · आँख घुमाना",
+    "रात की छत"
+   ],
+   "cast": [
+    {
+     "who": "mithu",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 81.0,
+       "act": "clap"
+      }
+     ]
+    },
+    {
+     "who": "chiku",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 81.0,
+       "face": "eye roll"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 84.0,
+   "end": 87.0,
+   "place": "banyan square",
+   "skin": "torch-lit silhouettes",
+   "title": [
+    "नाचना · लजाना",
+    "बरगद का चौक"
+   ],
+   "cast": [
+    {
+     "who": "gauri",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 84.0,
+       "act": "dance"
+      }
+     ]
+    },
+    {
+     "who": "guddi",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 84.0,
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "play",
+   "start": 87.0,
+   "end": 90.0,
+   "place": "village lane",
+   "skin": "torch-lit silhouettes",
+   "title": [
+    "गिरना और उठना · प्यार",
+    "गाँव की गली"
+   ],
+   "cast": [
+    {
+     "who": "chiku",
+     "x": 330,
+     "size": 0.82,
+     "do": [
+      {
+       "t": 87.0,
+       "act": "fall and get up"
+      }
+     ]
+    },
+    {
+     "who": "kisan",
+     "x": 800,
+     "size": 0.92,
+     "feel": [
+      {
+       "t": 87.0,
+       "face": "love"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

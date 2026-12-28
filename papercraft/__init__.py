@@ -101,6 +101,9 @@ def look(brief):
     if name == "map":
         import mapfilm
         return mapfilm.LOOK
+    if name == "toon":
+        import toon
+        return toon.LOOK
     if str(name).startswith("money-"):
         import money
         return money.look(name)

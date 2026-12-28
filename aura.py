@@ -383,6 +383,9 @@ def main():
         papercraft.register(cmd.add_parser("mapfilm", help="moving-map films in thirty-nine styles"))
     if (ROOT/"money").is_dir():
         papercraft.register(cmd.add_parser("money", help="business films in seven families"))
+    if (ROOT/"toon").is_dir():
+        import toon
+        toon.register(cmd.add_parser("toon", help="cartoon stories with characters that act and speak"))
     if (ROOT/"tech").is_dir():
         papercraft.register(cmd.add_parser("tech", help="tech, coding and AI films in fourteen families"))
     story = cmd.add_parser("story")
@@ -429,6 +432,9 @@ def main():
     if a.op == "money":
         import money
         return money.command(a)
+    if a.op == "toon":
+        import toon
+        return toon.command(a)
     if a.op == "tech":
         import tech
         return tech.command(a)

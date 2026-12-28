@@ -18,3 +18,4 @@ For a map, route, globe or mountain scene read mapfilm/README.md. It is open to 
 For business, brand or finance scenes read money/README.md. Its seven families stay separate, and charts and papers must name their source.
 
 For coding, AI, computer or app scenes read tech/README.md. Its fourteen families stay separate. Run any code before showing it, copy its real output, and say what ran it in `tested`.
+For cartoons and children's stories read toon/README.md. It draws everything itself and needs no photographs.
