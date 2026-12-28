@@ -22,13 +22,13 @@ def lesson_files(name):
 SUITES = {
     "money": ("test_money", ("money/__init__.py","money/kit.js","mapfilm/__init__.py","papercraft/__init__.py","papercraft/engine.js","papercraft/stock.py","papercraft/sound.py") + tuple(
         "money/"+f+"/"+n for f in ("charts","papers","cinema","cartoon","brands","flow","sketch") for n in ("shots.js","page.html","family.json","examples/demo.json"))),
-    "mapfilm": ("test_mapfilm", ("mapfilm/__init__.py","mapfilm/core.js","mapfilm/relief.js","mapfilm/travel.js","mapfilm/places.js","mapfilm/page.html",
+    "mapfilm": ("test_mapfilm", ("mapfilm/__init__.py","mapfilm/core.js","mapfilm/relief.js","mapfilm/travel.js","mapfilm/places.js","mapfilm/world.js","mapfilm/examples/nine.json","mapfilm/page.html",
         "mapfilm/borders-india.js","mapfilm/borders-world.js","mapfilm/package.json","mapfilm/package-lock.json","mapfilm/examples/thirty.json",
         "papercraft/__init__.py","papercraft/engine.js","papercraft/stock.py","papercraft/sound.py")),
-    "casefile": ("test_casefile", ("casefile/__init__.py","casefile/shots.js","casefile/more.js","casefile/examples/cooper-more.json","casefile/page.html",
+    "casefile": ("test_casefile", ("casefile/__init__.py","casefile/shots.js","casefile/more.js","casefile/lab.js","casefile/examples/lab.json","casefile/examples/cooper-more.json","casefile/page.html",
         "casefile/examples/cooper.json","papercraft/__init__.py","papercraft/engine.js","papercraft/sound.py")),
     "papercraft": ("test_papercraft", ("papercraft/__init__.py","papercraft/stock.py","papercraft/transitions.py","papercraft/fonts.py",
-        "papercraft/sound.py","papercraft/engine.js","papercraft/styles.js","papercraft/more.js","papercraft/craft.js","papercraft/examples/apollo-craft.json","papercraft/examples/apollo.json","papercraft/page.html",
+        "papercraft/sound.py","papercraft/engine.js","papercraft/styles.js","papercraft/more.js","papercraft/craft.js","papercraft/play.js","papercraft/examples/apollo-play.json","papercraft/examples/apollo-craft.json","papercraft/examples/apollo.json","papercraft/page.html",
         "papercraft/package.json","papercraft/package-lock.json","papercraft/examples/cooper.json")),
     "channel-economics": ("test_console", ("studio_console.py","production_benchmark.py","test_console.py")),
     "studio-console": ("test_console", ("studio_console.py","test_console.py")),

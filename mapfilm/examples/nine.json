@@ -1,0 +1,734 @@
+{
+ "look": "map",
+ "step": 30,
+ "borders": "india",
+ "credits": {
+  "world-day.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "europe.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "asia.jpg": {
+   "title": "Blue Marble, shaded relief and bathymetry",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  },
+  "world-night.jpg": {
+   "title": "Black Marble, VIIRS night lights",
+   "author": "NASA Earth Observatory / GIBS",
+   "licence": "Public domain",
+   "source": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api"
+  }
+ },
+ "pictures": {
+  "world": {
+   "make": "photo",
+   "file": "world-day.jpg",
+   "tone": "colour",
+   "bounds": [
+    -180,
+    -90,
+    180,
+    90
+   ]
+  },
+  "europe": {
+   "make": "photo",
+   "file": "europe.jpg",
+   "tone": "colour",
+   "bounds": [
+    -25,
+    33,
+    45,
+    72
+   ],
+   "gain": 1.25
+  },
+  "asia": {
+   "make": "photo",
+   "file": "asia.jpg",
+   "tone": "colour",
+   "bounds": [
+    60,
+    0,
+    125,
+    55
+   ],
+   "gain": 1.15
+  },
+  "wnight": {
+   "make": "photo",
+   "file": "world-night.jpg",
+   "tone": "colour",
+   "bounds": [
+    -180,
+    -90,
+    180,
+    90
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "style": "empire",
+   "start": 0,
+   "end": 3.4,
+   "tag": "31  GROWING EMPIRE",
+   "base": "world",
+   "view": {
+    "at": [
+     14,
+     43
+    ],
+    "span": 62
+   },
+   "tone": "red",
+   "years": [
+    {
+     "t": 0.2,
+     "year": -264
+    },
+    {
+     "t": 0.9,
+     "year": -50
+    },
+    {
+     "t": 1.7,
+     "year": 117
+    },
+    {
+     "t": 2.1,
+     "year": 117
+    },
+    {
+     "t": 3.0,
+     "year": 476
+    }
+   ],
+   "items": [
+    {
+     "ids": [
+      "ITA"
+     ],
+     "t": 0.2,
+     "out": 3.0
+    },
+    {
+     "ids": [
+      "ESP",
+      "PRT"
+     ],
+     "t": 0.45,
+     "out": 2.95
+    },
+    {
+     "ids": [
+      "GRC",
+      "ALB",
+      "MKD"
+     ],
+     "t": 0.65
+    },
+    {
+     "ids": [
+      "FRA",
+      "BEL",
+      "CHE"
+     ],
+     "t": 0.9,
+     "out": 2.9
+    },
+    {
+     "ids": [
+      "TUR",
+      "BGR",
+      "SRB",
+      "HRV",
+      "SVN",
+      "BIH",
+      "MNE",
+      "AUT"
+     ],
+     "t": 1.15
+    },
+    {
+     "ids": [
+      "GBR"
+     ],
+     "t": 1.35,
+     "out": 2.75
+    },
+    {
+     "ids": [
+      "ROU"
+     ],
+     "t": 1.6,
+     "out": 2.45
+    }
+   ],
+   "words": [
+    {
+     "text": "ROME, ON TODAY'S BORDERS",
+     "t": 0.3,
+     "size": 84,
+     "y": 290
+    }
+   ]
+  },
+  {
+   "style": "wind",
+   "start": 3.4,
+   "end": 6.2,
+   "tag": "32  WIND",
+   "base": "asia",
+   "view": {
+    "at": [
+     80,
+     17
+    ],
+    "span": 44
+   },
+   "flow": [
+    {
+     "at": [
+      62,
+      5
+     ],
+     "to": 50,
+     "speed": 9
+    },
+    {
+     "at": [
+      66,
+      12
+     ],
+     "to": 60,
+     "speed": 12
+    },
+    {
+     "at": [
+      74,
+      14
+     ],
+     "to": 80,
+     "speed": 9
+    },
+    {
+     "at": [
+      85,
+      12
+     ],
+     "to": 50,
+     "speed": 9
+    },
+    {
+     "at": [
+      90,
+      20
+     ],
+     "to": 10,
+     "speed": 7
+    },
+    {
+     "at": [
+      84,
+      26
+     ],
+     "to": 290,
+     "speed": 6
+    },
+    {
+     "at": [
+      74,
+      28
+     ],
+     "to": 320,
+     "speed": 4
+    },
+    {
+     "at": [
+      100,
+      10
+     ],
+     "to": 60,
+     "speed": 7
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      72.9,
+      19.1
+     ],
+     "name": "MUMBAI",
+     "t": 4.1,
+     "side": "right"
+    },
+    {
+     "at": [
+      85.1,
+      25.6
+     ],
+     "name": "PATNA",
+     "t": 4.5,
+     "side": "up"
+    }
+   ],
+   "words": [
+    {
+     "text": "HOW THE MONSOON COMES IN",
+     "t": 3.8,
+     "size": 92
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "adrift",
+   "start": 6.2,
+   "end": 9.9,
+   "tag": "33  DRIFTING AWAY",
+   "base": "world",
+   "view": {
+    "at": [
+     77,
+     -20
+    ],
+    "span": 94
+   },
+   "days": 508,
+   "spread": 9,
+   "tone": "red",
+   "path": [
+    {
+     "at": [
+      95,
+      -35
+     ],
+     "name": "SEARCH AREA",
+     "t": 6.5,
+     "side": "down"
+    },
+    {
+     "at": [
+      90,
+      -26
+     ],
+     "t": 7.2
+    },
+    {
+     "at": [
+      74,
+      -18
+     ],
+     "t": 8.0
+    },
+    {
+     "at": [
+      55.5,
+      -21.1
+     ],
+     "name": "REUNION",
+     "t": 9.0,
+     "side": "up"
+    }
+   ],
+   "words": [
+    {
+     "text": "MH370: FIRST PIECE FOUND",
+     "t": 6.6,
+     "size": 90,
+     "y": 420
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "quake",
+   "start": 9.9,
+   "end": 13.3,
+   "tag": "34  EARTHQUAKE",
+   "base": "asia",
+   "view": {
+    "at": [
+     75.5,
+     23.5
+    ],
+    "span": 27
+   },
+   "at": [
+    70.23,
+    23.42
+   ],
+   "hit": 10.4,
+   "pace": 420,
+   "size": "7.7",
+   "places": [
+    {
+     "at": [
+      72.57,
+      23.03
+     ],
+     "name": "AHMEDABAD",
+     "side": "right"
+    },
+    {
+     "at": [
+      72.88,
+      19.08
+     ],
+     "name": "MUMBAI"
+    },
+    {
+     "at": [
+      77.2,
+      28.6
+     ],
+     "name": "DELHI"
+    }
+   ],
+   "words": [
+    {
+     "text": "BHUJ, 26 JANUARY 2001",
+     "t": 10.6,
+     "size": 100
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "truesize",
+   "start": 13.3,
+   "end": 16.3,
+   "tag": "35  TRUE SIZE",
+   "base": "world",
+   "view": [
+    {
+     "t": 13.3,
+     "at": [
+      -40,
+      58
+     ],
+     "span": 88
+    },
+    {
+     "t": 15.3,
+     "at": [
+      16,
+      8
+     ],
+     "span": 88
+    }
+   ],
+   "level": 30,
+   "carry": "GRL",
+   "to": [
+    20,
+    6
+   ],
+   "move": 14.0,
+   "over": 1.2,
+   "tone": "red",
+   "name": "GREENLAND",
+   "nameSize": 60,
+   "words": [
+    {
+     "text": "SMALLER THAN YOU THINK",
+     "t": 15.2,
+     "size": 100
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "daylight",
+   "start": 16.3,
+   "end": 19.5,
+   "tag": "36  DAY AND NIGHT",
+   "base": "world",
+   "night": "wnight",
+   "view": {
+    "at": [
+     38,
+     14
+    ],
+    "span": 150
+   },
+   "level": 0,
+   "hours": [
+    8,
+    20
+   ],
+   "sun": -23,
+   "places": [
+    {
+     "at": [
+      -0.1,
+      51.5
+     ],
+     "name": "LONDON",
+     "zone": 0,
+     "side": "right"
+    },
+    {
+     "at": [
+      77.2,
+      28.6
+     ],
+     "name": "DELHI",
+     "zone": 5.5,
+     "side": "left"
+    }
+   ],
+   "words": [
+    {
+     "text": "SAME MOMENT, TWO CLOCKS",
+     "t": 16.7,
+     "size": 96
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "metro",
+   "start": 19.5,
+   "end": 22.5,
+   "tag": "37  METRO MAP",
+   "base": "world",
+   "view": {
+    "at": [
+     15.5,
+     45
+    ],
+    "span": 50
+   },
+   "tone": "red",
+   "path": [
+    {
+     "at": [
+      2.35,
+      48.86
+     ],
+     "name": "PARIS",
+     "t": 19.7,
+     "side": "up"
+    },
+    {
+     "at": [
+      11.58,
+      48.14
+     ],
+     "name": "MUNICH",
+     "t": 20.3,
+     "side": "up"
+    },
+    {
+     "at": [
+      16.37,
+      48.2
+     ],
+     "name": "VIENNA",
+     "t": 20.65,
+     "side": "down"
+    },
+    {
+     "at": [
+      19.04,
+      47.5
+     ],
+     "name": "BUDAPEST",
+     "t": 20.95,
+     "side": "right"
+    },
+    {
+     "at": [
+      26.1,
+      44.43
+     ],
+     "name": "BUCHAREST",
+     "t": 21.45,
+     "side": "right"
+    },
+    {
+     "at": [
+      28.98,
+      41.01
+     ],
+     "name": "ISTANBUL",
+     "t": 21.9,
+     "side": "down"
+    }
+   ],
+   "words": [
+    {
+     "text": "THE ORIENT EXPRESS, 1883",
+     "t": 19.8,
+     "size": 94
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "heat",
+   "start": 22.5,
+   "end": 25.5,
+   "tag": "38  HEAT MAP",
+   "base": "asia",
+   "view": {
+    "at": [
+     84,
+     27.5
+    ],
+    "span": 53
+   },
+   "radius": 170,
+   "items": [
+    {
+     "at": [
+      91,
+      26
+     ],
+     "v": 8.1,
+     "t": 22.8
+    },
+    {
+     "at": [
+      76.3,
+      32.1
+     ],
+     "v": 7.8,
+     "t": 23.05
+    },
+    {
+     "at": [
+      86.6,
+      27.0
+     ],
+     "v": 8.0,
+     "t": 23.3
+    },
+    {
+     "at": [
+      96.4,
+      28.4
+     ],
+     "v": 8.6,
+     "t": 23.55
+    },
+    {
+     "at": [
+      70.2,
+      23.4
+     ],
+     "v": 7.7,
+     "t": 23.8
+    },
+    {
+     "at": [
+      73.6,
+      34.5
+     ],
+     "v": 7.6,
+     "t": 24.05
+    },
+    {
+     "at": [
+      84.7,
+      28.2
+     ],
+     "v": 7.8,
+     "t": 24.3
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      85.1,
+      25.6
+     ],
+     "name": "PATNA",
+     "t": 22.7,
+     "side": "down"
+    },
+    {
+     "at": [
+      77.2,
+      28.6
+     ],
+     "name": "DELHI",
+     "t": 22.7,
+     "side": "left"
+    }
+   ],
+   "words": [
+    {
+     "text": "SEVEN GREAT EARTHQUAKES",
+     "t": 22.9,
+     "size": 94
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "lift",
+   "start": 25.5,
+   "end": 28.3,
+   "tag": "39  LIFTED OUT",
+   "base": "asia",
+   "view": {
+    "at": [
+     82,
+     22.5
+    ],
+    "span": 46
+   },
+   "mark": "IND",
+   "name": "INDIA",
+   "rise": 26.0,
+   "nameAt": [
+    79,
+    22
+   ],
+   "words": [
+    {
+     "text": "ONE COUNTRY AT A TIME",
+     "t": 26.3,
+     "size": 100
+    }
+   ],
+   "cut": {
+    "type": "zoom",
+    "over": 0.4
+   }
+  }
+ ]
+}

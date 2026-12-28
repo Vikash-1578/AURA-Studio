@@ -18,13 +18,13 @@ Reuse also applies to `produce` and `render`. A scene is rebuilt when its conten
 
 Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first. `python aura.py cache` shows the size. Set AURA_CACHE=off for a clean render. The folder can be deleted at any time.
 
-[Make paper collage films in thirty-eight styles without Blender](papercraft/README.md)
+[Make paper collage films in forty-two styles without Blender](papercraft/README.md)
 
-[Make black-and-white case-file films in twenty shots](casefile/README.md)
+[Make black-and-white case-file films in twenty-nine shots](casefile/README.md)
 
-[Make moving-map films in thirty styles from real satellite pictures](mapfilm/README.md)
+[Make moving-map films in thirty-nine styles from real satellite pictures](mapfilm/README.md)
 
-[Make business and money films in ninety-three shots](money/README.md)
+[Make business and money films in ninety-seven shots](money/README.md)
 
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 

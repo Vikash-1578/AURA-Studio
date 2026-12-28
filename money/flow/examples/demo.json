@@ -446,6 +446,44 @@
     24
    ],
    "source": "Example: 3% inflation a year for 24 years"
+  },
+  {
+   "style": "river",
+   "start": 26.3,
+   "end": 29.3,
+   "tag": "11  MONEY RIVER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "burger",
+   "title": "WHERE $10 GOES",
+   "prefix": "$",
+   "data": [
+    [
+     "FOOD",
+     3
+    ],
+    [
+     "STAFF",
+     3
+    ],
+    [
+     "RENT",
+     1
+    ],
+    [
+     "OTHER",
+     2
+    ],
+    [
+     "LEFT",
+     1
+    ]
+   ],
+   "good": 4,
+   "source": "Example figures, not a real company",
+   "from": "$10 MEAL"
   }
  ]
 }

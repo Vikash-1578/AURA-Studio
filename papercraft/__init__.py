@@ -1,4 +1,4 @@
-"""Paper collage films from a brief: thirty-eight paper sets, real photographs, no Blender.
+"""Paper collage films from a brief: forty-two paper sets, real photographs, no Blender.
 
     python aura.py papercraft setup
     python aura.py papercraft styles
@@ -65,6 +65,10 @@ STYLES = {
     "cutaway": "Coloured sheets cut away until the photo shows",
     "star": "A folded paper star that opens around a picture",
     "emboss": "A picture pressed into blank paper by a plate",
+    "origami": "A photograph folded into a paper plane that flies off",
+    "dolls": "A chain of paper people, some cut away",
+    "lantern": "Photographs turning on a lit paper lantern",
+    "punch": "Hole-punch dots that settle into the picture",
 }
 # Which picture names a style reads, so a brief is checked before anything is drawn.
 NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo", "cover", "inside"),
@@ -78,7 +82,7 @@ NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo
          "envelope": ("photo", "items"), "postcard": ("photo", "print"), "scroll": ("photo", "print"),
          "stickers": ("photo", "items"), "quill": ("card", "print"), "kirigami": ("print",), "marble": ("print",),
          "weave": ("print", "second"), "bunting": ("card", "items"), "cutaway": ("print",), "star": ("photo", "print"),
-         "emboss": ("print",)}
+         "emboss": ("print",), "origami": ("photo", "print"), "dolls": ("photo",), "lantern": ("photo", "items"), "punch": ("card", "print")}
 SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing", "base", "height", "night", "old", "inside", "note", "face", "person", "under")
 LISTS = ("back", "sheets", "plates", "levels")
 MAKES = ("photo", "torn", "cutout", "halftone", "trace", "silhouette", "ridge", "pieces",
@@ -158,7 +162,7 @@ def validate(brief):
         wrong += [f"{where}: no picture called {n}" for n in names(scene) if n not in pictures]
         for key in ("items", "words", "notes", "marks", "pins", "routes", "strings", "type", "steps", "bars")+using.get("timed", ()):
             # Layers of a pop-up and frames of a contact strip carry no time of their own.
-            if key == "items" and (style in ("popup", "contact") or style in using.get("untimed", ())):
+            if key == "items" and (style in ("popup", "contact", "lantern") or style in using.get("untimed", ())):
                 continue
             for entry in scene.get(key) or []:
                 t = entry.get("t")

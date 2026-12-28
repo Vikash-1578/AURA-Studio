@@ -1,6 +1,6 @@
-"""Moving maps: thirty ways to tell a story on real satellite pictures.
+"""Moving maps: thirty-nine ways to tell a story on real satellite pictures.
 
-Drawn by core.js, relief.js, travel.js and places.js. The brief format, picture making and renderer are
+Drawn by core.js, relief.js, travel.js, places.js and world.js. The brief format, picture making and renderer are
 papercraft's; this folder only adds the look. Set "look": "map" in the brief.
 
     python aura.py mapfilm setup
@@ -47,6 +47,15 @@ STYLES = {
     "dots": "One dot for so many people",
     "swell": "Countries growing and shrinking by a figure",
     "trade": "Goods flowing along their lines",
+    "empire": "An empire taking land and losing it",
+    "wind": "The wind as moving streaks",
+    "adrift": "Things floating away on a current",
+    "quake": "An earthquake wave reaching towns one by one",
+    "truesize": "One country laid on another at true size",
+    "daylight": "Night crossing the Earth with a clock in each city",
+    "metro": "A journey drawn like an underground map",
+    "heat": "Where it happened most, as heat",
+    "lift": "One country cut out and lifted off the map",
 }
 NEEDS = {k: ("base", "view") for k in STYLES}
 NEEDS.update(flight=("base", "view", "path"), walk=("base", "view", "path"), ride=("base", "view", "path"), clock=("base", "view", "path", "clock"),
@@ -57,7 +66,10 @@ NEEDS.update(flight=("base", "view", "path"), walk=("base", "view", "path"), rid
              radius=("base", "view", "at", "km"), grid=("base", "view", "at", "area", "cells"), lens=("base", "view", "at"),
              threads=("base", "view", "items"), borders=("base", "view", "union"), storm=("base", "view", "path", "print"),
              nightlights=("base", "night", "view"), depth=("base", "at", "print", "items"), spread=("base", "view", "items"),
-             fill=("base", "view", "items"), dots=("base", "view", "items"), swell=("base", "view", "items"), trade=("base", "view", "flows"))
+             fill=("base", "view", "items"), dots=("base", "view", "items"), swell=("base", "view", "items"), trade=("base", "view", "flows"),
+             empire=("base", "view", "items"), wind=("base", "view", "flow"), adrift=("base", "view", "path"), quake=("base", "view", "at"),
+             truesize=("base", "view", "carry", "to"), daylight=("base", "night", "view", "hours", "places"), metro=("base", "view", "path"),
+             heat=("base", "view", "items"), lift=("base", "view", "mark"))
 MOVERS = ("plane", "car", "train", "ship", "walk", "arrow")
 UNTIMED = {"radar", "depth", "thennow", "borders"}  # their items carry no time of their own
 
@@ -80,7 +92,7 @@ def check(brief):
         rows = [m for k in ("path", "places", "items", "view") for m in ([s[k]] if isinstance(s.get(k), dict) else s.get(k) or [])]
         rows += [m for p in s.get("paths") or [] for m in p]
         points = [m["at"] for m in rows if "at" in m]+([s["at"]] if "at" in s else [])
-        points += [m[k] for m in s.get("moves") or [] for k in ("from", "to")]+[p for f in s.get("flows") or [] for p in f["path"]]
+        points += [m[k] for m in s.get("moves") or [] for k in ("from", "to")]+[p for f in s.get("flows") or [] for p in f["path"]]+[f["at"] for f in s.get("flow") or []]+([s["to"]] if s.get("style") == "truesize" else [])
         wrong += [f"{where}: {p} is not a [longitude, latitude]" for p in points if not spot(p)]
         for route in [s["path"]] if s.get("path") else s.get("paths") or []:
             if len(route) < 2 or any(b.get("t", 0) <= a.get("t", 0) for a, b in zip(route, route[1:])):
@@ -92,6 +104,7 @@ def check(brief):
                 wrong.append(f"{where}: picture {name} needs bounds as [west, south, east, north]")
         ids = [m["id"] for m in s.get("items") or [] if "id" in m]+[c for m in s.get("items") or [] for c in m.get("ids", [])]+(s.get("union") or [])
         ids += [s["mark"]] if isinstance(s.get("mark"), str) else s.get("mark") or []
+        ids += [s["carry"]] if s.get("carry") else []
         if ids:
             known = known or codes(edition)
             wrong += [f"{where}: no country with the code {c}" for c in ids if c not in known]
@@ -134,7 +147,9 @@ def cues(brief):
         route = s.get("path") or []
         if route:
             over = route[-1]["t"]-route[0]["t"]
-            if style == "walk":
+            if style == "adrift":
+                add("rain", route[0]["t"], .25, over)
+            elif style == "walk":
                 for j in range(int(over*7.5/math.pi)):
                     add("step", route[0]["t"]+j*math.pi/7.5, .5)
             elif style in ("antique", "treasure"):
@@ -174,6 +189,12 @@ def cues(brief):
             add("slap", max(p[-1]["t"] for p in s["paths"]), .9)
         if style == "treasure":
             add("pen", route[-1]["t"], .6, .3)
+        if style == "quake":
+            add("thunder", s.get("hit", s["start"]+.5), .9, 1.8)
+        if style in ("wind", "daylight"):
+            add("whoosh", s["start"]+.1, .4, max(.8, long*.8))
+        if style in ("truesize", "lift"):
+            add("whoosh", s.get("move", s.get("rise", s["start"]+.5)), .5, .8)
         if style == "storm":
             add("rain", s["start"], .35, long)
     for m in brief.get("sounds") or []:

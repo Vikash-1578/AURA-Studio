@@ -12,6 +12,7 @@ from test_papercraft import browser
 HERE = Path(__file__).resolve().parent
 EXAMPLE = json.loads((HERE/"casefile/examples/cooper.json").read_text(encoding="utf-8"))
 MORE = json.loads((HERE/"casefile/examples/cooper-more.json").read_text(encoding="utf-8"))
+LAB = json.loads((HERE/"casefile/examples/lab.json").read_text(encoding="utf-8"))
 try:
     import cv2
     import numpy as np
@@ -20,16 +21,16 @@ except ImportError:
 
 
 class BriefTests(unittest.TestCase):
-    def test_the_examples_name_twenty_different_shots(self):
+    def test_the_examples_name_different_shots(self):
         named = []
-        for brief in (EXAMPLE, MORE):
+        for brief in (EXAMPLE, MORE, LAB):
             pc.validate(copy.deepcopy(brief))
             named += [s["style"] for s in brief["scenes"] if s.get("tag")]
         self.assertEqual(sorted(named), sorted(casefile.STYLES))
-        self.assertEqual(len(named), 20)
+        self.assertEqual(len(named), 29)
 
     def test_shots_in_the_page_match_python(self):
-        code = "".join((HERE/"casefile"/n).read_text(encoding="utf-8") for n in ("shots.js", "more.js"))
+        code = "".join((HERE/"casefile"/n).read_text(encoding="utf-8") for n in ("shots.js", "more.js", "lab.js"))
         self.assertEqual(sorted(re.findall(r"^STYLES\.(\w+) =", code, re.M)), sorted(casefile.STYLES))
         self.assertEqual(sorted(casefile.NEEDS), sorted(casefile.STYLES))
 
@@ -41,7 +42,7 @@ class BriefTests(unittest.TestCase):
                 pc.validate(brief)
 
     def test_every_shot_has_a_photograph(self):
-        for brief in (EXAMPLE, MORE):
+        for brief in (EXAMPLE, MORE, LAB):
             for scene in brief["scenes"]:
                 files = [brief["pictures"][n].get("file") for n in pc.names(scene)]
                 self.assertTrue(set(files)-{None, "planks.jpg"}, scene["style"])
@@ -64,7 +65,7 @@ class PictureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             y, x = np.mgrid[0:900, 0:900]
-            for i, name in enumerate({s[k] for b in (EXAMPLE, MORE) for s in b["pictures"].values() for k in ("file", "cut") if s.get(k)}):
+            for i, name in enumerate({s[k] for b in (EXAMPLE, MORE, LAB) for s in b["pictures"].values() for k in ("file", "cut") if s.get(k)}):
                 image = np.dstack([127+90*np.sin(x/(23+i))*np.cos(y/(31+i))]*3).astype(np.uint8)
                 if name.endswith(".png"):
                     image = np.dstack([image, ((x-450)**2/300**2+(y-450)**2/400**2 < 1)*255]).astype(np.uint8)
@@ -72,7 +73,7 @@ class PictureTests(unittest.TestCase):
             real = pc.prepare
             self.addCleanup(setattr, pc, "prepare", real)
             pc.prepare = lambda brief, media: real(brief, media, tmp/"cache")
-            for brief in (EXAMPLE, MORE):
+            for brief in (EXAMPLE, MORE, LAB):
                 times = [(i, round((s["start"]+(s["end"]-s["start"])*.6)*30)) for i, s in enumerate(brief["scenes"])]
                 pc.sheet(brief, tmp/"sheet.jpg", tmp, times=times)
                 sheet = cv2.imread(str(tmp/"sheet.jpg"))

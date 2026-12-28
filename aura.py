@@ -376,11 +376,11 @@ def main():
         studio_tools.register(cmd.add_parser("tools"))
     if (ROOT/"papercraft").is_dir():
         import papercraft
-        papercraft.register(cmd.add_parser("papercraft", help="paper collage films in thirty-eight styles"))
+        papercraft.register(cmd.add_parser("papercraft", help="paper collage films in forty-two styles"))
     if (ROOT/"casefile").is_dir():
-        papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twenty shots"))
+        papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twenty-nine shots"))
     if (ROOT/"mapfilm").is_dir():
-        papercraft.register(cmd.add_parser("mapfilm", help="moving-map films in thirty styles"))
+        papercraft.register(cmd.add_parser("mapfilm", help="moving-map films in thirty-nine styles"))
     if (ROOT/"money").is_dir():
         papercraft.register(cmd.add_parser("money", help="business films in seven families"))
     story = cmd.add_parser("story")

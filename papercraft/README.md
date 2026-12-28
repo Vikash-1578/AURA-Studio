@@ -1,4 +1,4 @@
-# Papercraft: thirty-eight paper styles without Blender
+# Papercraft: forty-two paper styles without Blender
 
 A film made of paper, from a JSON brief and real photographs. Photographs are torn, cut out, traced or printed in halftone. Each scene is one paper set, and scenes change by a rip, a page peel, a sheet dropped on top or an object crossing the lens. Everything runs on this computer. No image model is used, and a missing photograph stops the render.
 
@@ -67,8 +67,12 @@ python aura.py papercraft render papercraft/examples/cooper.json renders/paper.m
 | `cutaway` | Coloured sheets cut away to the photo | A reveal, going deeper | Fast cuts under 2 s |
 | `star` | A folded paper star opening around a picture | One picture as the centre | Text |
 | `emboss` | A picture pressed into blank paper | Quiet moments, honours | Busy photographs |
+| `origami` | The photograph folds into a paper plane and flies off | A departure, a launch, letting go | Pictures whose subject is at the top edge |
+| `dolls` | A chain of paper people; `lost` of them fall away | How many, and how many were left | Crowds above about forty |
+| `lantern` | Up to five photographs turning on a lit lantern | A few days, festivals, night scenes | One single photograph |
+| `punch` | Hole-punch dots blow in and settle into the picture | A reveal, a famous face or scene | Fine detail and small print |
 
-Three examples show every style: `examples/cooper.json` has the first fifteen. `examples/apollo.json` and `examples/apollo-craft.json` have the rest, with public-domain NASA photographs.
+Four examples show every style: `examples/cooper.json` has the first fifteen. `examples/apollo.json`, `examples/apollo-craft.json` and `examples/apollo-play.json` have the rest, with public-domain NASA photographs.
 
 ## Your own colours
 

@@ -1,0 +1,242 @@
+{
+ "title": "Apollo 11, four more paper sets",
+ "channel": "demo",
+ "step": 30,
+ "credits": {
+  "launch.jpg": {
+   "title": "Apollo 11 Launch - GPN-2000-000628",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000628.jpg"
+  },
+  "aldrin.jpg": {
+   "title": "Aldrin Apollo 11",
+   "author": "Neil A. Armstrong",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg"
+  },
+  "earthrise.jpg": {
+   "title": "NASA-Apollo8-Dec24-Earthrise",
+   "author": "NASA/Bill Anders",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+  },
+  "crew.jpg": {
+   "title": "Apollo 11 Crew",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Crew.jpg"
+  },
+  "parade.jpg": {
+   "title": "Apollo 11 ticker tape parade 2",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_ticker_tape_parade_2.jpg"
+  },
+  "flag.jpg": {
+   "title": "Buzz salutes the U.S. Flag",
+   "author": "NASA / Neil A. Armstrong",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Buzz_salutes_the_U.S._Flag.jpg"
+  },
+  "moon.jpg": {
+   "title": "AS11-44-6667 - Full Moon Photographed From Apollo 11 Spacecraft",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:AS11-44-6667_-_Full_Moon_Photographed_From_Apollo_11_Spacecraft.jpg"
+  },
+  "splash.jpg": {
+   "title": "Splashdown 3",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Splashdown_3.jpg"
+  }
+ },
+ "pictures": {
+  "launch": {
+   "make": "photo",
+   "file": "launch.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1600
+   ],
+   "cy": 0.35
+  },
+  "crew": {
+   "make": "photo",
+   "file": "crew.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1400
+   ],
+   "cx": 0.47
+  },
+  "aldrin": {
+   "make": "photo",
+   "file": "aldrin.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1600
+   ],
+   "cx": 0.6,
+   "cy": 0.1
+  },
+  "earth": {
+   "make": "photo",
+   "file": "earthrise.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1440
+   ],
+   "cx": 0.75
+  },
+  "flag": {
+   "make": "photo",
+   "file": "flag.jpg",
+   "tone": "colour",
+   "size": [
+    1100,
+    1300
+   ],
+   "cx": 0.55
+  },
+  "moon": {
+   "make": "photo",
+   "file": "moon.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1300
+   ]
+  },
+  "splash": {
+   "make": "photo",
+   "file": "splash.jpg",
+   "tone": "colour",
+   "size": [
+    1131,
+    1131
+   ]
+  },
+  "parade": {
+   "make": "photo",
+   "file": "parade.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1500
+   ],
+   "cx": 0.35
+  },
+  "cream": {
+   "make": "card",
+   "colour": [
+    243,
+    233,
+    210
+   ],
+   "seed": 5
+  }
+ },
+ "scenes": [
+  {
+   "style": "origami",
+   "start": 0,
+   "end": 3.2,
+   "tag": "39  PAPER PLANE",
+   "photo": "moon",
+   "print": "launch",
+   "words": [
+    {
+     "text": "LIFTOFF",
+     "t": 0.5,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "dolls",
+   "start": 3.2,
+   "end": 6.4,
+   "tag": "40  PAPER PEOPLE",
+   "photo": "parade",
+   "rows": 4,
+   "across": 6,
+   "lost": 12,
+   "gone": 4.8,
+   "words": [
+    {
+     "text": "24 FLEW TO THE MOON",
+     "t": 3.6,
+     "out": 4.8
+    },
+    {
+     "text": "12 WALKED ON IT",
+     "t": 4.8,
+     "tone": "red"
+    }
+   ],
+   "cut": {
+    "type": "rip",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "lantern",
+   "start": 6.4,
+   "end": 9.4,
+   "tag": "41  PAPER LANTERN",
+   "photo": "moon",
+   "items": [
+    {
+     "photo": "crew"
+    },
+    {
+     "photo": "aldrin"
+    },
+    {
+     "photo": "earth"
+    },
+    {
+     "photo": "flag"
+    },
+    {
+     "photo": "splash"
+    }
+   ],
+   "words": [
+    {
+     "text": "ONE LONG WEEK",
+     "t": 6.9
+    }
+   ],
+   "cut": {
+    "type": "peel",
+    "over": 0.4
+   }
+  },
+  {
+   "style": "punch",
+   "start": 9.4,
+   "end": 12.4,
+   "tag": "42  PUNCHED DOTS",
+   "card": "cream",
+   "print": "aldrin",
+   "words": [
+    {
+     "text": "JULY 1969",
+     "t": 11.1,
+     "tone": "red"
+    }
+   ],
+   "cut": {
+    "type": "drop",
+    "over": 0.4
+   }
+  }
+ ]
+}

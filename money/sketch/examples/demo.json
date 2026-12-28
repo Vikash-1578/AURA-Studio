@@ -314,6 +314,25 @@
      "-$1k"
     ]
    ]
+  },
+  {
+   "style": "iceberg",
+   "start": 26.6,
+   "end": 29.8,
+   "tag": "11  ICEBERG",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oldstore",
+   "above": "What you see: the price",
+   "below": [
+    "rent",
+    "wages",
+    "fees",
+    "loan payments",
+    "tax"
+   ]
   }
  ]
 }

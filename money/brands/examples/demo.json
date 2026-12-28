@@ -407,6 +407,38 @@
    "price": "$6",
    "remark": "THE PRICE STAYED",
    "source": "Example figures, not a real company"
+  },
+  {
+   "style": "owners",
+   "start": 25.9,
+   "end": 28.9,
+   "tag": "11  WHO OWNS IT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "title": "ONE OWNER",
+   "owner": "ONE COMPANY",
+   "items": [
+    {
+     "photo": "burger",
+     "name": "BURGERS"
+    },
+    {
+     "photo": "sub",
+     "name": "SANDWICHES"
+    },
+    {
+     "photo": "shelves",
+     "name": "GROCERIES"
+    },
+    {
+     "photo": "oldstore",
+     "name": "CORNER SHOPS"
+    }
+   ],
+   "source": "Example figures, not a real company"
   }
  ]
 }

@@ -1,4 +1,4 @@
-# Moving maps in thirty styles
+# Moving maps in thirty-nine styles
 
 Maps for any channel or topic: journeys, searches, storms, old charts, figures. Every map is drawn on a real satellite picture, never on an empty graphic. No Blender and no graphics card needed.
 
@@ -11,7 +11,7 @@ python aura.py mapfilm still mapfilm/examples/thirty.json renders/maps.jpg --med
 python aura.py mapfilm render mapfilm/examples/thirty.json renders/maps.mp4 --media inbox/maps --voice inbox/maps/voice.wav
 ```
 
-Look at the `still` sheet before a full render. `examples/thirty.json` shows all thirty, one scene each. Copy a scene from it to start.
+Look at the `still` sheet before a full render. `examples/thirty.json` shows the first thirty and `examples/nine.json` the rest, one scene each. Copy a scene from it to start.
 
 | Style | What it does | It needs |
 |---|---|---|
@@ -45,6 +45,17 @@ Look at the `still` sheet before a full render. `examples/thirty.json` shows all
 | `dots` | One dot for so many people | `items` with `id`, `n`, `value` |
 | `swell` | Countries growing or shrinking | `items` with `id`, `k` |
 | `trade` | Goods flowing along lines | `flows` |
+| `empire` | An empire taking land and losing it | `items` with `ids`, `t`, `out`; `years` |
+| `wind` | The wind as moving streaks | `flow`: `at`, `to` in degrees, `speed` |
+| `adrift` | Things floating away on a current | `path`, `days`, `spread` |
+| `quake` | An earthquake wave reaching towns one by one | `at`, `hit`, `size`, `places` |
+| `truesize` | One country laid on another at true size | `carry`, `to` |
+| `daylight` | Night crossing the Earth with a clock in each city | `night`, `hours` in UTC, `sun`, `places` with `zone` |
+| `metro` | A journey drawn like an underground map | `path` |
+| `heat` | Where it happened most, as heat | `items` with `v` |
+| `lift` | One country cut out and lifted off the map | `mark`, `name` |
+
+`empire` colours today's countries, so say so on screen when the old border ran elsewhere. `wind` and `adrift` are drawn from the few directions and points you give; they show the idea and are not a forecast or a recorded track. `sun` is the sun's latitude: -23 in late December, 0 in March and September, 23 in late June.
 
 ## The brief
 

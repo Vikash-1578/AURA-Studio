@@ -1,0 +1,442 @@
+{
+ "title": "D.B. Cooper, nine shots from the lab",
+ "channel": "demo",
+ "look": "casefile",
+ "step": 30,
+ "credits": {
+  "northwest-727.jpg": {
+   "title": "Northwest Orient 727",
+   "author": "clipperarctic",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_727_(6961699414).jpg"
+  },
+  "northwest-tail.jpg": {
+   "title": "Northwest Boeing 727 airstair (1975)",
+   "author": "Robert Rynerson",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Northwest_Boeing_727_airstair_(1975).jpg"
+  },
+  "aft-stairs.jpg": {
+   "title": "Aft airstair of PYTCHAir Boeing 727",
+   "author": "Johnny Palmer (PYTCH)",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aft_airstair_of_PYTCHAir_Boeing_727.jpg"
+  },
+  "evergreen.jpg": {
+   "title": "Evergreen forest in snow",
+   "author": "Dorel Gnatiuc",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Evergreen_forest_in_snow_(Unsplash).jpg"
+  },
+  "fbi-building.jpg": {
+   "title": "FBI Headquarters, J. Edgar Hoover Building",
+   "author": "ajay_suresh",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoover_Building_(53840035941).jpg"
+  },
+  "planks.jpg": {
+   "title": "Weatherworn planks on top of wooden table",
+   "author": "W.carter",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Weatherworn_planks_on_top_of_wooden_table.jpg"
+  },
+  "ransom-notes.jpg": {
+   "title": "Recovered D.B. Cooper ransom money",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  },
+  "fbi-sketch.jpg": {
+   "title": "D.B. Cooper composite sketch",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  }
+ },
+ "pictures": {
+  "desk": {
+   "make": "photo",
+   "file": "planks.jpg",
+   "size": [
+    1300,
+    2300
+   ],
+   "contrast": 1.1
+  },
+  "sketch": {
+   "make": "photo",
+   "file": "fbi-sketch.jpg",
+   "size": [
+    1000,
+    1400
+   ],
+   "cy": 0.4,
+   "contrast": 1.2
+  },
+  "man": {
+   "make": "cutout",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "width": 1000,
+   "border": 0,
+   "whole": true,
+   "contrast": 1.2
+  },
+  "fbi": {
+   "make": "photo",
+   "file": "fbi-building.jpg",
+   "size": [
+    1240,
+    1150
+   ],
+   "contrast": 1.3,
+   "cx": 0.4
+  },
+  "tail": {
+   "make": "photo",
+   "file": "northwest-tail.jpg",
+   "size": [
+    900,
+    1170
+   ],
+   "cx": 0.3,
+   "contrast": 1.3
+  },
+  "plane": {
+   "make": "photo",
+   "file": "northwest-727.jpg",
+   "size": [
+    1200,
+    1560
+   ],
+   "cx": 0.72,
+   "contrast": 1.3
+  },
+  "money": {
+   "make": "photo",
+   "file": "ransom-notes.jpg",
+   "size": [
+    1000,
+    1300
+   ],
+   "cx": 0.25,
+   "contrast": 1.25
+  },
+  "steps": {
+   "make": "photo",
+   "file": "aft-stairs.jpg",
+   "size": [
+    1100,
+    1100
+   ],
+   "cy": 0.3,
+   "contrast": 1.3
+  },
+  "forest": {
+   "make": "photo",
+   "file": "evergreen.jpg",
+   "size": [
+    1500,
+    2300
+   ],
+   "cx": 0.78,
+   "contrast": 1.3
+  }
+ },
+ "scenes": [
+  {
+   "style": "vhs",
+   "start": 0,
+   "end": 3,
+   "tag": "21  OLD VIDEO TAPE",
+   "items": [
+    {
+     "photo": "plane",
+     "t": 0
+    },
+    {
+     "photo": "fbi",
+     "t": 1.5
+    }
+   ],
+   "date": "NOV 24 1971",
+   "from": 1510
+  },
+  {
+   "style": "tower",
+   "start": 3,
+   "end": 6.2,
+   "tag": "22  PHONE TOWERS",
+   "photo": "forest",
+   "items": [
+    {
+     "x": 0.24,
+     "y": 0.32,
+     "r": 0.52,
+     "t": 3.2,
+     "name": "TOWER 1"
+    },
+    {
+     "x": 0.78,
+     "y": 0.36,
+     "r": 0.5,
+     "t": 3.6,
+     "name": "TOWER 2"
+    },
+    {
+     "x": 0.46,
+     "y": 0.62,
+     "r": 0.48,
+     "t": 4.0,
+     "name": "TOWER 3"
+    }
+   ],
+   "found": {
+    "t": 4.9,
+    "x": 0.49,
+    "y": 0.42
+   },
+   "words": [
+    {
+     "text": "ONE SMALL AREA",
+     "t": 5.0,
+     "tone": "red",
+     "y": 1660
+    }
+   ],
+   "cut": {
+    "type": "slide",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "uv",
+   "start": 6.2,
+   "end": 9.4,
+   "tag": "23  ULTRAVIOLET",
+   "photo": "money",
+   "path": [
+    {
+     "x": 200,
+     "y": 500,
+     "t": 6.3
+    },
+    {
+     "x": 760,
+     "y": 760,
+     "t": 7.3
+    },
+    {
+     "x": 500,
+     "y": 960,
+     "t": 8.3
+    }
+   ],
+   "lines": [
+    {
+     "text": "NOT HIM",
+     "x": 540,
+     "y": 930,
+     "size": 190,
+     "t": 6.3
+    }
+   ],
+   "words": [
+    {
+     "text": "HIDDEN WRITING",
+     "t": 8.3
+    }
+   ],
+   "cut": {
+    "type": "burn",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "dna",
+   "start": 9.4,
+   "end": 12.6,
+   "tag": "24  DNA BARS",
+   "photo": "tail",
+   "lanes": [
+    {
+     "name": "SCENE",
+     "seed": 9
+    },
+    {
+     "name": "MAN A",
+     "seed": 4
+    },
+    {
+     "name": "MAN B",
+     "seed": 9
+    },
+    {
+     "name": "MAN C",
+     "seed": 14
+    }
+   ],
+   "match": [
+    0,
+    2
+   ],
+   "matchAt": 11.3,
+   "words": [
+    {
+     "text": "A MATCH",
+     "t": 11.4,
+     "tone": "red"
+    }
+   ],
+   "cut": {
+    "type": "slide",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "xray",
+   "start": 12.6,
+   "end": 15.4,
+   "tag": "25  X-RAY",
+   "print": "man",
+   "side": "R",
+   "ring": {
+    "x": 540,
+    "y": 720,
+    "rx": 190,
+    "ry": 80,
+    "t": 14.1
+   },
+   "words": [
+    {
+     "text": "LOOK CLOSER",
+     "t": 14.2
+    }
+   ],
+   "cut": {
+    "type": "burn",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "polygraph",
+   "start": 15.4,
+   "end": 19.0,
+   "tag": "26  LIE DETECTOR",
+   "print": "sketch",
+   "kick": 17.2,
+   "lines": [
+    {
+     "text": "WERE YOU ON THE PLANE?",
+     "t": 15.9
+    },
+    {
+     "text": "NO.",
+     "t": 16.9,
+     "tone": "red",
+     "size": 100
+    }
+   ],
+   "cut": {
+    "type": "slide",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "milk",
+   "start": 19.0,
+   "end": 22.0,
+   "tag": "27  MILK CARTON",
+   "ground": "desk",
+   "print": "sketch",
+   "lines": [
+    {
+     "text": "D.B. COOPER",
+     "t": 19.7
+    },
+    {
+     "text": "LAST SEEN 24 NOV 1971",
+     "t": 20.1
+    },
+    {
+     "text": "AGE: MID 40s",
+     "t": 20.5
+    }
+   ],
+   "cut": {
+    "type": "burn",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "microfilm",
+   "start": 22.0,
+   "end": 25.2,
+   "tag": "28  MICROFILM",
+   "items": [
+    {
+     "photo": "fbi"
+    },
+    {
+     "photo": "money"
+    },
+    {
+     "photo": "steps"
+    },
+    {
+     "photo": "plane"
+    }
+   ],
+   "stop": 23.6,
+   "ring": {
+    "x": 560,
+    "y": 760,
+    "rx": 330,
+    "ry": 150,
+    "t": 24.2
+   },
+   "words": [
+    {
+     "text": "FOUND IT",
+     "t": 24.3,
+     "tone": "red"
+    }
+   ],
+   "cut": {
+    "type": "slide",
+    "over": 0.3
+   }
+  },
+  {
+   "style": "markers",
+   "start": 25.2,
+   "end": 28.6,
+   "tag": "29  EVIDENCE MARKERS",
+   "photo": "money",
+   "items": [
+    {
+     "x": 0.3,
+     "y": 0.3,
+     "t": 25.6,
+     "name": "FIRST NOTE"
+    },
+    {
+     "x": 0.7,
+     "y": 0.5,
+     "t": 26.5,
+     "name": "SERIAL NUMBER"
+    },
+    {
+     "x": 0.4,
+     "y": 0.72,
+     "t": 27.4,
+     "name": "TORN EDGE"
+    }
+   ],
+   "cut": {
+    "type": "burn",
+    "over": 0.3
+   }
+  }
+ ]
+}

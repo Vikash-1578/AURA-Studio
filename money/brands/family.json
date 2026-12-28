@@ -2,4 +2,6 @@
 "styles": {
 "hero": ["The product alone on one bright colour", "photo thing big", "slap"], "callouts": ["What each part of the product costs", "photo thing items"], "versus": ["Two rivals split across the frame", "items", "slap*2"],
 "closing": ["A street of shops going dark one by one", "photo name of lost", "slap*5"], "pricewar": ["Two prices cutting each other", "photo items", "slap*4"], "menu": ["A menu board with prices crossed out", "photo head data", "pen*4"],
-"unbox": ["A box opens and the product rises", "photo thing name", "rustle"], "podium": ["First, second and third", "photo items", "slap*3"], "reasons": ["Reasons ticked or crossed", "photo items"], "shrink": ["The same price for less", "photo thing size unit price"]}}
+"unbox": ["A box opens and the product rises", "photo thing name", "rustle"], "podium": ["First, second and third", "photo items", "slap*3"], "reasons": ["Reasons ticked or crossed", "photo items"], "shrink": ["The same price for less", "photo thing size unit price"],
+"owners": ["One owner behind many names", "photo owner items", "slap*4"]
+}}

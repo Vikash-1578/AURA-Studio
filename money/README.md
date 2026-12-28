@@ -1,16 +1,16 @@
 # Money, brands and power: seven families
 
-Ninety-three shots for business and finance stories, open to any channel. Each family has its own folder, page and example, so one can change without touching another. A real photograph is in every scene. No Blender and no graphics card needed.
+Ninety-seven shots for business and finance stories, open to any channel. Each family has its own folder, page and example, so one can change without touching another. A real photograph is in every scene. No Blender and no graphics card needed.
 
 | Look | Family | Shots | Good for |
 |---|---|---|---|
-| `money-charts` | Charts over photographs | 21 | A fall, a rise, a comparison |
+| `money-charts` | Charts over photographs | 22 | A fall, a rise, a comparison |
 | `money-papers` | Papers and news | 12 | What a filing, a headline or a person said |
 | `money-cinema` | Dark cinema | 15 | An owner, a rivalry, a chapter opening |
 | `money-cartoon` | Paper cartoon rooms | 15 | A scene nobody photographed, told lightly |
-| `money-brands` | Brands and shops | 10 | A product, a price, a closing chain |
-| `money-flow` | Where the money goes | 10 | Who gets paid and what leaks |
-| `money-sketch` | Hand sketches | 10 | One idea explained in seconds |
+| `money-brands` | Brands and shops | 11 | A product, a price, a closing chain |
+| `money-flow` | Where the money goes | 11 | Who gets paid and what leaks |
+| `money-sketch` | Hand sketches | 11 | One idea explained in seconds |
 
 ```sh
 python aura.py papercraft setup

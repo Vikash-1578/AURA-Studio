@@ -24,7 +24,7 @@ class BriefTests(unittest.TestCase):
             pc.validate(copy.deepcopy(brief))
             self.assertEqual([s["style"] for s in brief["scenes"]], list(money.FAMILIES[family]["styles"]), family)
         self.assertEqual({f: len(v["styles"]) for f, v in money.FAMILIES.items()},
-                         dict(charts=21, papers=12, cinema=15, cartoon=15, brands=10, flow=10, sketch=10))
+                         dict(charts=22, papers=12, cinema=15, cartoon=15, brands=11, flow=11, sketch=11))
 
     def test_shots_in_the_pages_match(self):
         for family, meta in money.FAMILIES.items():

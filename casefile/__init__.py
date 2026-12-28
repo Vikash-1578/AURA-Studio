@@ -1,6 +1,6 @@
 """The case file: black-and-white photographs, amber on what matters, red for danger.
 
-Twenty shots drawn by casefile/shots.js and more.js. The brief format, picture making and renderer are
+Twenty-nine shots drawn by casefile/shots.js, more.js and lab.js. The brief format, picture making and renderer are
 papercraft's; this folder only adds the look. Set "look": "casefile" in the brief.
 
     python aura.py casefile styles
@@ -33,6 +33,15 @@ STYLES = {
     "telex": "A teleprinter message, then the wire photograph",
     "statement": "A handwritten statement on ruled paper",
     "timeline": "Photographs pinned along a thread of years",
+    "vhs": "An old video tape with its counter running",
+    "tower": "Circles from phone towers closing in on one spot",
+    "uv": "An ultraviolet lamp that finds hidden writing",
+    "dna": "Bars on a glowing plate and the two that agree",
+    "xray": "A film hung on a light box",
+    "polygraph": "Pens on moving paper that jump at the answer",
+    "milk": "A missing person on the side of a milk carton",
+    "microfilm": "Old film racing past and stopping on one page",
+    "markers": "Numbered markers set down beside what was found",
 }
 NEEDS = {"projector": ("items",), "report": ("ground", "sheet", "print", "lines"), "lineup": ("photo", "print"),
          "pages": ("ground", "sheet", "items"), "contact": ("items", "path"), "flash": ("items",),
@@ -41,7 +50,10 @@ NEEDS = {"projector": ("items",), "report": ("ground", "sheet", "print", "lines"
          "stamp": ("ground", "sheet", "print", "stamp"),
          "cctv": ("items",), "tape": ("photo", "print"), "wanted": ("ground", "sheet", "print"),
          "exposure": ("print", "items"), "sketch": ("ground", "sheet", "print"), "telex": ("photo", "lines"),
-         "statement": ("ground", "sheet", "title", "notes"), "timeline": ("ground", "items")}
+         "statement": ("ground", "sheet", "title", "notes"), "timeline": ("ground", "items"),
+         "vhs": ("items",), "tower": ("photo", "items"), "uv": ("photo", "path", "lines"), "dna": ("photo", "lanes"),
+         "xray": ("print",), "polygraph": ("print",), "milk": ("ground", "print"), "microfilm": ("items",), "markers": ("photo", "items")}
+UNTIMED = {"microfilm"}
 
 
 def _mix(a, b, k):
@@ -136,7 +148,7 @@ def cues(brief):
     return out
 
 
-LOOK = dict(styles=STYLES, needs=NEEDS, timed=("lines", "path", "notes"), page=HERE/"page.html", cues=cues, grain=6, shade=.5, flicker=.025,
+LOOK = dict(styles=STYLES, needs=NEEDS, timed=("lines", "path", "notes"), untimed=UNTIMED, page=HERE/"page.html", cues=cues, grain=6, shade=.5, flicker=.025,
             cuts={"burn": burn, "slide": slide, "negative": negative})
 
 

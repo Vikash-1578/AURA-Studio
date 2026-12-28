@@ -11,6 +11,7 @@ from test_papercraft import browser
 
 HERE = Path(__file__).resolve().parent
 EXAMPLE = json.loads((HERE/"mapfilm/examples/thirty.json").read_text(encoding="utf-8"))
+NINE = json.loads((HERE/"mapfilm/examples/nine.json").read_text(encoding="utf-8"))
 try:
     import cv2
     import numpy as np
@@ -19,13 +20,14 @@ except ImportError:
 
 
 class BriefTests(unittest.TestCase):
-    def test_the_example_shows_thirty_different_maps(self):
-        pc.validate(copy.deepcopy(EXAMPLE))
-        self.assertEqual([s["style"] for s in EXAMPLE["scenes"]], list(mapfilm.STYLES))
-        self.assertEqual(len(mapfilm.STYLES), 30)
+    def test_the_examples_show_every_map_once(self):
+        for brief in (EXAMPLE, NINE):
+            pc.validate(copy.deepcopy(brief))
+        self.assertEqual([s["style"] for s in EXAMPLE["scenes"]+NINE["scenes"]], list(mapfilm.STYLES))
+        self.assertEqual(len(mapfilm.STYLES), 39)
 
     def test_maps_in_the_page_match_python(self):
-        code = "".join((HERE/"mapfilm"/n).read_text(encoding="utf-8") for n in ("relief.js", "travel.js", "places.js"))
+        code = "".join((HERE/"mapfilm"/n).read_text(encoding="utf-8") for n in ("relief.js", "travel.js", "places.js", "world.js"))
         self.assertEqual(sorted(re.findall(r"^STYLES\.(\w+) =", code, re.M)), sorted(mapfilm.STYLES))
         self.assertEqual(sorted(mapfilm.NEEDS), sorted(mapfilm.STYLES))
 
@@ -76,8 +78,8 @@ class PictureTests(unittest.TestCase):
             real = pc.prepare
             self.addCleanup(setattr, pc, "prepare", real)
             pc.prepare = lambda brief, media: real(brief, media, tmp/"cache")
-            for edition in ("india", "world"):
-                brief = copy.deepcopy(EXAMPLE) | dict(borders=edition)
+            for example, edition in ((EXAMPLE, "india"), (EXAMPLE, "world"), (NINE, "india")):
+                brief = copy.deepcopy(example) | dict(borders=edition)
                 times = [(i, round((s["start"]+(s["end"]-s["start"])*.6)*30)) for i, s in enumerate(brief["scenes"])]
                 pc.sheet(brief, tmp/"sheet.jpg", tmp, times=times)
                 sheet = cv2.imread(str(tmp/"sheet.jpg"))

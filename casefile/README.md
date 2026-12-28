@@ -1,4 +1,4 @@
-# Case file: twenty black-and-white shots
+# Case file: twenty-nine black-and-white shots
 
 A case-file look for any channel, first made for the Valentich film, rebuilt so that a real photograph sits behind every shot. Photographs are black and white. Amber marks the word or detail that matters. Red is for danger and for what was never found.
 
@@ -34,8 +34,17 @@ Look at the `still` sheet before a full render.
 | `telex` | A teleprinter message, then the wire photograph | Breaking news of the time |
 | `statement` | Handwriting on ruled paper with amber marker | What witnesses described |
 | `timeline` | Photographs pinned along a thread of years | A case over many years |
+| `vhs` | An old video tape with its counter running | The 1980s and 1990s, home video |
+| `tower` | Circles from phone towers closing in on one spot | Where somebody was |
+| `uv` | An ultraviolet lamp that finds hidden writing | What was missed the first time |
+| `dna` | Bars on a glowing plate and the two that agree | A match, or no match |
+| `xray` | A film hung on a light box | Looking inside, a hidden object |
+| `polygraph` | Pens on moving paper that jump at the answer | One question and one answer |
+| `milk` | A missing person on a milk carton | A disappearance |
+| `microfilm` | Old film racing past and stopping on one page | A find in the archive |
+| `markers` | Numbered markers set down beside what was found | Two to five objects or details |
 
-`examples/cooper.json` shows the first twelve and `examples/cooper-more.json` the rest.
+`examples/cooper.json` shows the first twelve `examples/cooper-more.json` the next eight and `examples/lab.json` the last nine.
 
 ## The brief
 
@@ -55,4 +64,6 @@ Fonts are changed as in papercraft: `"fonts": "modern"`, a list of roles, or you
 - The papers are ours. Do not add an agency's seal, letterhead or form number, and do not type words into a report as if an agency wrote them.
 - The fingerprints on the identity card are drawn, not anybody's prints.
 - The person in the line-up may be a sketch or a photograph with a clear licence. Do not call a living person guilty.
+- `dna`, `polygraph`, `uv`, `tower` and `xray` are drawings that explain a finding. Use them only for a result the record gives, and never as if they were the real test. `dna` prints the word ILLUSTRATION. `xray` is the photograph in negative, not a medical picture.
+- On `milk`, use the person's real notice for the words. Leave out a private person's address and family.
 - Do not show a scene without a photograph.
