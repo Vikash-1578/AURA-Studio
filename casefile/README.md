@@ -37,6 +37,8 @@ Set `"look": "casefile"` and `"step": 30`. Besides papercraft's cuts there are `
 - In `torch`, `path` is in pixels of the 1080 by 1920 frame.
 - `tag` prints the shot's name for a demo. Leave it out of a real film.
 
+Fonts are changed as in papercraft: `"fonts": "modern"`, a list of roles, or your own font file.
+
 ## Rules
 
 - The papers are ours. Do not add an agency's seal, letterhead or form number, and do not type words into a report as if an agency wrote them.

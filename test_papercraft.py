@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import papercraft as pc
+from papercraft import fonts
 
 HERE = Path(__file__).resolve().parent
 EXAMPLE = json.loads((HERE/"papercraft/examples/cooper.json").read_text(encoding="utf-8"))
@@ -80,6 +81,43 @@ class BriefTests(unittest.TestCase):
         rows = pc.credits(brief)
         self.assertEqual(len(rows), 1)
         self.assertIn("Federal Bureau of Investigation", rows[0])
+
+
+class FontTests(unittest.TestCase):
+    def test_pairings_and_roles_name_known_fonts(self):
+        for _, default, hindi in fonts.ROLES.values():
+            self.assertIn(default, fonts.CATALOGUE)
+            self.assertTrue(fonts.CATALOGUE[hindi][2])
+        for name, pairing in fonts.PRESETS.items():
+            self.assertEqual(set(pairing), set(fonts.ROLES), name)
+            self.assertLessEqual(set(pairing.values()), set(fonts.CATALOGUE), name)
+
+    def test_every_font_is_pinned(self):
+        pinned = json.loads((HERE/"papercraft/package.json").read_text(encoding="utf-8"))["dependencies"]
+        self.assertEqual({"@fontsource/"+row[0] for row in fonts.CATALOGUE.values()}, set(pinned)-{"gsap"})
+
+    def test_a_wrong_choice_is_explained(self):
+        for value, message in (("disco", "no pairing"), ({"headlin": "bebas"}, "unknown role"),
+                               ({"headline": "../x.ttf"}, "asks for"), (["bebas"], "must be"), ({"hand": 4}, "asks for")):
+            with self.assertRaisesRegex(ValueError, message):
+                pc.validate(copy.deepcopy(EXAMPLE) | {"fonts": value})
+
+    def test_nothing_changes_without_a_choice(self):
+        self.assertEqual(fonts.faces(EXAMPLE), {})
+
+    @unittest.skipUnless((HERE/"papercraft/node_modules/@fontsource/khand").is_dir(), "needs papercraft setup")
+    def test_files_exist_and_hindi_is_always_covered(self):
+        for name in fonts.CATALOGUE:
+            brief = {"scenes": [{"text": "\u091a\u093e\u0901\u0926"}], "fonts": {"headline": name}}
+            got = fonts.faces(brief)
+            self.assertEqual(len(got), len(fonts.ROLES))
+            self.assertTrue(all(any(r.get("range") for r in rows) for rows in got.values()))
+        with tempfile.TemporaryDirectory() as tmp:
+            brief = {"scenes": [], "fonts": {"headline": "Mine.ttf"}}
+            with self.assertRaisesRegex(ValueError, "Missing font"):
+                fonts.faces(brief, tmp)
+            (Path(tmp)/"Mine.ttf").write_bytes(b"x")
+            self.assertEqual(list(fonts.faces(brief, tmp)), ["Anton"])
 
 
 @unittest.skipUnless(cv2, "install requirements-papercraft.txt")
@@ -176,6 +214,23 @@ class FilmTests(unittest.TestCase):
             for i, scene in enumerate(brief["scenes"]):
                 y, x = i//10*480, i % 10*270
                 self.assertGreater(sheet[y+60:y+480, x:x+270].std(), 12, scene["style"]+" drew an empty frame")
+
+    def test_fonts_change_the_words_and_nothing_else_breaks(self):
+        shots = []
+        own = HERE/"papercraft/node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2"
+        shutil.copy(own, self.media/"Mine.woff2")
+        for choice in (None, "classic", "hindi", {"headline": "Mine.woff2"}):
+            brief = copy.deepcopy(MORE)
+            brief["scenes"] = brief["scenes"][:1]
+            if choice:
+                brief["fonts"] = choice
+            if choice == "hindi":
+                brief["scenes"][0]["words"][0]["text"] = "\u0924\u0940\u0928 \u0932\u094b\u0917"
+            pc.sheet(brief, self.media/"font.png", self.media, workers=1, times=[(0, 75)])
+            shots.append(cv2.imread(str(self.media/"font.png"))[360:460])
+        for i in range(4):
+            for j in range(i):
+                self.assertGreater(np.abs(shots[i].astype(int)-shots[j]).mean(), 1)
 
     def test_a_short_film_has_the_right_length_and_sound(self):
         import subprocess

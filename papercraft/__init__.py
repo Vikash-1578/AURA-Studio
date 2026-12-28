@@ -20,7 +20,7 @@ import shutil
 import subprocess
 import tempfile
 
-from papercraft import transitions
+from papercraft import fonts, transitions
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -105,6 +105,7 @@ def validate(brief):
     if not isinstance(brief, dict) or not isinstance(brief.get("scenes"), list) or not brief["scenes"]:
         raise ValueError("A paper brief needs a list of scenes")
     using = look(brief)
+    wrong += fonts.problems(brief)
     cuts = tuple(transitions.NAMES)+tuple(using["cuts"])
     pictures = brief.get("pictures") or {}
     for name, spec in pictures.items():
@@ -380,6 +381,7 @@ def render(brief, output, media=None, audio=None, workers=2, voice=None):
     scenes, cuts = timeline(brief)
     using = look(brief)
     brief["duration"] = total = float(scenes[-1]["end"])
+    brief["faces"] = fonts.faces(brief, media)
     art = prepare(brief, media)
     count = round(total*FPS)
     plan = [at(brief, f/FPS) for f in range(count)]
@@ -442,6 +444,7 @@ def sheet(brief, output, media=None, workers=2, times=None):
     brief = validate(json.loads(json.dumps(brief)))
     scenes, _ = timeline(brief)
     brief["duration"] = float(scenes[-1]["end"])
+    brief["faces"] = fonts.faces(brief, media)
     art = prepare(brief, media)
     step = 30
     pairs = times or [(i, round((s["start"]+(s["end"]-s["start"])*k)*step)) for i, s in enumerate(scenes) for k in (.42, .9)]
@@ -467,6 +470,7 @@ def register(parser):
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("setup", help="install the pinned fonts and GSAP")
     sub.add_parser("styles")
+    sub.add_parser("fonts", help="the typefaces, roles and ready-made pairings")
     for name in ("check", "still", "render"):
         p = sub.add_parser(name)
         p.add_argument("brief", type=Path)
@@ -484,6 +488,9 @@ def command(a):
         return setup()
     if a.action == "styles":
         return STYLES
+    if a.action == "fonts":
+        return dict(roles={r: v[1] for r, v in fonts.ROLES.items()}, pairings=list(fonts.PRESETS),
+                    fonts={n: v[3]+(", Hindi too" if v[2] else "") for n, v in fonts.CATALOGUE.items()})
     brief = json.loads(a.brief.read_text(encoding="utf-8"))
     if a.action == "check":
         validate(brief)

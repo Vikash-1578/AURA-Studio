@@ -24,13 +24,14 @@ window.caseTag = (root, text) => { const e = el("box", root, `position:absolute;
 
 // Typewriter. mark is the phrase the amber pen runs over.
 function typed(parent, m, x, y, size, color = PAPERINK) {
+  size = Math.min(size, Math.floor(100 * ((parent.offsetWidth || 960) - x - 60) / measure(m.text, "Elite", 100)));
   const e = el("", parent, `position:absolute;left:${x}px;top:${y}px;font:${size}px/1.1 Elite;color:${color};white-space:pre`), at = m.mark ? m.text.indexOf(m.mark) : -1;
   if (m.mark && at < 0) throw Error("The marked words are not in the line: " + m.text);
   if (at >= 0) {
     const pen = el("", e, `position:absolute;left:${measure(m.text.slice(0, at), "Elite", size) - 8}px;top:-4%;height:100%;width:${measure(m.mark, "Elite", size) + 16}px;background:${m.tone === "red" ? "#c8312bcc" : "#eda52fd9"};transform-origin:0 50%;transform:rotate(-.6deg)`);
     tl.fromTo(pen, { scaleX: 0 }, { scaleX: 1, duration: .32, ease: "power1.inOut" }, m.at || m.t + .6);
   }
-  [...m.text].forEach((c, i) => { const k = el("", e, `display:inline-block;position:relative;top:${(R(i + y) - .5) * 3}px`); k.textContent = c === " " ? "\u00a0" : c; hide(k); tl.set(k, { autoAlpha: 1 }, m.t + i * (m.step || .03)); });
+  letters(m.text).forEach((c, i) => { const k = el("", e, `display:inline-block;position:relative;top:${(R(i + y) - .5) * 3}px`); k.textContent = c === " " ? "\u00a0" : c; hide(k); tl.set(k, { autoAlpha: 1 }, m.t + i * (m.step || .03)); });
   return e;
 }
 
@@ -67,7 +68,7 @@ STYLES.lineup = (root, s) => {
   rows.forEach((r, i) => { el("", c, `position:absolute;left:0;top:${Y(i) - 3}px;width:1080px;height:6px;background:#111b`); [40, 890].forEach(x => el("", c, `position:absolute;left:${x}px;top:${Y(i) - 74}px;font:64px Oswald;color:#141414`).textContent = r); });
   const m = pic(c, s.print, { x: 540, y: 1310, w: 800, still: true }); gsap.set(m, { y: 1290 }); m.K.style.filter = "contrast(1.5) brightness(.82)";
   tl.fromTo(m, { x: 1500 }, { x: 540, duration: .42, ease: "power3.out", immediateRender: false }, s.a + .1);
-  if (s.board) { const b = el("o", c), k = el("", b, "width:800px;padding:34px 0 26px;background:#121213;border:7px solid #d9d5ca;text-align:center;font:92px/1.15 Oswald;color:#f3efe4;box-shadow:0 20px 44px #000b"); s.board.text.split("\n").forEach(l => el("", k).textContent = l); gsap.set(b, { x: 540, y: 1620, xPercent: -50, yPercent: -50, rotation: -1 }); show(b, s.board.t); tl.fromTo(b, { y: 2150 }, { y: 1620, duration: .34, ease: "back.out(1.2)", immediateRender: false }, s.board.t); }
+  if (s.board) { const b = el("o", c), k = el("", b, `width:800px;padding:34px 0 26px;background:#121213;border:7px solid #d9d5ca;text-align:center;font:${Math.min(92, Math.floor(100 * 740 / Math.max(...s.board.text.split("\n").map(q => measure(q, "Oswald", 100)))))}px/1.15 Oswald;color:#f3efe4;box-shadow:0 20px 44px #000b`); s.board.text.split("\n").forEach(l => el("", k).textContent = l); gsap.set(b, { x: 540, y: 1620, xPercent: -50, yPercent: -50, rotation: -1 }); show(b, s.board.t); tl.fromTo(b, { y: 2150 }, { y: 1620, duration: .34, ease: "back.out(1.2)", immediateRender: false }, s.board.t); }
   says(root, s);
 };
 

@@ -118,6 +118,6 @@ def command(a):
     import papercraft
     if a.action == "styles":
         return STYLES
-    if a.action != "setup" and json.loads(a.brief.read_text(encoding="utf-8")).get("look") != "casefile":
+    if a.action not in ("setup", "fonts") and json.loads(a.brief.read_text(encoding="utf-8")).get("look") != "casefile":
         raise ValueError('Set "look": "casefile" in this brief')
     return papercraft.command(a)

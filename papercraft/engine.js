@@ -21,9 +21,11 @@ function pic(parent, name, { x = 540, y = 960, w, r = 0, cls = "lift", still = f
   if (!still) jitter.push([k, 1]);
   return e;
 }
+// Letters as a reader counts them: a Hindi letter keeps its vowel sign
+const letters = text => [...new Intl.Segmenter("hi", { granularity: "grapheme" }).segment(text)].map(g => g.segment);
 const ruler = document.createElement("canvas").getContext("2d");
 function measure(text, font, size, spacing = 0) { ruler.font = `${size}px ${font}`; return ruler.measureText(text).width + spacing * text.length; }
-function fit(text, font, w, h, spacing = 2) { return Math.floor(Math.min(h * .74, 100 * (w * .88) / (measure(text, font, 100) + spacing * text.length))); }
+function fit(text, font, w, h, spacing = 2) { return Math.floor(Math.min(h * (/[\u0900-\u097f]/.test(text) ? .54 : .74), 100 * (w * .88) / (measure(text, font, 100) + spacing * text.length))); }
 // Words on a torn label. The type is sized to the label, so it can never run off it.
 const TONES = { paper: ["_paper", "#1a1714"], red: ["_red", "#f6efe0"], amber: ["_amber", "#1a1714"], black: ["_black", "#f3ead8"] };
 function label(parent, text, { x = 540, y = 1600, w = 860, h = 210, r = -2, tone = "paper", font = "Anton" } = {}) {
@@ -67,6 +69,12 @@ const backdrop = (root, s, dim = 1) => { if (s.card) root.style.backgroundImage 
 
 window.boot = async (brief, pictures) => {
   BRIEF = brief; ART = pictures;
+  // The sets name eight typefaces. A brief's own choice takes over the name, so every set and every measure follows.
+  const swapped = brief.faces || {}, css = document.styleSheets[0];
+  for (let i = css.cssRules.length - 1; i >= 0; i--) { const c = css.cssRules[i]; if (c instanceof CSSFontFaceRule && swapped[c.style.getPropertyValue("font-family").replace(/["']/g, "")]) css.deleteRule(i); }
+  for (const [name, rows] of Object.entries(swapped)) for (const f of rows) document.fonts.add(await new FontFace(name, `url("${f.url}")`, f.range ? { unicodeRange: f.range } : {}).load());
+  // Spacing would cut the line that joins Hindi letters
+  if (/[\u0900-\u097f]/.test(JSON.stringify(brief.scenes))) css.insertRule("*{letter-spacing:0!important}", css.cssRules.length);
   await Promise.all(["Anton", "Elite", "Hand", "Playfair", "Abril", "Bowlby", "Oswald", "Old"].map(f => document.fonts.load("40px " + f)));
   if ([...document.fonts].some(f => f.status !== "loaded")) throw Error("A papercraft font did not load");
   brief.scenes.forEach((s, i) => {

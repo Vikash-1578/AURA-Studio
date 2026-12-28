@@ -12,7 +12,7 @@ python -m playwright install chromium
 python aura.py papercraft setup
 ```
 
-`setup` installs GSAP and the fonts at pinned versions with install scripts disabled. Set `AURA_CHROME` to use a Chrome that is already installed.
+`setup` installs GSAP and the fonts at pinned versions with install scripts disabled. Run it again after an update that adds fonts. Set `AURA_CHROME` to use a Chrome that is already installed.
 
 ## Make a film
 
@@ -65,6 +65,24 @@ Two examples show every style: `examples/cooper.json` has the first fifteen and 
 ## Your own colours
 
 The sets know no channel and no topic. Change the `colour` of any `card` or `strip` picture, or give a set its own: `colours` for the hills of `stage`, `colour` for `wheel`, `fold`, `envelope`, `journal` and `stickers`, and one for each entry in `bars`.
+
+## Your own fonts
+
+```sh
+python aura.py papercraft fonts
+```
+
+lists 28 typefaces, the ready-made pairings and the roles. Put the choice at the top of the brief:
+
+```json
+"fonts": "comic"
+"fonts": {"headline": "bebas", "hand": "patrick"}
+"fonts": {"headline": "MyFont.ttf"}
+```
+
+The first line takes a whole pairing: `modern`, `comic`, `classic`, `sport` or `hindi`. The second changes only the roles it names. The third uses your own `.ttf`, `.otf` or `.woff2` file from the `--media` folder; check that its licence allows video. The roles are `headline`, `tag`, `typed`, `hand`, `title`, `display`, `poster` and `news`. Without `fonts` a film looks as it always did.
+
+Hindi works in every set. A typeface without Hindi letters borrows them from a matching one, so the words are never drawn as empty boxes. The same option works in casefile briefs.
 
 ## The brief
 
