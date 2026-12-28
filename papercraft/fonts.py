@@ -42,6 +42,7 @@ CATALOGUE = {
     "oldstandard": ("old-standard-tt", 400, False, "old book"),
     "elite": ("special-elite", 400, False, "worn typewriter"),
     "courier": ("courier-prime", 700, False, "clean typewriter"),
+    "jetbrains": ("jetbrains-mono", 700, False, "computer code"),
     "caveat": ("caveat", 700, False, "quick handwriting"),
     "kalam": ("kalam", 700, True, "pen handwriting"),
     "patrick": ("patrick-hand", 400, False, "neat handwriting"),
