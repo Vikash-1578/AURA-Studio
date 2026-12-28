@@ -378,7 +378,7 @@ def main():
         import papercraft
         papercraft.register(cmd.add_parser("papercraft", help="paper collage films in thirty styles"))
     if (ROOT/"casefile").is_dir():
-        papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twelve shots"))
+        papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twenty shots"))
     story = cmd.add_parser("story")
     story.add_argument("topic")
     story.add_argument("folder", type=Path)

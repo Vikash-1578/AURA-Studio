@@ -1,0 +1,444 @@
+{
+ "title": "D.B. Cooper, eight more case-file shots",
+ "channel": "demo",
+ "look": "casefile",
+ "step": 30,
+ "credits": {
+  "northwest-727.jpg": {
+   "title": "Northwest Orient 727",
+   "author": "clipperarctic",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_727_(6961699414).jpg"
+  },
+  "northwest-tail.jpg": {
+   "title": "Northwest Boeing 727 airstair (1975)",
+   "author": "Robert Rynerson",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Northwest_Boeing_727_airstair_(1975).jpg"
+  },
+  "aft-stairs.jpg": {
+   "title": "Aft airstair of PYTCHAir Boeing 727",
+   "author": "Johnny Palmer (PYTCH)",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aft_airstair_of_PYTCHAir_Boeing_727.jpg"
+  },
+  "evergreen.jpg": {
+   "title": "Evergreen forest in snow",
+   "author": "Dorel Gnatiuc",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Evergreen_forest_in_snow_(Unsplash).jpg"
+  },
+  "lightning.jpg": {
+   "title": "Lightning in Dallas 2015",
+   "author": "NOAA Photo Library",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Lightning_in_Dallas_2015.jpg"
+  },
+  "round-canopy.jpg": {
+   "title": "Operation Market Garden 80th Anniversary, Round Canopy Parachuting Team Jump",
+   "author": "U.S. Army photo by Sgt. Austin",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Operation_Market_Garden_80th_Anniversary-_Round_Canopy_Parachuting_Team_Jump_(8644200).jpg"
+  },
+  "fbi-building.jpg": {
+   "title": "FBI Headquarters, J. Edgar Hoover Building",
+   "author": "ajay_suresh",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoover_Building_(53840035941).jpg"
+  },
+  "planks.jpg": {
+   "title": "Weatherworn planks on top of wooden table",
+   "author": "W.carter",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Weatherworn_planks_on_top_of_wooden_table.jpg"
+  },
+  "ransom-notes.jpg": {
+   "title": "Recovered D.B. Cooper ransom money",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  },
+  "fbi-sketch.jpg": {
+   "title": "D.B. Cooper composite sketch",
+   "author": "Federal Bureau of Investigation",
+   "licence": "Public domain",
+   "source": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking"
+  }
+ },
+ "pictures": {
+  "paper": {
+   "make": "card",
+   "colour": [
+    228,
+    222,
+    208
+   ],
+   "size": [
+    1000,
+    1560
+   ],
+   "seed": 4
+  },
+  "desk": {
+   "make": "photo",
+   "file": "planks.jpg",
+   "size": [
+    1300,
+    2300
+   ],
+   "contrast": 1.1
+  },
+  "sketch": {
+   "make": "photo",
+   "file": "fbi-sketch.jpg",
+   "size": [
+    1000,
+    1400
+   ],
+   "cy": 0.4,
+   "contrast": 1.2
+  },
+  "man": {
+   "make": "cutout",
+   "file": "fbi-sketch.jpg",
+   "cut": "fbi-sketch.png",
+   "width": 1000,
+   "border": 0,
+   "whole": true,
+   "contrast": 1.2
+  },
+  "fbi": {
+   "make": "photo",
+   "file": "fbi-building.jpg",
+   "size": [
+    1240,
+    1150
+   ],
+   "contrast": 1.3,
+   "cx": 0.4
+  },
+  "tail": {
+   "make": "photo",
+   "file": "northwest-tail.jpg",
+   "size": [
+    900,
+    1170
+   ],
+   "cx": 0.3,
+   "contrast": 1.3
+  },
+  "plane": {
+   "make": "photo",
+   "file": "northwest-727.jpg",
+   "size": [
+    1200,
+    1560
+   ],
+   "cx": 0.72,
+   "contrast": 1.3
+  },
+  "money": {
+   "make": "photo",
+   "file": "ransom-notes.jpg",
+   "size": [
+    1000,
+    1300
+   ],
+   "cx": 0.25,
+   "contrast": 1.25
+  },
+  "steps": {
+   "make": "photo",
+   "file": "aft-stairs.jpg",
+   "size": [
+    1100,
+    1100
+   ],
+   "cy": 0.3,
+   "contrast": 1.3
+  },
+  "storm": {
+   "make": "photo",
+   "file": "lightning.jpg",
+   "size": [
+    1500,
+    2300
+   ],
+   "cx": 0.62,
+   "contrast": 1.4
+  },
+  "forest": {
+   "make": "photo",
+   "file": "evergreen.jpg",
+   "size": [
+    1500,
+    2300
+   ],
+   "cx": 0.78,
+   "contrast": 1.3
+  },
+  "jumperview": {
+   "make": "photo",
+   "file": "round-canopy.jpg",
+   "tone": "mono",
+   "size": [
+    900,
+    1330
+   ],
+   "cx": 0.05,
+   "contrast": 1.3
+  }
+ },
+ "scenes": [
+  {
+   "style": "telex",
+   "start": 0,
+   "end": 3.9,
+   "tag": "13  TELEPRINTER",
+   "photo": "tail",
+   "print": "plane",
+   "lines": [
+    {
+     "text": "24 NOV 1971",
+     "t": 0.05
+    },
+    {
+     "text": "NORTHWEST FLIGHT 305",
+     "t": 0.5
+    },
+    {
+     "text": "MAN SAYS HE HAS A BOMB",
+     "t": 1.15,
+     "mark": "BOMB",
+     "at": 1.95
+    }
+   ],
+   "printAt": 2.0,
+   "over": 0.95
+  },
+  {
+   "style": "cctv",
+   "start": 3.9,
+   "end": 7.1,
+   "tag": "14  SECURITY SCREENS",
+   "cut": {
+    "type": "negative",
+    "over": 0.3
+   },
+   "items": [
+    {
+     "photo": "plane",
+     "t": 3.9
+    },
+    {
+     "photo": "tail",
+     "t": 4.02
+    },
+    {
+     "photo": "fbi",
+     "t": 4.14
+    },
+    {
+     "photo": "steps",
+     "t": 4.26
+    }
+   ],
+   "pick": {
+    "index": 3,
+    "t": 5.05
+   },
+   "clock": "20:13:00",
+   "box": [
+    0.27,
+    0.3,
+    0.46,
+    0.34
+   ],
+   "boxAt": 5.6,
+   "words": [
+    {
+     "text": "THE WAY OUT",
+     "t": 5.9,
+     "y": 1560,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "statement",
+   "start": 7.1,
+   "end": 10.7,
+   "tag": "15  HAND STATEMENT",
+   "cut": {
+    "type": "slide",
+    "over": 0.3
+   },
+   "ground": "desk",
+   "sheet": "paper",
+   "title": "WHAT THE CREW SAW",
+   "print": "sketch",
+   "notes": [
+    {
+     "text": "A man in a dark suit.",
+     "t": 7.5,
+     "mark": "dark suit",
+     "at": 8.1
+    },
+    {
+     "text": "He ordered a bourbon.",
+     "t": 8.25
+    },
+    {
+     "text": "He stayed calm.",
+     "t": 8.95,
+     "mark": "calm",
+     "at": 9.45
+    }
+   ]
+  },
+  {
+   "style": "tape",
+   "start": 10.7,
+   "end": 14.1,
+   "tag": "16  TAPE RECORDER",
+   "cut": {
+    "type": "burn",
+    "over": 0.3
+   },
+   "photo": "storm",
+   "print": "tail",
+   "lines": [
+    {
+     "text": "HE WANTS $200,000",
+     "t": 11.1,
+     "mark": "$200,000",
+     "at": 12.05
+    },
+    {
+     "text": "AND 4 PARACHUTES",
+     "t": 12.3
+    }
+   ]
+  },
+  {
+   "style": "wanted",
+   "start": 14.1,
+   "end": 17.1,
+   "tag": "17  WANTED POSTER",
+   "cut": {
+    "type": "cut",
+    "over": 0.3
+   },
+   "ground": "desk",
+   "sheet": "paper",
+   "head": "WANTED",
+   "print": "sketch",
+   "lines": [
+    {
+     "text": "NAME UNKNOWN",
+     "t": 14.8
+    },
+    {
+     "text": "$200,000 TAKEN",
+     "t": 15.35,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "exposure",
+   "start": 17.1,
+   "end": 20.7,
+   "tag": "18  DOUBLE EXPOSURE",
+   "cut": {
+    "type": "burn",
+    "over": 0.3
+   },
+   "print": "man",
+   "width": 1360,
+   "y": 360,
+   "items": [
+    {
+     "photo": "forest",
+     "t": 17.1
+    },
+    {
+     "photo": "storm",
+     "t": 18.6,
+     "over": 1.1
+    }
+   ],
+   "words": [
+    {
+     "text": "LOST IN THE STORM?",
+     "t": 18.3,
+     "y": 1560,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "sketch",
+   "start": 20.7,
+   "end": 23.9,
+   "tag": "19  CHARCOAL SKETCH",
+   "cut": {
+    "type": "slide",
+    "over": 0.3
+   },
+   "ground": "desk",
+   "sheet": "paper",
+   "print": "jumperview",
+   "over": 1.7,
+   "words": [
+    {
+     "text": "ONE JUMP",
+     "t": 22.7,
+     "y": 1730,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "timeline",
+   "start": 23.9,
+   "end": 28.5,
+   "tag": "20  TIMELINE",
+   "cut": {
+    "type": "negative",
+    "over": 0.3
+   },
+   "ground": "desk",
+   "items": [
+    {
+     "photo": "plane",
+     "t": 24.0,
+     "year": "1971",
+     "text": "THE HIJACKING"
+    },
+    {
+     "photo": "money",
+     "t": 25.3,
+     "year": "1980",
+     "text": "$5,800 FOUND"
+    },
+    {
+     "photo": "sketch",
+     "t": 26.6,
+     "year": "2016",
+     "text": "ACTIVE SEARCH ENDS",
+     "tone": "red"
+    }
+   ],
+   "words": [
+    {
+     "text": "20 CASE-FILE STYLES",
+     "t": 27.5,
+     "y": 230,
+     "tone": "black",
+     "size": 120
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# Case file: twelve black-and-white shots
+# Case file: twenty black-and-white shots
 
 A case-file look for any channel, first made for the Valentich film, rebuilt so that a real photograph sits behind every shot. Photographs are black and white. Amber marks the word or detail that matters. Red is for danger and for what was never found.
 
@@ -26,6 +26,16 @@ Look at the `still` sheet before a full render.
 | `loupe` | A magnifier travels to a detail and marks it amber | Serial numbers, dates, faces |
 | `prints` | An identity card filled in line by line | What is known and not known |
 | `stamp` | A folder closed by a heavy stamp | A verdict, a closed case |
+| `cctv` | A wall of security screens, one opens to the full frame | Movement, last seen |
+| `tape` | A reel-to-reel recorder, its waveform and the words | A call, a demand, testimony |
+| `wanted` | A poster nailed to a wall | Naming or not naming a person |
+| `exposure` | A landscape inside a face, dissolving slowly | Mood, a theory, an opening |
+| `sketch` | A charcoal drawing that scribbles itself in | A moment nobody photographed |
+| `telex` | A teleprinter message, then the wire photograph | Breaking news of the time |
+| `statement` | Handwriting on ruled paper with amber marker | What witnesses described |
+| `timeline` | Photographs pinned along a thread of years | A case over many years |
+
+`examples/cooper.json` shows the first twelve and `examples/cooper-more.json` the rest.
 
 ## The brief
 
@@ -41,6 +51,7 @@ Fonts are changed as in papercraft: `"fonts": "modern"`, a list of roles, or you
 
 ## Rules
 
+- `cctv` puts a clock over a still photograph. Do not say it is security footage when it is not. The same goes for `tape`, `telex` and `statement`: write what the record says, never an invented quotation.
 - The papers are ours. Do not add an agency's seal, letterhead or form number, and do not type words into a report as if an agency wrote them.
 - The fingerprints on the identity card are drawn, not anybody's prints.
 - The person in the line-up may be a sketch or a photograph with a clear licence. Do not call a living person guilty.
