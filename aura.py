@@ -97,7 +97,7 @@ def summary(key):
 
 def workflow_summary(plan):
     return {field: plan[field] for field in
-            ("id", "channel", "revision", "status", "ready", "issues", "next")}
+            ("id", "channel", "revision", "status", "ready", "issues", "active", "next")}
 
 
 def checkpoint(a):
@@ -344,8 +344,12 @@ def main():
     cmd.add_parser("plan").add_argument("id")
     task = cmd.add_parser("task")
     task.add_argument("id")
-    task.add_argument("task", choices=planner.STEPS)
-    task.add_argument("action", choices=("finish", "block", "unblock", "reopen"))
+    task.add_argument("task", choices=(*planner.STEPS, "next"))
+    task.add_argument("action", choices=("finish", "block", "unblock", "reopen",
+                                        "claim", "handoff", "release", "recover"))
+    task.add_argument("--agent", default="")
+    task.add_argument("--ticket", type=int)
+    task.add_argument("--to", dest="target", default="")
     task.add_argument("--rev", type=int, required=True)
     task.add_argument("--evidence", default="")
     task.add_argument("--reason", default="")
@@ -415,6 +419,8 @@ def main():
     produce.add_argument("--review", type=Path)
     produce.add_argument("--online", action="store_true")
     produce.add_argument("--until", choices=planner.STEPS, default="qa")
+    produce.add_argument("--agent", default="")
+    produce.add_argument("--ticket", type=int)
     revise = cmd.add_parser("revise", help="produce an edited brief and rebuild only what changed")
     revise.add_argument("id", help="project to compare with")
     revise.add_argument("new_id")
@@ -472,7 +478,7 @@ def main():
         return fieldwork.gather(a.spec,a.folder,a.online)
     if a.op == "produce":
         import orchestrator
-        return orchestrator.run(a.id, a.spec, a.until, a.review, a.online)
+        return orchestrator.run(a.id, a.spec, a.until, a.review, a.online, a.agent, a.ticket)
     if a.op == "verify":
         import capabilities as registry
         if a.target != "all" and a.target not in registry.SUITES:
@@ -587,9 +593,17 @@ def dispatch(a):
         return checkpoint(a)
     base, history = state(a.id)
     if a.op == "task":
+        if a.task == "next":
+            ready = planner.plan(project(a.id), base, history)["ready"]
+            if a.action != "claim" or not ready:
+                raise ValueError("Use next only to claim an available task. Inspect plan.")
+            a.task = ready[0]
         row, after = planner.transition(project(a.id), base, history, a)
         row["at"] = now()
         save(project(a.id) / "checkpoints" / f"{row['revision']:08}.json", row)
+        if after["tasks"][a.task]["status"] == "active":
+            return dict(workflow_summary(after), brief=after["brief"], budget_inr=0, publish=False,
+                        assignment=dict(task=a.task, **after["tasks"][a.task]))
         return workflow_summary(after)
     if a.op == "plan":
         return planner.plan(project(a.id), base, history)

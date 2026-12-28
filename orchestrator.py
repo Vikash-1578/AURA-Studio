@@ -8,7 +8,7 @@ import aura
 import planner
 
 
-def run(key, spec, until="qa", review=None, online=False):
+def run(key, spec, until="qa", review=None, online=False, agent="", ticket=None):
     root = aura.project(key)
     if review:
         review = Path(review).absolute()
@@ -27,10 +27,19 @@ def run(key, spec, until="qa", review=None, online=False):
     if data["engine"] not in ("kokoro", "voxcpm2") or until not in planner.STEPS:
         raise ValueError("Unsupported engine or stop point")
     outputs, executed = {}, []
+    assigned = bool(agent) or ticket is not None
+    if assigned:
+        target = planner.plan(root, base, history)["tasks"].get(until)
+        if target is None:
+            raise ValueError("Stage unavailable: " + until)
+        planner.check_owner(target, agent, ticket)
     for stage in planner.steps_for(base, history):
+        # These two siblings share the storyboard, not each other's output.
+        if assigned and until == "assets" and stage == "voice":
+            continue
         plan = planner.plan(root, base, history)
         task = plan["tasks"][stage]
-        if plan["issues"]:
+        if plan["issues"] and not assigned:
             raise ValueError("Resolve planner issues: " + ", ".join(plan["issues"]))
         if task["status"] == "done":
             evidence = root / task["evidence"]
@@ -40,7 +49,7 @@ def run(key, spec, until="qa", review=None, online=False):
             folder = evidence.parent
             if not record["files"] or inventory(root, folder) != record["files"]:
                 raise ValueError("Reopen changed stage: " + stage)
-        elif task["status"] == "ready":
+        elif (assigned and stage == until) or (not assigned and task["status"] == "ready"):
             folder = Path(tempfile.mkdtemp(prefix=stage+"-", dir=root))
             try:
                 if stage=="research":
@@ -57,7 +66,11 @@ def run(key, spec, until="qa", review=None, online=False):
                     raise ValueError("No output")
                 evidence = folder / "evidence.json"
                 aura.save(evidence, dict(stage=stage, spec=digest, files=files))
-                args = SimpleNamespace(task=stage, action="finish", rev=len(history),
+                if assigned:
+                    # A sibling may have committed while this worker was rendering.
+                    base, history = aura.state(key)
+                    planner.check_owner(planner.plan(root, base, history)["tasks"][stage], agent, ticket)
+                args = SimpleNamespace(task=stage, action="finish", rev=len(history), agent=agent, ticket=ticket,
                                        reason="Local preview", evidence=evidence.relative_to(root).as_posix())
                 row, plan = planner.transition(root, base, history, args)
                 row["at"] = aura.now()
@@ -193,7 +206,8 @@ def finish(stage, data, prev, out):
     import creative
     import sound_design
     import voice_edit
-    takes = prev["voice"]/"takes"
+    if stage != "assets":
+        takes = prev["voice"]/"takes"
     if stage == "assets":
         ideas = aura.read(prev["storyboard"]/"board.json")
         layers = [s.get("plate") or creative.layer(s["visual"], data["channel"]) for s in ideas["shots"]]

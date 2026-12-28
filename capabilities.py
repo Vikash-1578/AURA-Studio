@@ -116,6 +116,7 @@ SUITES = {
     "project-handoff": ("test_aura", ("skills/project-handoff/SKILL.md",
                                      "skills/project-handoff/skill.json")),
     "memory": ("test_memory", ("test_aura.py",)),
+    "coordination": ("test_coordination", ("orchestrator.py","aura_mcp.py","examples/eclipse.json")),
     "production-planner": ("test_planner", ("test_aura.py",)),
     "skill-discovery": ("test_skills", ("skills/project-handoff/skill.json",
                                       "skills/project-handoff/SKILL.md")),

@@ -91,6 +91,18 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(state["memory"]["project"]["entries"][0]["note"], "Quiet")
             self.assertEqual((await self.invoke(c, "plan", project_id="film"))["issues"], ["research"])
 
+    async def test_agent_handoff(self):
+        async with self.client(True) as c:
+            await self.invoke(c, "create_project", project_id="film", channel="veriova", brief="Lake")
+            result = await self.invoke(c, "task", project_id="film", task="next",
+                                       action="claim", revision=0, agent="a")
+            await self.invoke(c, "task", project_id="film", task="research", revision=1,
+                              action="handoff", agent="a", target="b", reason="Check notes",
+                              ticket=result["assignment"]["ticket"])
+        async with self.client() as c:
+            task = (await self.invoke(c, "plan", project_id="film"))["tasks"]["research"]
+            self.assertEqual((task["owner"], task["ticket"], task["note"]), ("b", 2, "Check notes"))
+
     async def test_invalid_writes(self):
         async with self.client(True) as c:
             for key, channel in [("../escape", "veriova"), ("film", "unknown")]:

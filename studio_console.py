@@ -12,7 +12,7 @@ import capabilities
 
 ROOT = Path(__file__).resolve().parent
 DEPARTMENTS = {
-    "AI Brain":"orchestrator production-planner", "Memory and continuity":"memory project-handoff",
+    "AI Brain":"orchestrator production-planner coordination", "Memory and continuity":"memory project-handoff",
     "Research":"research topic-research", "Scriptwriting":"script-desk creative-director",
     "Voice Studio":"voice-quality voice-direction", "Audio engineering":"sound-design voice-signal",
     "3D Asset Factory":"asset-designer asset-factory", "Material Library":"asset-designer",

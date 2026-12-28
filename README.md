@@ -1,5 +1,45 @@
 # AURA Studio • v0.1
 
+## Agent coordination
+
+Claude Code, Codex, Gemini or another operator can share **one local project directory**
+through the CLI or MCP. Git copies do not share ignored project state. The planner assigns
+the ten existing production roles. It does not start AI providers, schedule background work
+or authenticate identities. Use unique worker IDs in a trusted workspace.
+
+Try this offline with a new project ID. The example ends at research.
+
+```sh
+python aura.py new team01 veriova "The shadow that misses Earth"
+python aura.py task team01 next claim --agent scout --rev 0
+python aura.py task team01 research handoff --agent scout --ticket 1 --to editor --rev 1 --reason "Inspect source excerpts before writing the ledger"
+python aura.py produce team01 examples/desk/brief.json --until research --agent editor --ticket 2
+python aura.py plan team01
+python aura.py task team01 next claim --agent reviewer --rev 3
+```
+
+- `next claim` chooses the first ready stage. Use a stage name to choose a specific ready task.
+  Read the role, input evidence, deliverable, handoff note and downstream stages in the assignment.
+  A named research finisher cannot claim factcheck under the same ID. Independent review
+  still requires reading the sources and supplying a review file as described in SCRIPT_DESK.md.
+- Each write advances the project revision. Use the latest `--rev` from `plan` for task changes.
+  A ticket stays valid across sibling updates and changes on transfer. If a write conflicts,
+  reload the plan before retrying. Never reuse a superseded ticket.
+- For pipeline work use `produce ID SPEC --until STAGE --agent NAME --ticket N` with
+  the assigned stage. It runs only that stage and checks ownership before saving.
+  Voice and assets can run independently after storyboard. Scenes wait for both.
+  Manual `task ... finish` requires nonempty project-relative evidence and is for manual workflows.
+  Automatic production requires its own evidence manifests.
+- For active tasks use `task ID STAGE ACTION --rev R --agent NAME --ticket N --reason "…"`.
+  Use `handoff --to NEW` to pass progress, `release` to return work to the queue, or
+  `block` to record a blocker. After a stopped worker, use `recover` with the replacement
+  agent name and current ticket. No timeout silently transfers ownership. A transfer cannot
+  kill a process already running. Keep drafts separate and inspect them before reuse.
+- `resume` shows owners and `plan` includes current tickets. MCP exposes the same steps
+  via `aura_plan` and writable `aura_task` (use `target` for the recipient).
+  The standalone workflow remains available for unclaimed tasks. Verify with
+  `python aura.py verify coordination`. No publishing or paid services are enabled.
+
 Open the desktop console with `python aura.py desktop`. Use `python aura.py readiness` to see verification records for 19 departments. Status reflects the linked test suites. Use `python aura.py verify all` to refresh records on this computer.
 
 For per-video click-through rate, average percentage viewed, revenue per thousand views and profit in INR, run `python aura.py economics examples/channel-results.csv`. The example uses fictional data. Replace it with one row per video over the same reporting period. Enter clicks from counted impressions and total watch minutes across views. Include all attributable costs for that period.

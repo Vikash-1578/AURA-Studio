@@ -85,13 +85,16 @@ def build(writable=False):
 
     @server.tool()
     def aura_task(project_id: str, revision: int, task: str,
-                  action: Literal["finish", "block", "unblock", "reopen"],
-                  evidence: str = "", reason: str = "") -> dict[str, Any]:
-        """Finish with project-relative evidence or give a reason for other transitions."""
-        if task not in planner.STEPS:
+                  action: Literal["finish", "block", "unblock", "reopen",
+                                  "claim", "handoff", "release", "recover"],
+                  evidence: str = "", reason: str = "", agent: str = "",
+                  ticket: int | None = None, target: str = "") -> dict[str, Any]:
+        """Claim with agent. Use current revision and assignment ticket for handoff,
+        release, block or finish. Set target for handoff. Recover only after worker stops."""
+        if task not in planner.STEPS and task != "next":
             raise ValueError("Unknown task. Inspect aura_plan first.")
         return call("task", id=project_id, rev=revision, task=task, action=action,
-                    evidence=evidence, reason=reason)
+                    evidence=evidence, reason=reason, agent=agent, ticket=ticket, target=target)
 
     @server.tool()
     def aura_save_memory(project_id: str, scope: Literal["project", "channel", "core",
