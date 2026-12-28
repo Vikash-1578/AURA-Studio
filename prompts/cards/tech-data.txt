@@ -1,0 +1,8 @@
+array | Counting starts at zero | Four to seven values and which box to pick | Long lists
+stack | The last thing in comes out first | Three to five short names | Cases where the first comes out first
+linked | Each item knows only the next | Three to six letters or names | Teaching speed at the same time
+bst | Searching gets faster when things are sorted | Five to seven numbers in a balanced order, and one to find | Numbers already in order; the tree becomes a line
+hash | A name leads straight to its place | Three to five names with value and slot | Claiming the slots are what a real program picks
+paths | The shortest way is not the obvious one | Five to seven points, the lengths between them and the best way | Lengths that do not add up to the total you show
+sorting | Some methods waste time | Two or three methods and how many bars | Saying one is always fastest
+halving | Guess a number by cutting the list in half | Ten to sixteen sorted numbers and one to find | Lists that are not sorted

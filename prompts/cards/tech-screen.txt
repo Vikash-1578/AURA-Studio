@@ -1,0 +1,11 @@
+clickzoom | A tutorial step is a click in the right place | A sharp screenshot and one to three points in fractions | Small screenshots; they blur when enlarged
+cursor | The way across a page matters | A screenshot and two to four stops in order | Stops that lie on top of each other
+keys | A shortcut saves time | Two or three keys and what they do | Shortcuts that differ by system, without saying which
+spot | Only one part of a busy page matters | A screenshot and one or two boxes in fractions | Covering private data; use blur
+blur | A page shows something private | Boxes over every name, address, key and number | Trusting blur alone for a real password; change it too
+laptop | A finished page is shown to the world | One wide screenshot | Phone screenshots
+phone | An app or a mobile page | One tall screenshot and a tap point if needed | Wide screenshots
+callouts | A new screen has three parts to know | A screenshot and two to four points with one-word names | More than four labels
+compare | A change should be seen at a glance | Two screenshots of the same size and place | Two different pages
+loupe | Something small on the page matters | A sharp screenshot and one or two points | Text that is soft in the original
+tilt | A page makes its entrance | One full screenshot | Explaining details

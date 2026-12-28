@@ -1,0 +1,6 @@
+windows | Old computers, or too many messages | Two to four short messages of your own | A real system's logo
+crt | The first computers | A photograph from that time and one or two lines | Modern machines
+pixels | Games and the 1980s | A photograph with a clear outline | Small detail
+wave | A neon title | One word and a photograph with a strong shape | Serious subjects
+glitch | A system failed | A photograph and two or three words | Long scenes; keep it under three seconds
+boot | A machine or a story starts up | Four to six short checks and one word at the end | A real maker's start screen

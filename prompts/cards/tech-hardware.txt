@@ -1,0 +1,8 @@
+parts | What the pieces on a board are | A sharp photograph and two to four boxes in fractions | Naming a part you are not sure of
+inward | From the desk down to the chip | Three photographs, each a closer view, and the point to enter | Pictures that do not follow each other
+core | Why more cores help | A chip photograph and the number of cores | Saying twice the cores means twice the speed
+memory | Why a computer slows down | Total memory and three to five programs with their use | Figures from a different computer than you name
+speeds | Which storage is faster | Two to four kinds with typical speeds and a source | Bars drawn as if they were to scale
+layers | What is inside the case | Three to five layers from top to bottom | Repair steps
+keypress | What happens in the time of one key | The key, a keyboard photograph and three or four steps with times | Exact times without a source
+cable | How fast a line is | Both ends, the speed and its unit | Mixing bits with bytes

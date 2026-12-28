@@ -1,0 +1,6 @@
+guess | The viewer should stop and answer | Code of two to five lines, four choices and the tested answer | Trick questions nobody would write
+bughunt | There is one mistake | Code of three to six lines, the line and the reason | Two mistakes
+countdown | One quick question | A question of six words or fewer and a short answer | Questions with two right answers
+tiers | You sort things from best to worst | Four to seven names with a tier, marked as your opinion | Calling it research
+race | Two ways to do the same job | Both codes, timed on the same machine | Timing once; run it several times
+blank | One word is missing | The code with a gap, the word and why | Gaps that several words fill

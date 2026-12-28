@@ -1,0 +1,10 @@
+chat | How a question is asked changes the answer | A short question and an answer; say if it is an example | Putting invented words under a real AI's name
+nextword | How a language model writes | A sentence start and three or four words with example chances | Calling the figures measured
+network | What a neural network is | Layer sizes and what goes in and comes out | Claiming that is the real size
+tokens | Why AI counts or spells badly | One word or short sentence cut into pieces | Saying every model cuts it this way
+attention | How AI knows what a word refers to | A short sentence, the word in focus and a weight for each word | Presenting the weights as measured
+agents | One person hands work to several helpers | Who is in the middle and three to five jobs | Promising they work without checking
+window | AI forgets the start of a long talk | Six to nine short messages in order | Naming a model's limit without its page
+lookup | AI reads your papers before it answers | The question, the page titles and the one that holds the answer | Saying this ends all mistakes
+arena | Two answers are weighed | One question, two answers and why one is better | Ranking real models from a single answer
+denoise | How AI makes a picture | One photograph with a clear subject | Saying the photograph was made by AI

@@ -1,0 +1,39 @@
+flight | A plane goes from one city to another | Both airports as longitude and latitude, the flight's time and the date | A real flight path unless you have its points; say it is a sketch
+walk | A march, a pilgrimage or an escape on foot | The main stops with their order and one photograph of the walk | Oceans; routes of only two points
+ride | The journey changes from train to car or ship | Every stop and what carried them on each leg | A trip with a single vehicle: use flight or metro
+meet | Two armies, teams or tunnels come together | Two routes with their dates and the meeting place | Routes that never touched
+stops | Each place on a trip deserves a photograph | Two to four places, one freely licensed photograph for each | More than four stops in three seconds
+clock | A speed record or a race against time | Start, end and the time in minutes from a source | Guessing the duration
+globe | The story goes to a country the viewer may not place | The place, its country code and where the turn begins | Showing a street or building: use dive
+dive | From space down to one exact spot | Four or five square satellite pictures of the same centre, widest first | Pictures with different centres; the jump shows
+relief | Mountains or a valley explain what happened | A satellite picture and its height picture with the same bounds | Flat land
+orbit | One peak or crater is the subject | The peak's position, its height picture and its height from a source | Places without real relief
+section | Heights or depths have to be compared inside the ground | The height picture and two or three levels in metres with sources | Levels that sit too close to read
+antique | A voyage from the age of sail | The route points and a satellite picture toned as a chart | Presenting it as a real old map
+treasure | A wreck, a hoard or a lost place | Where the record puts it, and a wooden or stone ground picture | An exact cross when only an area is known
+thennow | Old names became new names | Two or three cities with both names, and the same area as an old chart | Names whose change is still disputed, without saying so
+warroom | A battle plan or a landing | Two or three moves with sides, direction and date | Troop numbers without a source
+newsmap | A news event of the past needs a place and an arrow | A headline of three or four words, a deck line and the towns | Copying a real paper's name or layout
+radar | Ships or planes were followed and then lost | The centre, each contact's position and when it vanished | Calling it a real recording
+radius | How far something could reach | The centre and the true distance in kilometres | Blast or range figures without a source
+grid | A long search over a known area | The area as west, south, east, north, the grid size and where it was found | Claiming the squares are the real search pattern
+lens | One building or field hides in a wide view | Three square pictures of the same point, each sharper | One picture enlarged; it turns to blur
+threads | Places far apart belong to one story | Three to five places with names, and photographs if you have them | Links no source makes
+borders | One country broke into several | The country codes of all parts, the date and five names to label | Borders in dispute, without saying whose line it is
+storm | A cyclone or hurricane moved along a track | Track points with date and category, and the storm's own satellite photograph | Smoothing over missing days
+nightlights | Growth, power cuts or a city at night | Day and night pictures of the same area, and the cities to name | Saying the lights prove wealth by themselves
+depth | A wreck, trench or dive | The place, the photograph waiting at the bottom and two or three depths in metres | Depths without a source
+spread | A disease, fire or revolt moved over land | Each place with its date in order, five to eight of them | Treating the coloured area between places as exact
+fill | Countries joined or changed year by year | Groups of country codes with the year each joined | Showing today's borders as if they were the old ones
+dots | A population or toll should be felt, not read | The figure, what one dot stands for and the country code | More than two countries at once
+swell | A small country is large by some measure | Two or three countries and the square root of the size ratio for each | Leaving out what the size stands for
+trade | A shorter or longer way for goods | Each way as points over the sea, and the true difference in length | Lines that cross land by mistake
+empire | An empire grew and then lost land | Country codes with the years of gain and loss | Hiding that it is drawn on today's borders
+wind | A monsoon or trade wind explains the event | Six to eight positions with direction in degrees and speed | Calling it a forecast or a measurement
+adrift | Wreckage or bottles floated far | Where it began, where pieces were found and the number of days | Calling the line a recorded track
+quake | An earthquake reached towns in turn | Epicentre, magnitude, time and three towns with distance | Exact arrival times without a source
+truesize | A map has fooled everyone about a country's size | The country code and a place near the equator to move it to | Two countries at the same latitude; nothing changes
+daylight | The same moment has two different clocks | The hours in UTC, the time of year and two or three cities with their zones | Forgetting summer time where it applied
+metro | A long journey has clear stops | Five or six stations in order | Real distances; the drawing bends them
+heat | Something happened again and again in some places | Each event's position and size from one dataset | Mixing sources that count differently
+lift | One country is the subject from here on | Its country code and where the name should sit | Several countries in a row; it becomes a habit

@@ -1,0 +1,11 @@
+hero | A product opens the story | A clean cut-out of the product without its logo, and one big word | A photograph with other products in it
+callouts | What each part of a product costs | The cut-out, three parts with their position in fractions, price and source | Prices you guessed
+versus | Two rivals and one figure | A photograph and the same figure for both, with its date | Different years or countries
+closing | A chain shrinks | How many of how many closed, and a sign that is not a logo | A chain that is only moving
+pricewar | Two sellers undercut each other | Three or four falling prices for each | Falls that did not happen at the same time
+menu | Everyday prices went up | Three or four items with old and new price | Items whose size also changed; use shrink
+unbox | A new idea or product arrives | A cut-out and a name of one or two words | Old products the viewer knows
+podium | Who is first, second and third | Three names with one measure and its date | Ties; ranks from different lists
+reasons | Why it failed, or why it worked | Three or four reasons, each with a photograph and whether it holds | Reasons nobody reported
+shrink | The same price buys less | Old and new size, the unit, the price and the source | A product whose recipe changed instead
+owners | One owner sits behind many names | The owner and three to five names with photographs | Old ownership; check that it is still true

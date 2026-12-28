@@ -1,0 +1,6 @@
+commits | Every save can be found again | Four to six short messages with their codes | Messages from a private project
+branches | Try an idea without breaking the work | Names for both branches if the defaults do not fit | Explaining merge conflicts too
+grow | A project got big | Five to seven folders with their file counts | Counts you did not count
+stars | People like a project | The count, the date and the page | Growth you cannot show
+pull | A change is checked before it goes in | The change, lines added and removed, and two or three checks | A real person's name without asking
+squares | Small steps every day | The daily counts, or an example that says so | Presenting a pattern as your own record

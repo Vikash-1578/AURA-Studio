@@ -4,6 +4,8 @@
 const W = 1080, H = 1920;
 const STYLES = {};
 const tl = gsap.timeline({ paused: true });
+// A set may start its entrance just before its scene. In the first scene that is before zero, where a timeline cannot go
+for (const k of ["set", "to", "from", "fromTo"]) { const f = tl[k].bind(tl); tl[k] = (...a) => { const n = a.length - 1; if (typeof a[n] === "number") a[n] = Math.max(0, a[n]); return f(...a); }; }
 const jitter = [], painters = [];
 let ART = {}, BRIEF = {};
 const R = n => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };

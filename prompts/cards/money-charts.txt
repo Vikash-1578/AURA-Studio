@@ -1,0 +1,22 @@
+crash | A price or index falls hard | Five to eight year and value pairs from one source, and the fall in percent | Starting the axis high to make a small fall look large
+climb | A share or price rises | Three to eight pairs from one source | Adding a wiggle between real points
+race | Rivals overtake each other over the years | The same measure for each name in two or more years | Different measures for different companies
+candles | A few nervous days on the market | Daily closes, with high and low when you have them | Weeks of data; eight days is a full frame
+skyline | A count of shops, homes or factories per year | Four to six values of one count | Percentages
+coins | A small price goes up or down | Three to five prices in one currency | Sums in millions; use bills
+bills | A sum changed by a lot | Two to four sums and a freely licensed picture of a note | Comparing two currencies
+waterfall | How a price turns into a small profit | The start sum, each cost with its sign and the rest | Costs that do not add up to the end figure
+donut | One part of the whole surprises | Four or five shares that add up to 100 and which one to pick | More than six slices
+treemap | Who gets the largest piece | Three to five shares with short names | Shares that are nearly equal
+gauge | One figure is dangerously high | The range, the value and what the value measures | Several figures; a range chosen to scare
+odometer | A total so big it should roll | The final number and its unit | Small numbers; use words with a count
+window | Growth, with the product seen through it | Three or more values and a bright picture for the inside | Falling values; use crash
+cross | One rises while the other falls and they trade places | Two lines with the same unit and years | Two different scales on one chart
+icons | So many out of a hundred disappeared | The share lost, rounded, and an icon that fits | Shares below three percent; nothing seems to happen
+receipt | Where a customer's money goes | Four or five costs that add up to the bill | More than six lines; they cannot be read
+ticker | Several shares or prices moved on one day | Three to five names with value and move | Old prices without their date
+slope | Two moments only: before and after | Two to four names with both values | Anything where the years between matter
+bubbles | A few sizes compared without exact reading | Three or four values of one measure | Values that are close to each other
+slicednote | Follow one hundred of something | Shares that add up to 100 and a picture of a note | Shares with decimals
+heartbeat | A market panics for a few days | Three to six daily moves in percent | Calm years
+compound | Savings or debt grow over decades | Monthly sum, yearly rate and years, named as an example | Promising a return; it is arithmetic, not advice

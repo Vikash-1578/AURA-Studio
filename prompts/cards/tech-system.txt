@@ -1,0 +1,12 @@
+request | What happens between an app and a server | Both sides, one request and its answer | Real keys or tokens in the request
+packet | A message passes many hands | Four or five stops in order | Exact routes; they change
+waiter | Somebody asks what an API is | Who orders, who cooks, the order and the dish | Experts; they know this picture
+balance | One server is not enough | Two to four servers | Small sites that never need it
+cache | Why the second visit is faster | Two times, measured or marked as an example | Times without saying where they come from
+queue | Work waits its turn | What the worker does, in one word | Jobs that run at the same time
+join | Two tables share a column | Two small tables of two or three rows and the shared column | Tables wider than three columns
+dns | What happens after typing an address | A harmless address and three or four steps | Your own private address
+deploy | Work goes live | The words for the moment it is online | How to deploy; use stages
+racks | The size of a data centre | A number of machines from a source | A small company's one server
+eventloop | Why code runs in a strange order | The stack, waiting room and queue after each step | A first lesson
+spike | A site breaks because it went viral | The visitors and what the page says when it fails | Attacks on somebody's site

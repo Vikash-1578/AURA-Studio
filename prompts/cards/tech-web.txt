@@ -1,0 +1,8 @@
+boxmodel | Spacing on a page confuses beginners | Padding, border and margin in pixels | Teaching layout at the same time
+flex | Boxes should line up | Three or four settings to walk through | Settings that look the same with three boxes
+grid | A page is planned in columns and rows | The grid size and three to five areas | Areas that overlap
+responsive | One page fits every screen | One wide photograph or page picture | A picture with small text
+regex | A pattern finds what you need | The pattern and three or four lines, some without a match | Patterns you have not run
+json | Data is only names and values | A small value with one list inside | Deep nesting
+sandwich | HTML, CSS and JavaScript each have a job | Two to four layers with three words each | More than one page
+status | What 404 and its relatives mean | Three codes with a plain sentence each | Rare codes

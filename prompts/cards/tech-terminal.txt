@@ -1,0 +1,7 @@
+command | The first commands in a terminal | Two to four commands and their copied answers | Commands that delete or change a system
+install | One command brings in many things | The exact command and two to five package names | Names you have not checked; fakes exist
+logs | One bad line hides among thousands | Ordinary lines, the bad one and when to stop | Real addresses or customer data
+crash | Something failed and the viewer has seen this screen | The real traceback, shortened to its last lines | Blaming a named product
+stages | A job has a fixed order of commands | Three or four steps with the command for each | Steps that need a choice
+agent | An AI helper works through a job by itself | The request and three or four steps it takes | Showing a made-up session as real
+ascii | A striking opening in letters | One photograph with a clear, bright subject | Busy photographs; reading text

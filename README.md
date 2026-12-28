@@ -18,6 +18,8 @@ Reuse also applies to `produce` and `render`. A scene is rebuilt when its conten
 
 Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first. `python aura.py cache` shows the size. Set AURA_CACHE=off for a clean render. The folder can be deleted at any time.
 
+[Pick a style and copy its prompt: all 327, for any AI](prompts/README.md)
+
 [Make paper collage films in forty-two styles without Blender](papercraft/README.md)
 
 [Make black-and-white case-file films in twenty-nine shots](casefile/README.md)

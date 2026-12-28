@@ -1,0 +1,12 @@
+typing | The viewer meets a small program for the first time | Three to seven lines that run | Pasting a whole file
+lines | Each line has its own job | Three to six lines, in the order you will say them | Lines that only make sense together
+spotlight | Working code needs reading, one line at a time | The code, two or three line numbers and a plain sentence for each | Explaining every line
+morph | Shorter code does the same job | Both versions, tested to give the same result | Versions that differ in result
+diff | Two or three lines changed | Rows marked with a space, a minus or a plus | A change that touches the whole file
+fix | A real error has a one-line fix | The code, the failing line, the real error text, the good line and its real output | Typing the error from memory
+split | The viewer should see what the code prints | The code and its copied output | Output longer than five lines
+tree | A project's folders confuse beginners | Up to eight rows with their depth | Listing every file
+oneliner | One dense line has to be taken apart | The line cut into two to four pieces with plain names | Lines that need outside context
+scroll | The answer hides deep in a long file | A long file you may show and the line to stop at | Private or licensed code; keys in the file
+blocks | Indentation decides what belongs to what | Four to eight lines with two or three nested blocks | Flat code
+values | A loop changes its variables | The code and the values after each step, from a real run | More than eight steps
