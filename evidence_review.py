@@ -93,7 +93,8 @@ def quantities(text):
     text = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in text)
     for m in re.finditer(r"[-+]?\d+(?:[.,]\d+)*", text):
         tail = text[m.end():].lstrip()
-        unit = next((u for u,p in UNITS.items() if re.match("(?:"+p+r")(?![\w\u0900-\u097f])",tail)), "")
+        # Hindi danda and double danda terminate a unit just like a full stop.
+        unit = next((u for u,p in UNITS.items() if re.match("(?:"+p+r")(?![\w\u0900-\u0963\u0966-\u097f])",tail)), "")
         yield m.group(), unit
 
 

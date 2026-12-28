@@ -6,6 +6,7 @@ import re
 import aura
 import fieldwork
 import evidence_review as audit
+import screenwriting
 
 
 def fingerprint(claim):
@@ -13,12 +14,16 @@ def fingerprint(claim):
         [c["url"], c["support"], c["evidence"]["document"]] for c in claim["citations"]]]
     if "provenance" in claim:
         content.append(claim["provenance"])
+    if "cut_digest" in claim:
+        content.append(claim["cut_digest"])
     return sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()
 
 
 def collect(data, base, online, folder):
     claims = data["claims"]
     strict = "researcher" in data
+    if "screenplay" in data and not strict:
+        raise ValueError("A custom screenplay needs independent review")
     if strict:
         audit.validate(data)
     if not isinstance(claims, list) or not 1 <= len(claims) <= 30:
@@ -40,6 +45,7 @@ def collect(data, base, online, folder):
             c["media"] = match
         template[key] = dict(verdict="pending", reason="")
         c.pop("provenance", None)
+        c.pop("cut_digest", None)
         if strict:
             keys = [r["source"] for r in c["citations"]]
             c["provenance"] = [data["researcher"], [[k, data["publishers"][k]] for k in keys]]
@@ -49,8 +55,14 @@ def collect(data, base, online, folder):
             ref.update(text=c["fact"], url=data["sources"].get(ref["source"]))
             rows.append(ref)
     fieldwork.evidence(dict(data, beats=rows), base, online)
+    if "screenplay" in data:
+        screenwriting.author(data)
+        for c in claims:
+            c["cut_digest"] = screenwriting.digest(data)
     for c in claims:
         template[c["id"]]["binding"] = fingerprint(c)
+        if "screenplay" in data:
+            template[c["id"]]["lines"] = [line["text"] for line in data["screenplay"] if c["id"] in line["claims"]]
     aura.save(folder/"review-template.json", dict(reviewer="", claims=template))
 
 
@@ -75,6 +87,9 @@ def check(data, review, out):
     for c in data["claims"]:
         row = decisions[c["id"]]
         reasons = audit.problems(data, c, row)
+        if "screenplay" in data and (c.get("cut_digest") != screenwriting.digest(data)
+                or row.get("lines") != [line["text"] for line in data["screenplay"] if c["id"] in line["claims"]]):
+            reasons.append("reviewed narration changed")
         if row.get("binding") != fingerprint(c):
             reasons.append("stale review")
         if row.get("verdict") != "supported":
@@ -98,15 +113,21 @@ def write(data, review):
         return data["beats"]
     if "researcher" in data:
         check(data, review, None)
+        if "screenplay" in data:
+            return screenwriting.author(data)
+        if not any("scene" in c for c in data["claims"]):
+            draft = screenwriting.draft(data)
+            if draft:
+                return draft
     result = []
     for i, c in enumerate(data["claims"]):
         decision = review["claims"][c["id"]]
         if decision["verdict"] != "supported" or decision["binding"] != fingerprint(c):
             raise ValueError("Unchecked claim")
         fact = c["fact"].strip().rstrip("।.")
-        if not i:
-            intro = "" if c.get("direct_question") else "क्या आपने कभी सोचा है, "
-            text, mode, gap = intro + fact + "?", "curious", 520
+        if not i and len(data["claims"])>1:
+            text = fact.rstrip("?")+"?" if c.get("direct_question") else screenwriting.hooks(fact)[0]
+            mode, gap = "curious", 520
         elif i == len(data["claims"])-1:
             text, mode, gap = fact + "।", "reveal", 420
         elif c.get("turn"):
@@ -122,6 +143,7 @@ def write(data, review):
 
 def save_script(out, beats, board, voice, profile, engine):
     from direction import MODES
+    screenwriting.direct(beats, board, voice)
     lines = ["# "+board["channel"]+" / "+engine, ""]
     for beat, shot, cue in zip(beats, board["shots"], voice, strict=True):
         style, tempo, gain = MODES[cue["delivery"]]
@@ -141,13 +163,21 @@ def save_script(out, beats, board, voice, profile, engine):
             shot["captions"] = groups
             shot["pause_ms"] = cue["pause_ms"]
         beat.update(delivery=cue["delivery"], pause_ms=cue["pause_ms"],
-                    picture={k:shot[k] for k in ("visual","medium","title","action","camera","asset","look")},
-                    performance=dict(engine=engine, style=style, tempo=tempo, gain_db=gain,
+                    picture={k:shot[k] for k in ("visual","medium","title","action","camera","asset","look","view")},
+                    performance=dict(engine=engine, style=style, tempo=tempo, gain_db=gain, pause_ms=cue["pause_ms"],
                                      profile=profile, spoken=cue["text"]))
-        lines.extend([f'## {shot["id"]} · {beat["text"]}',
-                      f'- {shot["look"]} / {shot["medium"]} / {shot["title"]} / {shot["camera"]} — {shot["action"]}',
-                      f'- {style} · {tempo}× · {gain:+} dB · {cue["pause_ms"]} ms',
+        fx = beat["sound"]
+        sound = ("Dialogue only" if fx["kind"]=="none" else
+                 f'{fx["kind"]} · {fx["anchor"]} · {fx["duration"]} s · {fx["db"]} dB · pan {fx["pan"]}')
+        lines.extend([f'## {shot["id"]} · {beat["role"]} · {beat["text"]}',
+                      f'- **Purpose** · {beat["purpose"]}',
+                      f'- **Visual** · {shot["medium"]} · {shot["action"]}',
+                      f'- **Camera** · {shot["view"]} · {shot["camera"]}',
+                      f'- **Voice** · {style} · {tempo}× · {gain:+} dB · {cue["pause_ms"]} ms',
+                      f'- **Sound** · {sound}',
                       "- " + " · ".join(beat.get("citations", [beat["source"]])), ""])
+    screenwriting.summary(out, beats, board)
+    lines.extend(["## Editorial checks", *board["script_review"]])
     aura.save(out/"script.json", beats)
     aura.save(out/"board.json", board)
     aura.save(out/"voice.json", voice)

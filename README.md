@@ -1,5 +1,11 @@
 # AURA Studio • v0.1
 
+## Line direction and writing
+
+Run `produce` through `--until script` after fact checking. See the [writing workflow](SCRIPT_DESK.md#line-direction)
+for automatic Hindi drafts, reviewed cuts, sound timing and visual requests.
+Run `python aura.py verify screenwriting` for local checks.
+
 For new factual work follow [Independent research](SCRIPT_DESK.md#independent-research).
 Use `topic` to find leads, `investigate` to compare passages, and `new ... --independent`
 to require a separate source review before scriptwriting. The Mercury example stops before writing.

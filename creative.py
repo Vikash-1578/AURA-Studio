@@ -81,6 +81,11 @@ def direct(board, beats):
     changes, flags = [], []
     for i, (shot, beat) in enumerate(zip(shots, beats, strict=True)):
         sid = shot["id"]
+        if beat.get("shot_request"):
+            shot.update(visual="pending",medium="asset request",asset=None,title=sid,
+                        action=beat["action"],camera=beat["camera"],selection="awaiting asset")
+            previous = None
+            continue
         locked = "visual" in beat
         automatic = not locked and "media" not in beat and asset_factory.recognizes(shot["text"])
         if "scene" in beat or automatic:

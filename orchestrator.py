@@ -208,6 +208,12 @@ def execute(stage, data, prev, out):
         import scene_cache
         direction.render(data["engine"], prev["storyboard"]/"voice.json", out/"takes",
                          profile=voice_profile(data), cache=scene_cache.default())
+        if "screenplay" in data or "hook_options" in beats[0]:
+            import screenwriting
+            lines = [v["text"].strip() for v in aura.read(prev["storyboard"]/"voice.json")]
+            timed, _, score = director.plan(data["channel"],lines,out/"takes")
+            screenwriting.score(aura.read(prev["storyboard"]/"board.json"),timed,score)
+            aura.save(out/"sound-preview.json",score)
     else:
         finish(stage, data, prev, out)
 
@@ -223,6 +229,9 @@ def finish(stage, data, prev, out):
         takes = prev["voice"]/"takes"
     if stage == "assets":
         ideas = aura.read(prev["storyboard"]/"board.json")
+        pending = [s["id"] for s in ideas["shots"] if s["visual"]=="pending"]
+        if pending:
+            raise ValueError("Supply approved visuals for " + ", ".join(pending))
         layers = [s.get("plate") or creative.layer(s["visual"], data["channel"]) for s in ideas["shots"]]
         origin = [b["media"] for b in data["beats"] if "media" in b] or "AURA procedural illustrations"
         if any(layer["kind"]=="documentary" for layer in layers):
@@ -249,6 +258,12 @@ def finish(stage, data, prev, out):
         if any(layer["kind"]=="bench" for layer in layers):
             import workbench
             workbench.sound(spec,score)
+        # Specialized scorers index one default cue per shot. Apply the writer's
+        # sparse score only afterwards, so a deliberate silent beat stays silent.
+        if "screenplay" in data or "hook_options" in data["beats"][0] or not any(
+                layer["kind"] in ("documentary","bench") for layer in layers):
+            import screenwriting
+            screenwriting.score(ideas,board,score)
         aura.save(out/"timeline.json", spec)
         aura.save(out/"visual-review.json", creative.inspect(spec,out))
         aura.save(out/"sound.json", score)

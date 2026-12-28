@@ -1,5 +1,20 @@
 # AURA production desk
 
+## Line direction
+
+After independent review, run `python aura.py produce ID BRIEF --until script`.
+For shared projects claim the stage first and add `--agent NAME --ticket N`.
+
+- **Automatic Hindi draft.** A reviewed claims brief with a researcher and no custom screenplay or 3D scene uses a rule-based writer. It suggests openings, keeps the answers, assigns roles and produces shot requests when media is missing. One specialized pattern compares a longer solar day to an orbital year for the same named planet. Other subjects use a general question and explanation structure. Inspect the generated wording before recording. A claim verdict is not an approval of later creative wording.
+- **Directed cut.** See `examples/mercury-film.json`. A host AI or editor can provide a `screenplay` array for more natural dialogue. Use a fresh project, run the same independent review workflow and review each line in context, including references to earlier shots, numeric wording and spoken replacements. Keep generated `lines` in the review template intact. The wording, direction and pronunciation table are bound to the review. Start a fresh revision when they change. Number checks cover numeric tokens, not all written-out numbers or inferences.
+- **Output.** Read `script.md` and `script.json` for the directed lines, citations and claim IDs. Check `writing-review.json` for approximate duration, repeated actions, long phrases, missing art and any opening alternatives. `board.json` and `voice.json` feed the existing production stages. Keep sections within the 60-second audio limit and check measured duration after recording.
+
+Each custom line needs a role, claim IDs, text and visual action. Use hook, setup, explain, turn, reveal or payoff. Multiple lines can cite the same claim. The writer supplies defaults for framing, camera (push, pull, drift or hold), delivery (curious, neutral, suspense or reveal), pause and sound. Framing and action guide the artist. The camera move controls the existing compositor. Explicit visual presets or cleared media are needed to render requested shots. Supply the media on the linked claim, or use a line-specific visual preset. A shot without an asset may be recorded but stops before rendering.
+
+Use a sound object with kind `none` for dialogue only. Other kinds are sweep, riser, impact, paper, ratchet and fan. Specify an anchor (scene start, speech onset or tail, written as `scene`, `speech`, `tail`), duration in seconds, db and optional pan from -1 to 1. Effects are bounded by their shot. A scripted mix replaces automatic effects. Legacy specialized documentary and product cues remain available.
+
+To audition a directed or automatic draft before sourcing art, continue through `--until voice` and locate the returned voice folder. Run `python aura.py sound-design VOICE_FOLDER/sound-preview.json VOICE_FOLDER/takes NEW_MIX_FOLDER`. Inspect the dialogue, effects and master WAVs separately. Delivery gain and tempo apply during voice production. The mixer places sound against recorded timing without applying the voice direction twice.
+
 ## Independent research
 
 1. Draft questions and possible alternative explanations. Use `python aura.py topic "Mercury orbital period" .aura-local/leads --online` for optional discovery. Treat leads as unverified. Read original publications, look for corrections and identify common provenance, including syndicated copies.

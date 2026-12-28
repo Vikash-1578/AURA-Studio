@@ -1,0 +1,139 @@
+{
+  "brief": "Mercury's year and solar day",
+  "researcher": "source-desk",
+  "channel": "veriova",
+  "engine": "kokoro",
+  "sources": {
+    "nasa": "https://science.nasa.gov/mercury/facts/",
+    "esa": "https://www.esa.int/de/articles/about-us/directorates/science/bepicolombo/meet-mercury"
+  },
+  "publishers": {
+    "nasa": "NASA",
+    "esa": "European Space Agency"
+  },
+  "questions": [
+    {
+      "query": "88 Earth days Sun",
+      "challenge": "rotation axis solar day"
+    },
+    {
+      "query": "176 solar day",
+      "challenge": "orbital period year"
+    }
+  ],
+  "claims": [
+    {
+      "id": "year",
+      "fact": "बुध ग्रह सूर्य का एक चक्कर लगभग ८८ दिन में पूरा करता है",
+      "citations": [
+        {
+          "source": "nasa",
+          "support": "around the Sun every 88 Earth days"
+        },
+        {
+          "source": "esa",
+          "support": "88 Earth days to orbit the Sun"
+        }
+      ]
+    },
+    {
+      "id": "solar-day",
+      "fact": "बुध पर एक सौर दिन पृथ्वी के लगभग 176 दिन के बराबर है",
+      "citations": [
+        {
+          "source": "nasa",
+          "support": "one full day-night cycle) equals 176 Earth days"
+        },
+        {
+          "source": "esa",
+          "support": "176 days for the Sun to return"
+        }
+      ]
+    }
+  ],
+  "pronunciations": {
+    "88": "अट्ठासी",
+    "176": "एक सौ छिहत्तर"
+  },
+  "screenplay": [
+    {
+      "role": "hook",
+      "claims": [
+        "year",
+        "solar-day"
+      ],
+      "text": "बुध पर पहले क्या खत्म होगा, एक दिन या एक साल?",
+      "action": "बुध के क्षितिज पर सूरज को एक चट्टान के ठीक ऊपर दिखाओ। उसी पल से दोनों घड़ियाँ शुरू हों।",
+      "framing": "Horizon close-up",
+      "camera": "push",
+      "sound": {
+        "kind": "sweep",
+        "duration": 0.46,
+        "db": -26
+      },
+      "pause_ms": 650
+    },
+    {
+      "role": "setup",
+      "claims": [
+        "year"
+      ],
+      "text": "बुध को सूरज का एक चक्कर लगाने में पृथ्वी के करीब 88 दिन लगते हैं।",
+      "action": "ऊपर से कक्षा दिखाओ। बुध एक चक्कर लगाकर शुरुआती बिंदु पर लौटे और रास्ते की पतली लकीर बची रहे।",
+      "framing": "Top-down orbit",
+      "camera": "pull",
+      "sound": {
+        "kind": "none"
+      }
+    },
+    {
+      "role": "turn",
+      "claims": [
+        "year",
+        "solar-day"
+      ],
+      "text": "एक साल बीत गया। अब उसी चट्टान से सूरज को फिर उसी जगह देखने तक इंतज़ार कीजिए।",
+      "action": "उसी चट्टान पर लौटो। कैमरा स्थिर रखो और पहली रोशनी की जगह को खाली रहने दो।",
+      "framing": "Matching horizon",
+      "sound": {
+        "kind": "riser",
+        "anchor": "tail",
+        "duration": 1.1,
+        "db": -29
+      },
+      "pause_ms": 460
+    },
+    {
+      "role": "reveal",
+      "claims": [
+        "solar-day"
+      ],
+      "text": "इस पूरे सौर दिन में लगते हैं पृथ्वी के करीब 176 दिन।",
+      "action": "सूरज को उसी निशान पर वापस लाओ। चट्टान की छाया पहले शॉट की छाया से मिले।",
+      "camera": "hold",
+      "framing": "Locked horizon",
+      "sound": {
+        "kind": "impact",
+        "anchor": "tail",
+        "duration": 0.55,
+        "db": -23
+      },
+      "pause_ms": 420
+    },
+    {
+      "role": "payoff",
+      "claims": [
+        "year",
+        "solar-day"
+      ],
+      "text": "तो जवाब है, साल। बुध पर एक दिन पूरा होने तक वहाँ लगभग दो साल बीत जाते हैं।",
+      "action": "एक सौर दिन की प्रगति के साथ कक्षा के दो चक्कर दिखाओ। आखिरी फ्रेम फिर उसी चट्टान पर रुके।",
+      "framing": "Orbit to horizon",
+      "camera": "pull",
+      "sound": {
+        "kind": "none"
+      },
+      "pause_ms": 700
+    }
+  ]
+}
