@@ -26,6 +26,8 @@ Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first.
 
 [Make business and money films in ninety-seven shots](money/README.md)
 
+[Make coding, AI and computer films in a hundred and twenty shots](tech/README.md)
+
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 
 [Compose full 3D scenes from script lines](SCENES.md)

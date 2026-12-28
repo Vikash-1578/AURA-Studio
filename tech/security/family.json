@@ -1,0 +1,11 @@
+{"title": "Staying safe", "sourced": ["crack", "leak"], "tested": [],
+"styles": {
+"phish": ["The signs in a fake email", "photo from address subject text button items"],
+"crack": ["How long a password lasts", "photo items", "tick*20"],
+"cipher": ["A message locked and unlocked", "photo text", "tick*8"],
+"middle": ["Someone in between", "photo items", "thunder"],
+"spread": ["A virus jumping between machines", "photo", "tick*12"],
+"firewall": ["Good in, bad out", "photo items"],
+"leak": ["Records pouring out", "photo rows", "rip"],
+"twostep": ["A password and a code", "photo", "tick*8"]
+}}

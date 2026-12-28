@@ -20,6 +20,8 @@ def lesson_files(name):
 
 
 SUITES = {
+    "tech": ("test_tech", ("tech/__init__.py","tech/kit.js","money/__init__.py","money/kit.js","papercraft/__init__.py","papercraft/engine.js","papercraft/stock.py","papercraft/sound.py") + tuple(
+        "tech/"+f+"/"+n for f in ("code", "terminal", "screen", "ai", "system", "tools", "data", "security", "hardware", "git", "quiz", "retro", "web", "title") for n in ("shots.js","page.html","family.json","examples/demo.json"))),
     "money": ("test_money", ("money/__init__.py","money/kit.js","mapfilm/__init__.py","papercraft/__init__.py","papercraft/engine.js","papercraft/stock.py","papercraft/sound.py") + tuple(
         "money/"+f+"/"+n for f in ("charts","papers","cinema","cartoon","brands","flow","sketch") for n in ("shots.js","page.html","family.json","examples/demo.json"))),
     "mapfilm": ("test_mapfilm", ("mapfilm/__init__.py","mapfilm/core.js","mapfilm/relief.js","mapfilm/travel.js","mapfilm/places.js","mapfilm/world.js","mapfilm/examples/nine.json","mapfilm/page.html",

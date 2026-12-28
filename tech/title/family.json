@@ -1,0 +1,13 @@
+{"title": "Openings and big words", "sourced": ["numbers"], "tested": [],
+"styles": {
+"hook": ["Three words that land", "photo rows", "slap*3"],
+"scramble": ["Letters settling into words", "photo name", "tick*16"],
+"flap": ["A station board turning over", "photo rows", "tick*20"],
+"strike": ["The wrong word crossed out", "photo wrong name", "slap*2"],
+"behind": ["A word behind the person", "photo person name", "whoosh"],
+"notify": ["Messages piling up", "photo items"],
+"numbers": ["One number counting", "photo count name", "tick*14"],
+"search": ["Typed into a search box", "photo name", "tick*14"],
+"warning": ["Tape and a warning sign", "photo name", "thunder"],
+"next": ["What comes next", "photo print name", "whoosh"]
+}}

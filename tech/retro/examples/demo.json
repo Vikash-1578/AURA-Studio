@@ -1,0 +1,211 @@
+{
+ "look": "tech-retro",
+ "step": 30,
+ "credits": {
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "board.jpg": {
+   "title": "Computer Motherboard Closeup",
+   "author": "Lenharth Systems",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "man.jpg": {
+   "title": "Elegant man with a laptop (Unsplash)",
+   "author": "Olu Eletu flenjoore",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elegant_man_with_a_laptop_(Unsplash).jpg"
+  },
+  "eniac.jpg": {
+   "title": "ENIAC-changing a tube",
+   "author": "M. Weik",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:ENIAC-changing_a_tube.jpg"
+  },
+  "amiga.jpg": {
+   "title": "Amiga A500+ motherboard and chips closeup (35178333722)",
+   "author": "Werner Ziegelwanger",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Amiga_A500%2B_motherboard_and_chips_closeup_(35178333722).jpg"
+  },
+  "robot.jpg": {
+   "title": "Curiosity - Robot Geologist and Chemist in One!",
+   "author": "NASA/JPL-Caltech",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg"
+  }
+ },
+ "pictures": {
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "board": {
+   "make": "photo",
+   "file": "board.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "man": {
+   "make": "photo",
+   "file": "man.jpg",
+   "tone": "colour"
+  },
+  "eniac": {
+   "make": "photo",
+   "file": "eniac.jpg",
+   "tone": "colour",
+   "crop": [
+    0,
+    0,
+    1,
+    0.93
+   ]
+  },
+  "amiga": {
+   "make": "photo",
+   "file": "amiga.jpg",
+   "tone": "colour"
+  },
+  "robot": {
+   "make": "photo",
+   "file": "robot.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "windows",
+   "start": 0,
+   "end": 3.2,
+   "tag": "01  GREY WINDOWS",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "robot",
+   "file": "rover.bmp",
+   "title": "",
+   "items": [
+    {
+     "name": "Message",
+     "text": "You have 1 new idea"
+    },
+    {
+     "name": "Error",
+     "text": "Something went wrong",
+     "bad": true
+    }
+   ]
+  },
+  {
+   "style": "crt",
+   "start": 3.2,
+   "end": 6.6,
+   "tag": "02  GLASS SCREEN",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "amiga",
+   "print": "eniac",
+   "title": "",
+   "rows": [
+    "ONE BAD TUBE",
+    "AND IT STOPS"
+   ]
+  },
+  {
+   "style": "pixels",
+   "start": 6.6,
+   "end": 9.6,
+   "tag": "03  CHUNKY PIXELS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "robot",
+   "print": "robot",
+   "photoX": 0.55,
+   "score": 9500
+  },
+  {
+   "style": "wave",
+   "start": 9.6,
+   "end": 12.6,
+   "tag": "04  NEON SUN",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "print": "robot",
+   "photoX": 0.6,
+   "name": "RETRO"
+  },
+  {
+   "style": "glitch",
+   "start": 12.6,
+   "end": 15.4,
+   "tag": "05  GLITCH",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "man",
+   "print": "man",
+   "name": "SYSTEM FAILED"
+  },
+  {
+   "style": "boot",
+   "start": 15.4,
+   "end": 19.0,
+   "tag": "06  STARTING UP",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "board",
+   "print": "phone",
+   "name": "READY",
+   "rows": [
+    [
+     "MEMORY TEST",
+     "OK"
+    ],
+    [
+     "KEYBOARD",
+     "OK"
+    ],
+    [
+     "DISK",
+     "OK"
+    ],
+    [
+     "NETWORK",
+     "WAIT"
+    ],
+    [
+     "NETWORK",
+     "OK"
+    ],
+    "STARTING..."
+   ]
+  }
+ ]
+}

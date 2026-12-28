@@ -1,0 +1,284 @@
+{
+ "look": "tech-web",
+ "step": 30,
+ "credits": {
+  "code.jpg": {
+   "title": "Lines of code (Unsplash)",
+   "author": "Artem Sapegin sapegin",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lines_of_code_(Unsplash).jpg"
+  },
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "monitor.jpg": {
+   "title": "Code on computer monitor (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  }
+ },
+ "pictures": {
+  "code": {
+   "make": "photo",
+   "file": "code.jpg",
+   "tone": "colour"
+  },
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "monitor": {
+   "make": "photo",
+   "file": "monitor.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "boxmodel",
+   "start": 0,
+   "end": 3.2,
+   "tag": "01  BOX MODEL",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "code",
+   "title": "EVERY BOX HAS FOUR",
+   "box": {
+    "padding": 90,
+    "border": 60,
+    "margin": 90
+   }
+  },
+  {
+   "style": "flex",
+   "start": 3.2,
+   "end": 7.2,
+   "tag": "02  LINING UP",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "MOVE THE BOXES",
+   "rows": [
+    "flex-start",
+    "center",
+    "space-between",
+    "space-evenly"
+   ]
+  },
+  {
+   "style": "grid",
+   "start": 7.2,
+   "end": 10.4,
+   "tag": "03  GRID",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "",
+   "size": [
+    4,
+    4
+   ],
+   "items": [
+    {
+     "name": "HEADER",
+     "at4": [
+      0,
+      0,
+      4,
+      1
+     ]
+    },
+    {
+     "name": "MENU",
+     "at4": [
+      0,
+      1,
+      1,
+      2
+     ]
+    },
+    {
+     "name": "PAGE",
+     "at4": [
+      1,
+      1,
+      3,
+      2
+     ]
+    },
+    {
+     "name": "FOOTER",
+     "at4": [
+      0,
+      3,
+      4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "style": "responsive",
+   "start": 10.4,
+   "end": 13.8,
+   "tag": "04  THREE SCREENS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "print": "phone",
+   "title": "ONE PAGE"
+  },
+  {
+   "style": "regex",
+   "start": 13.8,
+   "end": 17.2,
+   "tag": "05  PATTERN",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "monitor",
+   "title": "",
+   "pattern": "[0-9]{4}",
+   "rows": [
+    "Born in 2003",
+    "Call 98 times",
+    "From 1999 to 2024",
+    "No numbers here"
+   ]
+  },
+  {
+   "style": "json",
+   "start": 17.2,
+   "end": 20.6,
+   "tag": "06  JSON",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "",
+   "value": {
+    "name": "Asha",
+    "age": 19,
+    "city": "Jaipur",
+    "skills": [
+     "Python",
+     "SQL"
+    ]
+   }
+  },
+  {
+   "style": "sandwich",
+   "start": 20.6,
+   "end": 24.0,
+   "tag": "07  PAGE LAYERS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "title": "",
+   "items": [
+    {
+     "name": "HTML",
+     "text": "the bones"
+    },
+    {
+     "name": "CSS",
+     "text": "the clothes"
+    },
+    {
+     "name": "JS",
+     "text": "the muscles"
+    }
+   ]
+  },
+  {
+   "style": "status",
+   "start": 24.0,
+   "end": 27.8,
+   "tag": "08  STATUS CODES",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "",
+   "items": [
+    {
+     "name": "OK",
+     "code": 200,
+     "text": "Here is your page"
+    },
+    {
+     "name": "NOT FOUND",
+     "code": 404,
+     "text": "No page at this address"
+    },
+    {
+     "name": "SERVER ERROR",
+     "code": 500,
+     "text": "The fault is on their side"
+    }
+   ]
+  }
+ ]
+}

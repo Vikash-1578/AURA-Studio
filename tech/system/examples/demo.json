@@ -1,0 +1,477 @@
+{
+ "look": "tech-system",
+ "step": 30,
+ "credits": {
+  "monitor.jpg": {
+   "title": "Code on computer monitor (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "server.jpg": {
+   "title": "Technician with laptop working on server rack at NERSC",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+  },
+  "rack.jpg": {
+   "title": "Rear of rack at NERSC data center - closeup",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg"
+  },
+  "ssd.jpg": {
+   "title": "MKNSSDHL1TB-D8",
+   "author": "User5515",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:MKNSSDHL1TB-D8.jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  }
+ },
+ "pictures": {
+  "monitor": {
+   "make": "photo",
+   "file": "monitor.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "server": {
+   "make": "photo",
+   "file": "server.jpg",
+   "tone": "colour"
+  },
+  "rack": {
+   "make": "photo",
+   "file": "rack.jpg",
+   "tone": "colour"
+  },
+  "ssd": {
+   "make": "photo",
+   "file": "ssd.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "request",
+   "start": 0,
+   "end": 3.4,
+   "tag": "01  ASK AND ANSWER",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "ONE REQUEST",
+   "items": [
+    {
+     "name": "YOUR APP",
+     "sign": "phone"
+    },
+    {
+     "name": "SERVER",
+     "sign": "server"
+    }
+   ],
+   "ask": [
+    "GET /weather?city=Jaipur"
+   ],
+   "answer": [
+    "{ \"city\": \"Jaipur\",",
+    "  \"temp\": 24 }"
+   ],
+   "status": "200 OK"
+  },
+  {
+   "style": "packet",
+   "start": 3.4,
+   "end": 7.0,
+   "tag": "02  PACKET JOURNEY",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "",
+   "items": [
+    {
+     "name": "YOUR PHONE",
+     "sign": "phone"
+    },
+    {
+     "name": "WI-FI BOX",
+     "sign": "server"
+    },
+    {
+     "name": "INTERNET COMPANY",
+     "sign": "cloud"
+    },
+    {
+     "name": "DATA CENTRE",
+     "sign": "server"
+    },
+    {
+     "name": "THE VIDEO",
+     "sign": "data"
+    }
+   ],
+   "load": "01"
+  },
+  {
+   "style": "waiter",
+   "start": 7.0,
+   "end": 10.6,
+   "tag": "03  API IS A WAITER",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "WHAT IS AN API?",
+   "items": [
+    {
+     "name": "YOU",
+     "sign": "user"
+    },
+    {
+     "name": "KITCHEN",
+     "sign": "data"
+    }
+   ],
+   "ask": "THE ORDER",
+   "back2": "THE FOOD"
+  },
+  {
+   "style": "balance",
+   "start": 10.6,
+   "end": 14.0,
+   "tag": "04  SHARING WORK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "rack",
+   "title": "",
+   "items": [
+    {
+     "name": "ONE"
+    },
+    {
+     "name": "TWO",
+     "down": true
+    },
+    {
+     "name": "THREE"
+    },
+    {
+     "name": "FOUR"
+    }
+   ]
+  },
+  {
+   "style": "cache",
+   "start": 14.0,
+   "end": 17.6,
+   "tag": "05  FAST SECOND TIME",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "ssd",
+   "title": "WHY IT GETS FASTER",
+   "items": [
+    {
+     "name": "YOU",
+     "sign": "user"
+    },
+    {
+     "name": "CACHE",
+     "sign": "file"
+    },
+    {
+     "name": "DATABASE",
+     "sign": "data"
+    }
+   ],
+   "values": [
+    "900 ms",
+    "20 ms"
+   ],
+   "source": "Example figures"
+  },
+  {
+   "style": "queue",
+   "start": 17.6,
+   "end": 20.4,
+   "tag": "06  QUEUE",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "server",
+   "title": "FIRST COME, FIRST SERVED",
+   "worker": "WORKER"
+  },
+  {
+   "style": "join",
+   "start": 20.4,
+   "end": 23.8,
+   "tag": "07  TWO TABLES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "",
+   "on": "id",
+   "tables": [
+    {
+     "name": "STUDENTS",
+     "cols": [
+      "id",
+      "name"
+     ],
+     "rows": [
+      [
+       1,
+       "Asha"
+      ],
+      [
+       2,
+       "Ravi"
+      ],
+      [
+       3,
+       "Meena"
+      ]
+     ]
+    },
+    {
+     "name": "MARKS",
+     "cols": [
+      "id",
+      "marks"
+     ],
+     "rows": [
+      [
+       1,
+       91
+      ],
+      [
+       3,
+       78
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "style": "dns",
+   "start": 23.8,
+   "end": 27.4,
+   "tag": "08  PRESS ENTER",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "title": "",
+   "address": "wikipedia.org",
+   "items": [
+    {
+     "name": "Do I know this name?",
+     "text": "your computer"
+    },
+    {
+     "name": "Ask the phone book",
+     "text": "DNS server"
+    },
+    {
+     "name": "Here is its number",
+     "text": "an IP address"
+    },
+    {
+     "name": "Page found",
+     "text": "web server"
+    }
+   ]
+  },
+  {
+   "style": "deploy",
+   "start": 27.4,
+   "end": 30.6,
+   "tag": "09  GOING LIVE",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "title": "",
+   "live": "LIVE FOR EVERYONE"
+  },
+  {
+   "style": "racks",
+   "start": 30.6,
+   "end": 33.4,
+   "tag": "10  SERVER ROOM",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "rack",
+   "title": "",
+   "many": 1600,
+   "unit": "SERVERS SWITCHED ON",
+   "source": "Example figure"
+  },
+  {
+   "style": "eventloop",
+   "start": 33.4,
+   "end": 37.4,
+   "tag": "11  EVENT LOOP",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "monitor",
+   "title": "WHY IS 'TWO' LAST?",
+   "rows": [
+    {
+     "stack": [
+      "log one"
+     ],
+     "wait": [],
+     "queue": [],
+     "out": []
+    },
+    {
+     "stack": [
+      "setTimeout"
+     ],
+     "wait": [],
+     "queue": [],
+     "out": [
+      "one"
+     ]
+    },
+    {
+     "stack": [],
+     "wait": [
+      "two"
+     ],
+     "queue": [],
+     "out": [
+      "one"
+     ]
+    },
+    {
+     "stack": [
+      "log three"
+     ],
+     "wait": [
+      "two"
+     ],
+     "queue": [],
+     "out": [
+      "one"
+     ]
+    },
+    {
+     "stack": [],
+     "wait": [],
+     "queue": [
+      "two"
+     ],
+     "out": [
+      "one three"
+     ]
+    },
+    {
+     "stack": [
+      "two"
+     ],
+     "wait": [],
+     "queue": [],
+     "out": [
+      "one three"
+     ]
+    },
+    {
+     "stack": [],
+     "wait": [],
+     "queue": [],
+     "out": [
+      "one three two"
+     ]
+    }
+   ]
+  },
+  {
+   "style": "spike",
+   "start": 37.4,
+   "end": 40.6,
+   "tag": "12  TOO MANY PEOPLE",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "server",
+   "title": "IT WENT VIRAL",
+   "top": 10000,
+   "source": "Example figures"
+  }
+ ]
+}

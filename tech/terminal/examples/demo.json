@@ -1,0 +1,272 @@
+{
+ "look": "tech-terminal",
+ "step": 30,
+ "credits": {
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "monitor.jpg": {
+   "title": "Code on computer monitor (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "server.jpg": {
+   "title": "Technician with laptop working on server rack at NERSC",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+  },
+  "rack.jpg": {
+   "title": "Rear of rack at NERSC data center - closeup",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg"
+  },
+  "robot.jpg": {
+   "title": "Curiosity - Robot Geologist and Chemist in One!",
+   "author": "NASA/JPL-Caltech",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg"
+  }
+ },
+ "pictures": {
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "monitor": {
+   "make": "photo",
+   "file": "monitor.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "server": {
+   "make": "photo",
+   "file": "server.jpg",
+   "tone": "colour"
+  },
+  "rack": {
+   "make": "photo",
+   "file": "rack.jpg",
+   "tone": "colour"
+  },
+  "robot": {
+   "make": "photo",
+   "file": "robot.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "command",
+   "start": 0,
+   "end": 3,
+   "tag": "01  COMMANDS",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "title": "FIRST COMMANDS",
+   "tested": "Python 3.13.18",
+   "rows": [
+    [
+     "$",
+     "python3 --version"
+    ],
+    [
+     " ",
+     "Python 3.13.18"
+    ],
+    [
+     "$",
+     "cat hello.py"
+    ],
+    [
+     " ",
+     "print('Hello, Jaipur')"
+    ],
+    [
+     "$",
+     "python3 hello.py"
+    ],
+    [
+     "+",
+     "Hello, Jaipur"
+    ]
+   ]
+  },
+  {
+   "style": "install",
+   "start": 3,
+   "end": 5.8,
+   "tag": "02  INSTALLING",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "rack",
+   "title": "ONE COMMAND",
+   "command": "pip install numpy pandas",
+   "items": [
+    {
+     "name": "numpy"
+    },
+    {
+     "name": "pandas"
+    },
+    {
+     "name": "python-dateutil"
+    },
+    {
+     "name": "tzdata"
+    }
+   ],
+   "source": "Shortened for the screen"
+  },
+  {
+   "style": "logs",
+   "start": 5.8,
+   "end": 9.0,
+   "tag": "03  LOG FLOOD",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "server",
+   "title": "FIND THE ONE LINE",
+   "file": "server.log",
+   "hit": "ERROR disk is full",
+   "stop": 7.7,
+   "source": "Example log",
+   "rows": [
+    "INFO  GET /home 200",
+    "INFO  GET /style.css 200",
+    "INFO  POST /login 200",
+    "WARN  slow query 812 ms",
+    "INFO  GET /video 206",
+    "INFO  GET /logo.png 304"
+   ]
+  },
+  {
+   "style": "crash",
+   "start": 9.0,
+   "end": 11.8,
+   "tag": "04  CRASH",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "monitor",
+   "title": "IT BROKE",
+   "error": "ZeroDivisionError: division by zero",
+   "rows": [
+    "Traceback (most recent call last):",
+    "  File 'app.py', line 5",
+    "    print(total / 0)"
+   ]
+  },
+  {
+   "style": "stages",
+   "start": 11.8,
+   "end": 15.0,
+   "tag": "05  STEP BY STEP",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "PUT IT ONLINE",
+   "items": [
+    {
+     "name": "Start a project",
+     "code": "git init"
+    },
+    {
+     "name": "Pick the files",
+     "code": "git add ."
+    },
+    {
+     "name": "Save a version",
+     "code": "git commit -m 'first'"
+    },
+    {
+     "name": "Send it up",
+     "code": "git push"
+    }
+   ]
+  },
+  {
+   "style": "agent",
+   "start": 15.0,
+   "end": 18.4,
+   "tag": "06  AI HELPER",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "GIVE IT A JOB",
+   "ask": "Fix the login bug",
+   "items": [
+    {
+     "name": "Reading 14 files",
+     "code": "login.py, users.py"
+    },
+    {
+     "name": "Found the mistake",
+     "code": "line 42"
+    },
+    {
+     "name": "Editing",
+     "code": "login.py +2 -1"
+    },
+    {
+     "name": "Running tests",
+     "code": "24 passed"
+    }
+   ],
+   "source": "Example session"
+  },
+  {
+   "style": "ascii",
+   "start": 18.4,
+   "end": 21.4,
+   "tag": "07  PHOTO IN TEXT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "robot",
+   "print": "robot",
+   "title": "A ROVER, IN LETTERS",
+   "photoX": 0.55
+  }
+ ]
+}

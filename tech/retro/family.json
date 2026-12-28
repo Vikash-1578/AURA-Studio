@@ -1,0 +1,9 @@
+{"title": "Old machines", "sourced": [], "tested": [],
+"styles": {
+"windows": ["Grey windows piling up", "photo items"],
+"crt": ["A glowing glass screen", "photo print rows", "tick*12"],
+"pixels": ["A photograph in chunky pixels", "photo print", "ping"],
+"wave": ["Neon sun over a grid", "photo print name", "whoosh"],
+"glitch": ["A signal breaking up", "photo print name", "rip*3"],
+"boot": ["A machine starting up", "photo print rows name", "tick*10"]
+}}

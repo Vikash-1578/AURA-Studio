@@ -1,0 +1,15 @@
+{"title": "Behind the screen", "sourced": [], "tested": [],
+"styles": {
+"request": ["A question to a server and its answer", "photo items ask answer", "whoosh*2"],
+"packet": ["One packet's whole journey", "photo items", "whoosh"],
+"waiter": ["An API as a waiter", "photo items", "step*8"],
+"balance": ["Work shared between servers", "photo items", "tick*6"],
+"cache": ["Slow once, fast after", "photo items values", "whoosh*2"],
+"queue": ["Jobs on a belt", "photo", "tick*8"],
+"join": ["Two tables becoming one", "photo tables on", "slap"],
+"dns": ["What happens when you press enter", "photo address items"],
+"deploy": ["Code going up to the cloud", "photo", "whoosh"],
+"racks": ["Servers switching on", "photo", "tick*10"],
+"eventloop": ["Stack, waiting and queue", "photo rows", "tick*6"],
+"spike": ["Traffic breaking a server", "photo", "thunder"]
+}}

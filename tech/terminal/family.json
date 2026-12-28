@@ -1,0 +1,10 @@
+{"title": "In the terminal", "sourced": [], "tested": ["command"],
+"styles": {
+"command": ["Commands and their answers", "photo rows", "tick*16"],
+"install": ["Packages filling their bars", "photo command items"],
+"logs": ["Logs racing past to one bad line", "photo rows hit", "tick*24"],
+"crash": ["A red crash screen", "photo rows error", "thunder"],
+"stages": ["Commands ticked off in order", "photo items"],
+"agent": ["An AI helper working through a job", "photo ask items", "tick*10"],
+"ascii": ["A real photograph in characters", "photo print", "tick*20"]
+}}

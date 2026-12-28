@@ -1,0 +1,345 @@
+{
+ "look": "tech-screen",
+ "step": 30,
+ "credits": {
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  },
+  "page.jpg": {
+   "title": "Sample page made for this demo",
+   "author": "AURA Studio",
+   "licence": "CC0",
+   "source": "https://github.com/Vikash-1578/AURA-Studio"
+  },
+  "plain.jpg": {
+   "title": "Sample page made for this demo",
+   "author": "AURA Studio",
+   "licence": "CC0",
+   "source": "https://github.com/Vikash-1578/AURA-Studio"
+  },
+  "mobile.jpg": {
+   "title": "Sample page made for this demo",
+   "author": "AURA Studio",
+   "licence": "CC0",
+   "source": "https://github.com/Vikash-1578/AURA-Studio"
+  }
+ },
+ "pictures": {
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  },
+  "page": {
+   "make": "photo",
+   "file": "page.jpg",
+   "tone": "colour"
+  },
+  "plain": {
+   "make": "photo",
+   "file": "plain.jpg",
+   "tone": "colour"
+  },
+  "mobile": {
+   "make": "photo",
+   "file": "mobile.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "clickzoom",
+   "start": 0,
+   "end": 3.4,
+   "tag": "01  CLICK ZOOM",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "WATCH THE CLICK",
+   "items": [
+    {
+     "name": "ADD A TASK",
+     "x": 0.9,
+     "y": 0.055,
+     "t": 0.6
+    },
+    {
+     "name": "CHECK YOUR STREAK",
+     "x": 0.88,
+     "y": 0.21,
+     "t": 1.9
+    }
+   ],
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "cursor",
+   "start": 3.4,
+   "end": 6.6,
+   "tag": "02  BIG CURSOR",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "FOLLOW THE CURSOR",
+   "items": [
+    {
+     "name": "TASKS",
+     "x": 0.09,
+     "y": 0.22,
+     "t": 4.0
+    },
+    {
+     "name": "HOURS",
+     "x": 0.53,
+     "y": 0.2,
+     "t": 4.8
+    },
+    {
+     "name": "NEW TASK",
+     "x": 0.9,
+     "y": 0.055,
+     "t": 5.6
+    }
+   ],
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "keys",
+   "start": 6.6,
+   "end": 9.4,
+   "tag": "03  KEY PRESS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "ONE SHORTCUT",
+   "press": [
+    "CTRL",
+    "SHIFT",
+    "T"
+   ],
+   "does": "BRINGS BACK THE CLOSED TAB",
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "spot",
+   "start": 9.4,
+   "end": 12.4,
+   "tag": "04  SPOTLIGHT BOX",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "ONLY THIS MATTERS",
+   "items": [
+    {
+     "name": "YOUR TOTALS",
+     "box": [
+      0.24,
+      0.12,
+      0.97,
+      0.29
+     ],
+     "t": 9.8
+    },
+    {
+     "name": "TODAY'S WORK",
+     "box": [
+      0.24,
+      0.31,
+      0.97,
+      0.78
+     ],
+     "t": 11.0
+    }
+   ],
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "blur",
+   "start": 12.4,
+   "end": 15.2,
+   "tag": "05  PRIVATE BLUR",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "HIDE THIS FIRST",
+   "items": [
+    {
+     "name": "email",
+     "box": [
+      0.255,
+      0.605,
+      0.56,
+      0.665
+     ],
+     "t": 13.0
+    },
+    {
+     "name": "key",
+     "box": [
+      0.82,
+      0.605,
+      0.965,
+      0.665
+     ],
+     "t": 13.6
+    }
+   ],
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "laptop",
+   "start": 15.2,
+   "end": 18.0,
+   "tag": "06  LAPTOP",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "title": "ON A LAPTOP",
+   "print": "page"
+  },
+  {
+   "style": "phone",
+   "start": 18.0,
+   "end": 21.0,
+   "tag": "07  PHONE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "title": "ON A PHONE",
+   "print": "mobile",
+   "items": [
+    {
+     "name": "tap",
+     "x": 0.5,
+     "y": 0.35,
+     "t": 19.0
+    }
+   ]
+  },
+  {
+   "style": "callouts",
+   "start": 21.0,
+   "end": 24.0,
+   "tag": "08  CALLOUTS",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "THREE PARTS",
+   "items": [
+    {
+     "name": "MENU",
+     "x": 0.12,
+     "y": 0.3
+    },
+    {
+     "name": "NUMBERS",
+     "x": 0.55,
+     "y": 0.21
+    },
+    {
+     "name": "BUTTON",
+     "x": 0.9,
+     "y": 0.055
+    }
+   ],
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "compare",
+   "start": 24.0,
+   "end": 27.0,
+   "tag": "09  BEFORE AND AFTER",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "ADD SOME CSS",
+   "print": "plain",
+   "second": "page",
+   "file": "Study Tracker",
+   "sides": [
+    "WITH CSS",
+    "PLAIN HTML"
+   ]
+  },
+  {
+   "style": "loupe",
+   "start": 27.0,
+   "end": 30.0,
+   "tag": "10  MAGNIFIER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "READ THE SMALL PRINT",
+   "items": [
+    {
+     "name": "12.5 HOURS",
+     "x": 0.56,
+     "y": 0.21,
+     "t": 27.5
+    },
+    {
+     "name": "7 DAY STREAK",
+     "x": 0.82,
+     "y": 0.21,
+     "t": 28.6
+    }
+   ],
+   "print": "page",
+   "file": "Study Tracker"
+  },
+  {
+   "style": "tilt",
+   "start": 30.0,
+   "end": 32.8,
+   "tag": "11  TILT UP",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "THE WHOLE PAGE",
+   "print": "page",
+   "file": "Study Tracker"
+  }
+ ]
+}

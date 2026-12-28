@@ -1,0 +1,11 @@
+{"title": "Building pages", "sourced": [], "tested": [],
+"styles": {
+"boxmodel": ["Content, padding, border, margin", "photo box", "slap*4"],
+"flex": ["Boxes lining up", "photo rows", "whoosh*3"],
+"grid": ["Boxes on a grid", "photo size items"],
+"responsive": ["One page on three screens", "photo print", "whoosh*2"],
+"regex": ["A pattern finding its matches", "photo pattern rows", "tick*4"],
+"json": ["Data becoming a table", "photo value", "tick*5"],
+"sandwich": ["A page's layers lifted", "photo items", "whoosh"],
+"status": ["What 200, 404 and 500 mean", "photo items", "slap*3"]
+}}

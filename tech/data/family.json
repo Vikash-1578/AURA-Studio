@@ -1,0 +1,11 @@
+{"title": "Data structures", "sourced": [], "tested": [],
+"styles": {
+"array": ["Numbered boxes, one picked", "photo values pick", "tick*6"],
+"stack": ["Last in, first out", "photo values", "slap*4"],
+"linked": ["Boxes pointing to the next", "photo values", "tick*5"],
+"bst": ["A search down a tree", "photo values find", "tick*4"],
+"hash": ["Names sent to their slots", "photo items"],
+"paths": ["The shortest way through", "photo items links way", "whoosh"],
+"sorting": ["Sorting methods racing", "photo lanes", "tick*30"],
+"halving": ["Half thrown away each time", "photo values find", "whoosh*3"]
+}}

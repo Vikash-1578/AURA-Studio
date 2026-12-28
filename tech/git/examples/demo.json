@@ -1,0 +1,413 @@
+{
+ "look": "tech-git",
+ "step": 30,
+ "credits": {
+  "code.jpg": {
+   "title": "Lines of code (Unsplash)",
+   "author": "Artem Sapegin sapegin",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lines_of_code_(Unsplash).jpg"
+  },
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "chip.jpg": {
+   "title": "7705AC TI 5BF AEJ1 PORTUGAL BF73",
+   "author": "Epop",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:7705AC_TI_5BF_AEJ1_PORTUGAL_BF73.jpg"
+  },
+  "man.jpg": {
+   "title": "Elegant man with a laptop (Unsplash)",
+   "author": "Olu Eletu flenjoore",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elegant_man_with_a_laptop_(Unsplash).jpg"
+  }
+ },
+ "pictures": {
+  "code": {
+   "make": "photo",
+   "file": "code.jpg",
+   "tone": "colour"
+  },
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "chip": {
+   "make": "photo",
+   "file": "chip.jpg",
+   "tone": "colour"
+  },
+  "man": {
+   "make": "photo",
+   "file": "man.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "commits",
+   "start": 0,
+   "end": 3.2,
+   "tag": "01  SAVE POINTS",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "EVERY SAVE HAS A NAME",
+   "items": [
+    {
+     "name": "Let a brief choose its own fonts",
+     "id": "d705fa9"
+    },
+    {
+     "name": "Grow the case-file look to twenty shots",
+     "id": "f2c8bc9"
+    },
+    {
+     "name": "Add eight paper crafts",
+     "id": "9118617"
+    },
+    {
+     "name": "Add moving maps",
+     "id": "4414639"
+    },
+    {
+     "name": "Add money",
+     "id": "62736e0"
+    },
+    {
+     "name": "Add twenty-six styles",
+     "id": "0285439"
+    }
+   ],
+   "source": "From this project's own history"
+  },
+  {
+   "style": "branches",
+   "start": 3.2,
+   "end": 6.6,
+   "tag": "02  BRANCHES",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "TRY IT SAFELY"
+  },
+  {
+   "style": "grow",
+   "start": 6.6,
+   "end": 10.4,
+   "tag": "03  GROWING PROJECT",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "name": "AURA",
+   "title": "A PROJECT IS BORN",
+   "folders": [
+    [
+     "skills",
+     55
+    ],
+    [
+     "examples",
+     49
+    ],
+    [
+     "money",
+     31
+    ],
+    [
+     "papercraft",
+     18
+    ],
+    [
+     "mapfilm",
+     14
+    ],
+    [
+     "toolbridge",
+     11
+    ],
+    [
+     "casefile",
+     9
+    ]
+   ],
+   "source": "File counts from this project, seven largest folders"
+  },
+  {
+   "style": "stars",
+   "start": 10.4,
+   "end": 13.4,
+   "tag": "04  STARS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "man",
+   "name": "PEOPLE SAVED THIS PROJECT",
+   "title": "",
+   "count": [
+    0,
+    12000
+   ],
+   "source": "Example figure"
+  },
+  {
+   "style": "pull",
+   "start": 13.4,
+   "end": 17.0,
+   "tag": "05  PULL REQUEST",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "title": "",
+   "name": "Add a dark mode button",
+   "plus": 48,
+   "minus": 6,
+   "items": [
+    {
+     "name": "Tests passed"
+    },
+    {
+     "name": "A friend read it"
+    },
+    {
+     "name": "No conflicts"
+    }
+   ],
+   "source": "Example change"
+  },
+  {
+   "style": "squares",
+   "start": 17.0,
+   "end": 20.2,
+   "tag": "06  WORK IN SQUARES",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "code",
+   "title": "",
+   "counts": [
+    3,
+    4,
+    1,
+    4,
+    5,
+    4,
+    0,
+    7,
+    0,
+    3,
+    1,
+    0,
+    2,
+    0,
+    4,
+    4,
+    4,
+    10,
+    6,
+    0,
+    0,
+    4,
+    1,
+    2,
+    7,
+    2,
+    0,
+    0,
+    4,
+    2,
+    0,
+    1,
+    1,
+    3,
+    0,
+    2,
+    4,
+    9,
+    1,
+    1,
+    3,
+    0,
+    7,
+    1,
+    8,
+    0,
+    1,
+    4,
+    0,
+    1,
+    2,
+    5,
+    6,
+    4,
+    3,
+    0,
+    8,
+    5,
+    3,
+    8,
+    1,
+    5,
+    0,
+    6,
+    4,
+    2,
+    5,
+    3,
+    2,
+    0,
+    1,
+    8,
+    3,
+    8,
+    5,
+    4,
+    0,
+    6,
+    5,
+    5,
+    0,
+    5,
+    7,
+    0,
+    6,
+    8,
+    9,
+    6,
+    11,
+    0,
+    0,
+    4,
+    0,
+    7,
+    5,
+    10,
+    4,
+    0,
+    0,
+    9,
+    1,
+    1,
+    5,
+    7,
+    0,
+    4,
+    6,
+    0,
+    10,
+    5,
+    6,
+    0,
+    7,
+    6,
+    6,
+    3,
+    5,
+    7,
+    0,
+    9,
+    5,
+    6,
+    7,
+    7,
+    6,
+    0,
+    5,
+    4,
+    9,
+    7,
+    6,
+    16,
+    0,
+    8,
+    8,
+    6,
+    3,
+    9,
+    6,
+    0,
+    6,
+    9,
+    9,
+    7,
+    6,
+    12,
+    0,
+    8,
+    3,
+    8,
+    7,
+    6,
+    8,
+    0,
+    7,
+    12,
+    7,
+    7,
+    10,
+    5,
+    0,
+    10,
+    6,
+    10,
+    4,
+    8,
+    2,
+    0,
+    5,
+    7,
+    8,
+    13,
+    12,
+    3,
+    0,
+    5,
+    11,
+    8,
+    3,
+    8,
+    4,
+    0
+   ],
+   "source": "Example pattern"
+  }
+ ]
+}

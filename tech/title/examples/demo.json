@@ -1,0 +1,282 @@
+{
+ "look": "tech-title",
+ "step": 30,
+ "credits": {
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "board.jpg": {
+   "title": "Computer Motherboard Closeup",
+   "author": "Lenharth Systems",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
+  },
+  "chip.jpg": {
+   "title": "7705AC TI 5BF AEJ1 PORTUGAL BF73",
+   "author": "Epop",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:7705AC_TI_5BF_AEJ1_PORTUGAL_BF73.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "man.jpg": {
+   "title": "Elegant man with a laptop (Unsplash)",
+   "author": "Olu Eletu flenjoore",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elegant_man_with_a_laptop_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  },
+  "robot.jpg": {
+   "title": "Curiosity - Robot Geologist and Chemist in One!",
+   "author": "NASA/JPL-Caltech",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg"
+  }
+ },
+ "pictures": {
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "board": {
+   "make": "photo",
+   "file": "board.jpg",
+   "tone": "colour"
+  },
+  "chip": {
+   "make": "photo",
+   "file": "chip.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "man": {
+   "make": "photo",
+   "file": "man.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  },
+  "robot": {
+   "make": "photo",
+   "file": "robot.jpg",
+   "tone": "colour"
+  },
+  "robot_cut": {
+   "make": "subject",
+   "file": "robot.jpg",
+   "cut": "robot.png",
+   "width": 1300,
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "hook",
+   "start": 0,
+   "end": 2.4,
+   "tag": "01  THREE HITS",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "rows": [
+    "STOP",
+    "COPYING",
+    "CODE"
+   ]
+  },
+  {
+   "style": "scramble",
+   "start": 2.4,
+   "end": 5.0,
+   "tag": "02  SCRAMBLE",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "name": "HOW HACKERS THINK"
+  },
+  {
+   "style": "flap",
+   "start": 5.0,
+   "end": 7.8,
+   "tag": "03  STATION BOARD",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "rows": [
+    "LEARN",
+    "PYTHON",
+    "IN 30",
+    "DAYS"
+   ]
+  },
+  {
+   "style": "strike",
+   "start": 7.8,
+   "end": 10.4,
+   "tag": "04  CROSSED OUT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "man",
+   "wrong": "WATCH TUTORIALS",
+   "name": "BUILD THINGS"
+  },
+  {
+   "style": "behind",
+   "start": 10.4,
+   "end": 13.0,
+   "tag": "05  WORD BEHIND",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "person": "robot_cut",
+   "name": "ON MARS",
+   "accent": "gold",
+   "width": 1250
+  },
+  {
+   "style": "notify",
+   "start": 13.0,
+   "end": 16.0,
+   "tag": "06  NOTIFICATIONS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "items": [
+    {
+     "name": "Build",
+     "text": "Your site is live",
+     "sign": "tick"
+    },
+    {
+     "name": "Bug report",
+     "text": "Login does not work",
+     "sign": "cross"
+    },
+    {
+     "name": "New message",
+     "text": "Can you fix it today?",
+     "sign": "mail"
+    },
+    {
+     "name": "Update",
+     "text": "Three files changed",
+     "sign": "file"
+    }
+   ]
+  },
+  {
+   "style": "numbers",
+   "start": 16.0,
+   "end": 18.6,
+   "tag": "07  ONE NUMBER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "count": [
+    0,
+    86400
+   ],
+   "name": "SECONDS IN A DAY",
+   "source": "24 x 60 x 60"
+  },
+  {
+   "style": "search",
+   "start": 18.6,
+   "end": 21.6,
+   "tag": "08  SEARCH BOX",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "name": "how to learn coding",
+   "pick": 0,
+   "rows": [
+    "how to learn coding free",
+    "how to learn coding fast",
+    "how to learn coding at home"
+   ]
+  },
+  {
+   "style": "warning",
+   "start": 21.6,
+   "end": 24.2,
+   "tag": "09  WARNING",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "board",
+   "name": "NEVER SHARE THIS KEY"
+  },
+  {
+   "style": "next",
+   "start": 24.2,
+   "end": 27.0,
+   "tag": "10  UP NEXT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "print": "robot",
+   "name": "BUILD YOUR FIRST BOT"
+  }
+ ]
+}

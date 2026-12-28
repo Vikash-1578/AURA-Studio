@@ -104,6 +104,9 @@ def look(brief):
     if str(name).startswith("money-"):
         import money
         return money.look(name)
+    if str(name).startswith("tech-"):
+        import tech
+        return tech.look(name)
     raise ValueError("Unknown look: "+str(name))
 
 

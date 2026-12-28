@@ -1,0 +1,357 @@
+{
+ "look": "tech-data",
+ "step": 30,
+ "credits": {
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "board.jpg": {
+   "title": "Computer Motherboard Closeup",
+   "author": "Lenharth Systems",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
+  },
+  "ram.jpg": {
+   "title": "Samsung-1GB-DDR2-Laptop-RAM",
+   "author": "Evan-Amos",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung-1GB-DDR2-Laptop-RAM.jpg"
+  },
+  "ssd.jpg": {
+   "title": "MKNSSDHL1TB-D8",
+   "author": "User5515",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:MKNSSDHL1TB-D8.jpg"
+  },
+  "chip.jpg": {
+   "title": "7705AC TI 5BF AEJ1 PORTUGAL BF73",
+   "author": "Epop",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:7705AC_TI_5BF_AEJ1_PORTUGAL_BF73.jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  }
+ },
+ "pictures": {
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "board": {
+   "make": "photo",
+   "file": "board.jpg",
+   "tone": "colour"
+  },
+  "ram": {
+   "make": "photo",
+   "file": "ram.jpg",
+   "tone": "colour"
+  },
+  "ssd": {
+   "make": "photo",
+   "file": "ssd.jpg",
+   "tone": "colour"
+  },
+  "chip": {
+   "make": "photo",
+   "file": "chip.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "array",
+   "start": 0,
+   "end": 3,
+   "tag": "01  ARRAY",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "ram",
+   "title": "COUNT FROM ZERO",
+   "values": [
+    12,
+    7,
+    30,
+    4,
+    19,
+    8
+   ],
+   "pick": 2,
+   "name": "marks"
+  },
+  {
+   "style": "stack",
+   "start": 3,
+   "end": 6,
+   "tag": "02  STACK",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "board",
+   "title": "",
+   "values": [
+    "PAGE 1",
+    "PAGE 2",
+    "PAGE 3",
+    "PAGE 4"
+   ]
+  },
+  {
+   "style": "linked",
+   "start": 6,
+   "end": 9,
+   "tag": "03  LINKED LIST",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "EACH POINTS TO THE NEXT",
+   "values": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "style": "bst",
+   "start": 9,
+   "end": 12.4,
+   "tag": "04  TREE SEARCH",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "SMALL LEFT, BIG RIGHT",
+   "values": [
+    50,
+    30,
+    70,
+    20,
+    40,
+    60,
+    80,
+    35,
+    45
+   ],
+   "find": 45
+  },
+  {
+   "style": "hash",
+   "start": 12.4,
+   "end": 16.0,
+   "tag": "05  HASH TABLE",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "ssd",
+   "title": "NAME IN, SLOT OUT",
+   "items": [
+    {
+     "name": "Asha",
+     "value": 91,
+     "slot": 3
+    },
+    {
+     "name": "Ravi",
+     "value": 64,
+     "slot": 0
+    },
+    {
+     "name": "Meena",
+     "value": 78,
+     "slot": 5
+    },
+    {
+     "name": "Kabir",
+     "value": 85,
+     "slot": 2
+    }
+   ],
+   "source": "Slots drawn to explain"
+  },
+  {
+   "style": "paths",
+   "start": 16.0,
+   "end": 19.2,
+   "tag": "06  SHORTEST PATH",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "A TO G",
+   "items": [
+    {
+     "name": "A",
+     "x": 0.15,
+     "y": 0.3
+    },
+    {
+     "name": "B",
+     "x": 0.5,
+     "y": 0.26
+    },
+    {
+     "name": "C",
+     "x": 0.82,
+     "y": 0.38
+    },
+    {
+     "name": "D",
+     "x": 0.25,
+     "y": 0.55
+    },
+    {
+     "name": "E",
+     "x": 0.6,
+     "y": 0.52
+    },
+    {
+     "name": "F",
+     "x": 0.42,
+     "y": 0.76
+    },
+    {
+     "name": "G",
+     "x": 0.84,
+     "y": 0.74
+    }
+   ],
+   "links": [
+    [
+     "A",
+     "B",
+     4
+    ],
+    [
+     "A",
+     "D",
+     2
+    ],
+    [
+     "B",
+     "C",
+     3
+    ],
+    [
+     "B",
+     "E",
+     5
+    ],
+    [
+     "D",
+     "E",
+     3
+    ],
+    [
+     "D",
+     "F",
+     6
+    ],
+    [
+     "E",
+     "G",
+     2
+    ],
+    [
+     "E",
+     "C",
+     4
+    ],
+    [
+     "F",
+     "G",
+     3
+    ]
+   ],
+   "way": [
+    "A",
+    "D",
+    "E",
+    "G"
+   ],
+   "words": [
+    {
+     "text": "TOTAL 7",
+     "t": 18.3,
+     "tone": "gold",
+     "y": 1620
+    }
+   ]
+  },
+  {
+   "style": "sorting",
+   "start": 19.2,
+   "end": 23.2,
+   "tag": "07  SORTING RACE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "title": "WHICH IS FASTEST?",
+   "lanes": [
+    "bubble",
+    "insertion",
+    "quick"
+   ],
+   "many": 28
+  },
+  {
+   "style": "halving",
+   "start": 23.2,
+   "end": 26.4,
+   "tag": "08  HALVING",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "FIND 67",
+   "values": [
+    3,
+    8,
+    12,
+    17,
+    21,
+    26,
+    33,
+    38,
+    41,
+    47,
+    52,
+    58,
+    63,
+    67,
+    71,
+    76,
+    82,
+    88,
+    93,
+    99
+   ],
+   "find": 67
+  }
+ ]
+}

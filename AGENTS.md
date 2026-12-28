@@ -16,3 +16,5 @@ For a paper collage scene read papercraft/README.md. Its forty-two styles are fo
 For a black-and-white case-file scene read casefile/README.md. It is open to any channel too. Keep it apart from the paper styles: one film uses one look.
 For a map, route, globe or mountain scene read mapfilm/README.md. It is open to any channel. Check its note on borders before drawing India or any disputed line.
 For business, brand or finance scenes read money/README.md. Its seven families stay separate, and charts and papers must name their source.
+
+For coding, AI, computer or app scenes read tech/README.md. Its fourteen families stay separate. Run any code before showing it, copy its real output, and say what ran it in `tested`.

@@ -1,0 +1,9 @@
+{"title": "Make them answer", "sourced": [], "tested": ["guess", "race", "blank"],
+"styles": {
+"guess": ["What does this print?", "photo code choices right", "tick*3"],
+"bughunt": ["Find the mistake", "photo code line answer", "tick*3"],
+"countdown": ["A question against the clock", "photo ask answer", "tick*3"],
+"tiers": ["Sorted from S to C", "photo items"],
+"race": ["Two versions, same job", "photo items", "whoosh"],
+"blank": ["Fill in the gap", "photo code answer", "tick*3"]
+}}

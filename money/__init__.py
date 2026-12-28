@@ -40,21 +40,21 @@ def flash(a, b, p):
     return cv2.convertScaleAbs(a if p < .5 else b, alpha=1+k*1.5, beta=k*k*210)
 
 
-def cues(brief):
+def cues(brief, families=FAMILIES, long=LONG):
     out, family = [], brief["look"].split("-", 1)[1]
     add = lambda kind, t, gain=.4, over=None: out.append((kind, float(t), gain, over))
     for s in brief["scenes"]:
         kind = (s.get("cut") or {}).get("type", "cut")
         if kind in ("zoom", "whip", "flash"):
             add("whoosh", s["start"]-.25, .42, .5)
-        if family in LONG:
-            name, gain = LONG[family]
+        if family in long:
+            name, gain = long[family]
             add(name, s["start"]+.2, gain, max(.6, (s["end"]-s["start"])*.7))
         for key, (name, gain, over) in HEARD.items():
             for m in s.get(key) or []:
                 if isinstance(m, dict) and m.get("t") is not None:
                     add(name, m["t"], gain, over)
-        for kind in FAMILIES[family]["styles"][s["style"]][2:]:
+        for kind in families[family]["styles"][s["style"]][2:]:
             # A set can ask for its own sound: "tick*8" is eight ticks spread over the scene
             name, _, many = kind.partition("*")
             for j in range(int(many or 1)):
@@ -64,12 +64,13 @@ def cues(brief):
     return out
 
 
-def check(brief):
+def check(brief, families=FAMILIES):
     """Figures need a source, and every scene needs a real photograph."""
     wrong, pictures = [], brief.get("pictures") or {}
     import papercraft
     for i, s in enumerate(brief["scenes"]):
-        if s["style"] in FAMILIES[brief["look"].split("-", 1)[1]].get("sourced", []) and not s.get("source"):
+        family = families[brief["look"].split("-", 1)[1]]
+        if s["style"] in family.get("sourced", []) and not s.get("source"):
             wrong.append(f"scene {i+1}: say where this comes from in source")
         if not any(pictures[n].get("file") for n in papercraft.names(s)):
             wrong.append(f"scene {i+1}: put a real photograph in the scene")

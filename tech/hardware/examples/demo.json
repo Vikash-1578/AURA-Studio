@@ -1,0 +1,361 @@
+{
+ "look": "tech-hardware",
+ "step": 30,
+ "credits": {
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "rainbow.jpg": {
+   "title": "Computer keyboard rainbow",
+   "author": "Kurt Kaiser",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_keyboard_rainbow.jpg"
+  },
+  "board.jpg": {
+   "title": "Computer Motherboard Closeup",
+   "author": "Lenharth Systems",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
+  },
+  "ram.jpg": {
+   "title": "Samsung-1GB-DDR2-Laptop-RAM",
+   "author": "Evan-Amos",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung-1GB-DDR2-Laptop-RAM.jpg"
+  },
+  "chip.jpg": {
+   "title": "7705AC TI 5BF AEJ1 PORTUGAL BF73",
+   "author": "Epop",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:7705AC_TI_5BF_AEJ1_PORTUGAL_BF73.jpg"
+  },
+  "gpu.jpg": {
+   "title": "Sapphire-Radeon-HD-5570-Video-Card",
+   "author": "Evan-Amos",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-5570-Video-Card.jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  },
+  "amiga.jpg": {
+   "title": "Amiga A500+ motherboard and chips closeup (35178333722)",
+   "author": "Werner Ziegelwanger",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Amiga_A500%2B_motherboard_and_chips_closeup_(35178333722).jpg"
+  }
+ },
+ "pictures": {
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "rainbow": {
+   "make": "photo",
+   "file": "rainbow.jpg",
+   "tone": "colour"
+  },
+  "board": {
+   "make": "photo",
+   "file": "board.jpg",
+   "tone": "colour"
+  },
+  "ram": {
+   "make": "photo",
+   "file": "ram.jpg",
+   "tone": "colour"
+  },
+  "chip": {
+   "make": "photo",
+   "file": "chip.jpg",
+   "tone": "colour"
+  },
+  "gpu": {
+   "make": "photo",
+   "file": "gpu.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  },
+  "amiga": {
+   "make": "photo",
+   "file": "amiga.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "parts",
+   "start": 0,
+   "end": 3.4,
+   "tag": "01  PULLED APART",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "amiga",
+   "print": "gpu",
+   "title": "A GRAPHICS CARD",
+   "items": [
+    {
+     "name": "FAN",
+     "box": [
+      0.46,
+      0.13,
+      0.82,
+      0.62
+     ],
+     "x": 0.66,
+     "y": 0.33
+    },
+    {
+     "name": "PORTS",
+     "box": [
+      0.02,
+      0.35,
+      0.3,
+      0.98
+     ],
+     "x": 0.24,
+     "y": 0.66,
+     "zoom": 1.2
+    },
+    {
+     "name": "CONNECTOR",
+     "box": [
+      0.42,
+      0.5,
+      0.8,
+      0.82
+     ],
+     "x": 0.68,
+     "y": 0.72
+    }
+   ]
+  },
+  {
+   "style": "inward",
+   "start": 3.4,
+   "end": 7.2,
+   "tag": "02  ZOOM INWARD",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "board",
+   "items": [
+    {
+     "name": "COMPUTER",
+     "photo": "phone",
+     "text": "you can hold it",
+     "x": 0.4
+    },
+    {
+     "name": "MOTHERBOARD",
+     "photo": "board",
+     "text": "a hand wide",
+     "x": 0.3
+    },
+    {
+     "name": "CHIP",
+     "photo": "chip",
+     "text": "smaller than a nail"
+    }
+   ]
+  },
+  {
+   "style": "core",
+   "start": 7.2,
+   "end": 10.2,
+   "tag": "03  CPU CORES",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "board",
+   "print": "chip",
+   "title": "WORKING TOGETHER",
+   "cores": 8
+  },
+  {
+   "style": "memory",
+   "start": 10.2,
+   "end": 13.6,
+   "tag": "04  MEMORY FULL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "board",
+   "print": "ram",
+   "title": "",
+   "total": 8,
+   "items": [
+    {
+     "name": "SYSTEM",
+     "v": 2.5
+    },
+    {
+     "name": "BROWSER",
+     "v": 3
+    },
+    {
+     "name": "EDITOR",
+     "v": 1.2
+    },
+    {
+     "name": "GAME",
+     "v": 1
+    }
+   ],
+   "source": "Example figures"
+  },
+  {
+   "style": "speeds",
+   "start": 13.6,
+   "end": 16.8,
+   "tag": "05  SPEED RACE",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "board",
+   "title": "WHO READS FASTEST?",
+   "items": [
+    {
+     "name": "HARD DISK",
+     "v": 150,
+     "text": "150 MB/s"
+    },
+    {
+     "name": "SSD",
+     "v": 3500,
+     "text": "3,500 MB/s"
+    },
+    {
+     "name": "MEMORY",
+     "v": 25000,
+     "text": "25,000 MB/s"
+    }
+   ],
+   "source": "Typical rounded figures. Bars are not to scale"
+  },
+  {
+   "style": "layers",
+   "start": 16.8,
+   "end": 20.0,
+   "tag": "06  LAYERS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "INSIDE A LAPTOP",
+   "items": [
+    {
+     "name": "CASE"
+    },
+    {
+     "name": "BOARD",
+     "photo": "board"
+    },
+    {
+     "name": "MEMORY",
+     "photo": "ram"
+    },
+    {
+     "name": "KEYS",
+     "photo": "rainbow"
+    }
+   ]
+  },
+  {
+   "style": "keypress",
+   "start": 20.0,
+   "end": 23.6,
+   "tag": "07  ONE KEY PRESS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "print": "rainbow",
+   "key": "A",
+   "title": "",
+   "items": [
+    {
+     "name": "Key closes a switch",
+     "time": "0 ms"
+    },
+    {
+     "name": "Keyboard sends a code",
+     "time": "+5 ms"
+    },
+    {
+     "name": "System gives it to the app",
+     "time": "+1 ms"
+    },
+    {
+     "name": "Screen draws the letter",
+     "time": "+16 ms"
+    }
+   ],
+   "source": "Example timings"
+  },
+  {
+   "style": "cable",
+   "start": 23.6,
+   "end": 26.6,
+   "tag": "08  DOWN THE WIRE",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "",
+   "items": [
+    {
+     "name": "YOUR ROOM"
+    },
+    {
+     "name": "THE WORLD"
+    }
+   ],
+   "speed": 100,
+   "unit": "Mbps",
+   "source": "Example speed"
+  }
+ ]
+}

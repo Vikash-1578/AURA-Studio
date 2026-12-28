@@ -1,0 +1,13 @@
+{"title": "How AI works", "sourced": [], "tested": [],
+"styles": {
+"chat": ["A chat with typed answers", "photo items", "tick*12"],
+"nextword": ["Guessing the next word", "photo text items"],
+"network": ["A neural network lighting up", "photo", "ping*2"],
+"tokens": ["A sentence cut into tokens", "photo pieces", "tick*5"],
+"attention": ["Which words look at which", "photo pieces weights"],
+"agents": ["One person, many helpers", "photo items"],
+"window": ["Memory filling and forgetting", "photo items"],
+"lookup": ["Finding the right page first", "photo ask items answer"],
+"arena": ["Two answers side by side", "photo ask items", "tick*10"],
+"denoise": ["A photograph out of noise", "photo print", "whoosh"]
+}}

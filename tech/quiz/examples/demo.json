@@ -1,0 +1,281 @@
+{
+ "look": "tech-quiz",
+ "step": 30,
+ "credits": {
+  "code.jpg": {
+   "title": "Lines of code (Unsplash)",
+   "author": "Artem Sapegin sapegin",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lines_of_code_(Unsplash).jpg"
+  },
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "monitor.jpg": {
+   "title": "Code on computer monitor (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "rainbow.jpg": {
+   "title": "Computer keyboard rainbow",
+   "author": "Kurt Kaiser",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_keyboard_rainbow.jpg"
+  },
+  "rack.jpg": {
+   "title": "Rear of rack at NERSC data center - closeup",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg"
+  },
+  "ssd.jpg": {
+   "title": "MKNSSDHL1TB-D8",
+   "author": "User5515",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:MKNSSDHL1TB-D8.jpg"
+  },
+  "chip.jpg": {
+   "title": "7705AC TI 5BF AEJ1 PORTUGAL BF73",
+   "author": "Epop",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:7705AC_TI_5BF_AEJ1_PORTUGAL_BF73.jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  }
+ },
+ "pictures": {
+  "code": {
+   "make": "photo",
+   "file": "code.jpg",
+   "tone": "colour"
+  },
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "monitor": {
+   "make": "photo",
+   "file": "monitor.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "rainbow": {
+   "make": "photo",
+   "file": "rainbow.jpg",
+   "tone": "colour"
+  },
+  "rack": {
+   "make": "photo",
+   "file": "rack.jpg",
+   "tone": "colour"
+  },
+  "ssd": {
+   "make": "photo",
+   "file": "ssd.jpg",
+   "tone": "colour"
+  },
+  "chip": {
+   "make": "photo",
+   "file": "chip.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "guess",
+   "start": 0,
+   "end": 4.4,
+   "tag": "01  GUESS THE OUTPUT",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "file": "quiz.py",
+   "title": "WHAT PRINTS?",
+   "code": [
+    "x = [1, 2, 3]",
+    "y = x",
+    "y.append(4)",
+    "print(len(x))"
+   ],
+   "choices": [
+    "3",
+    "4",
+    "1",
+    "Error"
+   ],
+   "right": 1,
+   "tested": "Python 3.13.18"
+  },
+  {
+   "style": "bughunt",
+   "start": 4.4,
+   "end": 8.8,
+   "tag": "02  FIND THE BUG",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "monitor",
+   "file": "bug.py",
+   "title": "ONE MISTAKE",
+   "code": [
+    "age = input('Age: ')",
+    "if age > 18:",
+    "    print('Welcome')"
+   ],
+   "line": 1,
+   "bug": "input('Age: ')",
+   "answer": "input gives text. Wrap it in int()"
+  },
+  {
+   "style": "countdown",
+   "start": 8.8,
+   "end": 13.0,
+   "tag": "03  COUNTDOWN",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "rainbow",
+   "ask": "WHAT DOES CPU STAND FOR?",
+   "answer": "CENTRAL PROCESSING UNIT",
+   "title": ""
+  },
+  {
+   "style": "tiers",
+   "start": 13.0,
+   "end": 16.6,
+   "tag": "04  TIER LIST",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "LEARN IN 2027",
+   "items": [
+    {
+     "name": "PYTHON",
+     "photo": "colour",
+     "tier": "S"
+    },
+    {
+     "name": "GIT",
+     "photo": "network",
+     "tier": "S"
+    },
+    {
+     "name": "SQL",
+     "photo": "ssd",
+     "tier": "A"
+    },
+    {
+     "name": "HTML",
+     "photo": "code",
+     "tier": "A"
+    },
+    {
+     "name": "LINUX",
+     "photo": "rack",
+     "tier": "B"
+    },
+    {
+     "name": "EXCEL",
+     "photo": "desk",
+     "tier": "C"
+    }
+   ],
+   "source": "Our own opinion"
+  },
+  {
+   "style": "race",
+   "start": 16.6,
+   "end": 20.2,
+   "tag": "05  CODE RACE",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "title": "LIST OR SET?",
+   "items": [
+    {
+     "name": "list",
+     "code": [
+      "big = list(range(200000))",
+      "for i in range(50):",
+      "    199999 in big"
+     ],
+     "ms": 42.8
+    },
+    {
+     "name": "set",
+     "code": [
+      "big = set(range(200000))",
+      "for i in range(50):",
+      "    199999 in big"
+     ],
+     "ms": 0.002
+    }
+   ],
+   "tested": "Python 3.13.18",
+   "source": "Timed here with Python 3.13.18, looking only"
+  },
+  {
+   "style": "blank",
+   "start": 20.2,
+   "end": 24.4,
+   "tag": "06  FILL THE GAP",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "code",
+   "file": "gap.py",
+   "title": "MAKE IT PRINT 9",
+   "code": [
+    "nums = [4, 9, 2]",
+    "print(___(nums))"
+   ],
+   "answer": "max",
+   "why": "max picks the largest one",
+   "tested": "Python 3.13.18"
+  }
+ ]
+}

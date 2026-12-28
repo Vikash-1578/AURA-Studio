@@ -1,0 +1,430 @@
+{
+ "look": "tech-tools",
+ "step": 30,
+ "credits": {
+  "code.jpg": {
+   "title": "Lines of code (Unsplash)",
+   "author": "Artem Sapegin sapegin",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lines_of_code_(Unsplash).jpg"
+  },
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "rainbow.jpg": {
+   "title": "Computer keyboard rainbow",
+   "author": "Kurt Kaiser",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_keyboard_rainbow.jpg"
+  },
+  "board.jpg": {
+   "title": "Computer Motherboard Closeup",
+   "author": "Lenharth Systems",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
+  },
+  "ram.jpg": {
+   "title": "Samsung-1GB-DDR2-Laptop-RAM",
+   "author": "Evan-Amos",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung-1GB-DDR2-Laptop-RAM.jpg"
+  },
+  "ssd.jpg": {
+   "title": "MKNSSDHL1TB-D8",
+   "author": "User5515",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:MKNSSDHL1TB-D8.jpg"
+  },
+  "gpu.jpg": {
+   "title": "Sapphire-Radeon-HD-5570-Video-Card",
+   "author": "Evan-Amos",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-5570-Video-Card.jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "man.jpg": {
+   "title": "Elegant man with a laptop (Unsplash)",
+   "author": "Olu Eletu flenjoore",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elegant_man_with_a_laptop_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  },
+  "amiga.jpg": {
+   "title": "Amiga A500+ motherboard and chips closeup (35178333722)",
+   "author": "Werner Ziegelwanger",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Amiga_A500%2B_motherboard_and_chips_closeup_(35178333722).jpg"
+  }
+ },
+ "pictures": {
+  "code": {
+   "make": "photo",
+   "file": "code.jpg",
+   "tone": "colour"
+  },
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "rainbow": {
+   "make": "photo",
+   "file": "rainbow.jpg",
+   "tone": "colour"
+  },
+  "board": {
+   "make": "photo",
+   "file": "board.jpg",
+   "tone": "colour"
+  },
+  "ram": {
+   "make": "photo",
+   "file": "ram.jpg",
+   "tone": "colour"
+  },
+  "ssd": {
+   "make": "photo",
+   "file": "ssd.jpg",
+   "tone": "colour"
+  },
+  "gpu": {
+   "make": "photo",
+   "file": "gpu.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "man": {
+   "make": "photo",
+   "file": "man.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  },
+  "amiga": {
+   "make": "photo",
+   "file": "amiga.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "card",
+   "start": 0,
+   "end": 2.8,
+   "tag": "01  TOOL CARD",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "print": "macro",
+   "name": "CODE EDITOR",
+   "points": [
+    "Colours your code",
+    "Finds mistakes",
+    "Works offline"
+   ],
+   "price": "FREE",
+   "title": ""
+  },
+  {
+   "style": "versus",
+   "start": 2.8,
+   "end": 6.0,
+   "tag": "02  TOOL VS TOOL",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "PHONE OR LAPTOP?",
+   "items": [
+    {
+     "name": "PHONE",
+     "photo": "phone"
+    },
+    {
+     "name": "LAPTOP",
+     "photo": "keyboard"
+    }
+   ],
+   "rows": [
+    [
+     "SCREEN",
+     "6 in",
+     "15 in",
+     1
+    ],
+    [
+     "TYPING",
+     "SLOW",
+     "FAST",
+     1
+    ],
+    [
+     "CARRY",
+     "EASY",
+     "HEAVY",
+     0
+    ],
+    [
+     "CODING",
+     "HARD",
+     "EASY",
+     1
+    ]
+   ]
+  },
+  {
+   "style": "rank",
+   "start": 6.0,
+   "end": 9.4,
+   "tag": "03  TOP LIST",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "rainbow",
+   "title": "LEARN THESE FIRST",
+   "items": [
+    {
+     "name": "GIT",
+     "photo": "network",
+     "text": "save every version"
+    },
+    {
+     "name": "HTML",
+     "photo": "code",
+     "text": "build a page"
+    },
+    {
+     "name": "SQL",
+     "photo": "ssd",
+     "text": "ask a database"
+    },
+    {
+     "name": "PYTHON",
+     "photo": "colour",
+     "text": "easy to read"
+    }
+   ],
+   "source": "Our own order, not a survey"
+  },
+  {
+   "style": "price",
+   "start": 9.4,
+   "end": 12.4,
+   "tag": "04  FREE OR PAID",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "man",
+   "title": "DO YOU NEED TO PAY?",
+   "items": [
+    {
+     "name": "FREE",
+     "price": "0",
+     "per": "for ever",
+     "pick": true,
+     "gets": [
+      "+ All basics",
+      "+ One project",
+      "- Team tools"
+     ]
+    },
+    {
+     "name": "PRO",
+     "price": "499",
+     "per": "a month",
+     "gets": [
+      "+ All basics",
+      "+ Any number",
+      "+ Team tools"
+     ]
+    }
+   ],
+   "source": "Example prices, not a real product"
+  },
+  {
+   "style": "checklist",
+   "start": 12.4,
+   "end": 15.4,
+   "tag": "05  CHECKLIST",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "BEFORE YOU START",
+   "items": [
+    {
+     "name": "Laptop charged"
+    },
+    {
+     "name": "Python installed"
+    },
+    {
+     "name": "Editor open"
+    },
+    {
+     "name": "Phone in hand",
+     "no": true
+    },
+    {
+     "name": "One hour free"
+    }
+   ]
+  },
+  {
+   "style": "versions",
+   "start": 15.4,
+   "end": 18.8,
+   "tag": "06  VERSIONS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "amiga",
+   "title": "",
+   "items": [
+    {
+     "name": "1991",
+     "year": "Python begins",
+     "text": "First public release"
+    },
+    {
+     "name": "2000",
+     "year": "Python 2.0",
+     "text": "List comprehensions arrive"
+    },
+    {
+     "name": "2008",
+     "year": "Python 3.0",
+     "text": "A clean break with the past"
+    }
+   ],
+   "source": "Source: python.org"
+  },
+  {
+   "style": "bento",
+   "start": 18.8,
+   "end": 21.8,
+   "tag": "07  PHOTO GRID",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "INSIDE A COMPUTER",
+   "items": [
+    {
+     "name": "MOTHERBOARD",
+     "photo": "board"
+    },
+    {
+     "name": "MEMORY",
+     "photo": "ram"
+    },
+    {
+     "name": "GRAPHICS",
+     "photo": "gpu"
+    },
+    {
+     "name": "STORAGE",
+     "photo": "ssd"
+    },
+    {
+     "name": "KEYBOARD",
+     "photo": "rainbow"
+    }
+   ]
+  },
+  {
+   "style": "oldnew",
+   "start": 21.8,
+   "end": 25.0,
+   "tag": "08  OLD WAY, NEW WAY",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "STOP DOING THIS",
+   "items": [
+    {
+     "name": "BY HAND",
+     "value": "2 HOURS",
+     "gets": [
+      "Rename 300 files",
+      "One at a time",
+      "Easy to slip"
+     ]
+    },
+    {
+     "name": "A SCRIPT",
+     "value": "2 SEC",
+     "gets": [
+      "Five lines of code",
+      "All at once",
+      "Same every time"
+     ]
+    }
+   ],
+   "source": "Example times"
+  }
+ ]
+}

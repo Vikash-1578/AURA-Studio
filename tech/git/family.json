@@ -1,0 +1,9 @@
+{"title": "A project's history", "sourced": ["stars"], "tested": [],
+"styles": {
+"commits": ["Saves, one after another", "photo items"],
+"branches": ["A branch leaving and coming back", "photo", "whoosh"],
+"grow": ["A project growing like a tree", "photo name folders", "tick*20"],
+"stars": ["Stars counting up", "photo count name", "ping*2"],
+"pull": ["A change checked and merged", "photo name plus minus items", "slap"],
+"squares": ["A year of work in squares", "photo counts", "tick*16"]
+}}

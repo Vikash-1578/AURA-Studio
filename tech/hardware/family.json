@@ -1,0 +1,11 @@
+{"title": "Inside the machine", "sourced": ["speeds"], "tested": [],
+"styles": {
+"parts": ["A photograph pulled into parts", "photo print items", "slap*3"],
+"inward": ["From the desk down to the chip", "photo items", "whoosh*2"],
+"core": ["Cores waking up", "photo print", "tick*8"],
+"memory": ["Memory filling up", "photo print items total"],
+"speeds": ["Which one is faster", "photo items", "whoosh"],
+"layers": ["Layers lifting apart", "photo items", "whoosh"],
+"keypress": ["From a key to the screen", "photo print items", "slap"],
+"cable": ["Ones and zeros down a wire", "photo items", "tick*16"]
+}}

@@ -1,0 +1,15 @@
+{"title": "Code on screen", "sourced": [], "tested": ["fix", "split", "values"],
+"styles": {
+"typing": ["Code typing itself", "photo code", "tick*22"],
+"lines": ["Code arriving line by line", "photo code", "tick*6"],
+"spotlight": ["Light on the line that matters", "photo code items"],
+"morph": ["Old code turning into new", "photo before after", "whoosh"],
+"diff": ["Lines removed and added", "photo rows", "tick*4"],
+"fix": ["An error and its fix", "photo code line error good out", "thunder"],
+"split": ["Code above, its real output below", "photo code out", "tick*14"],
+"tree": ["A project's folders and files", "photo rows", "tick*8"],
+"oneliner": ["One line taken apart", "photo items"],
+"scroll": ["A long file that stops at one line", "photo code line", "whoosh"],
+"blocks": ["What sits inside what", "photo code", "tick*3"],
+"values": ["Variables changing as the code runs", "photo code rows", "tick*6"]
+}}

@@ -1,0 +1,261 @@
+{
+ "look": "tech-security",
+ "step": 30,
+ "credits": {
+  "server.jpg": {
+   "title": "Technician with laptop working on server rack at NERSC",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+  },
+  "rack.jpg": {
+   "title": "Rear of rack at NERSC data center - closeup",
+   "author": "Derrick Coetzee from Berkeley, CA, USA",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg"
+  },
+  "ssd.jpg": {
+   "title": "MKNSSDHL1TB-D8",
+   "author": "User5515",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:MKNSSDHL1TB-D8.jpg"
+  },
+  "network.jpg": {
+   "title": "Raspberry Pi 4 on a network switch",
+   "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  "phone.jpg": {
+   "title": "Iphone, macbook and smartphone on a table (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Iphone,_macbook_and_smartphone_on_a_table_(Unsplash).jpg"
+  },
+  "padlock.jpg": {
+   "title": "Three padlocks",
+   "author": "Mx. Granger",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Three_padlocks.jpg"
+  }
+ },
+ "pictures": {
+  "server": {
+   "make": "photo",
+   "file": "server.jpg",
+   "tone": "colour"
+  },
+  "rack": {
+   "make": "photo",
+   "file": "rack.jpg",
+   "tone": "colour"
+  },
+  "ssd": {
+   "make": "photo",
+   "file": "ssd.jpg",
+   "tone": "colour"
+  },
+  "network": {
+   "make": "photo",
+   "file": "network.jpg",
+   "tone": "colour"
+  },
+  "phone": {
+   "make": "photo",
+   "file": "phone.jpg",
+   "tone": "colour"
+  },
+  "padlock": {
+   "make": "photo",
+   "file": "padlock.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "phish",
+   "start": 0,
+   "end": 3.8,
+   "tag": "01  FAKE EMAIL",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "title": "SPOT THE FAKE",
+   "from": "Your Bank",
+   "address": "help@y0ur-bank.example",
+   "subject": "Account closing TODAY",
+   "text": "Dear customer, your account will be closed in two hours. Press the button and enter your details to keep it.",
+   "button": "KEEP MY ACCOUNT",
+   "items": [
+    {
+     "name": "STRANGE ADDRESS",
+     "on": "address"
+    },
+    {
+     "name": "IT RUSHES YOU",
+     "on": "subject"
+    },
+    {
+     "name": "ASKS FOR DETAILS",
+     "on": "text"
+    },
+    {
+     "name": "NEVER PRESS IT",
+     "on": "button"
+    }
+   ],
+   "source": "An invented email"
+  },
+  {
+   "style": "crack",
+   "start": 3.8,
+   "end": 7.4,
+   "tag": "02  PASSWORD TIME",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "padlock",
+   "title": "HOW LONG WOULD IT LAST?",
+   "items": [
+    {
+     "name": "sunshine",
+     "seconds": 20.8827064576,
+     "time": "21 SECONDS"
+    },
+    {
+     "name": "Sun5h1ne",
+     "seconds": 21834.0105584896,
+     "time": "6 HOURS"
+    },
+    {
+     "name": "river-lamp-tiger",
+     "seconds": 7976644307687.251,
+     "time": "250,000 YEARS"
+    }
+   ],
+   "source": "Worked out at 10 billion guesses a second, trying every letter. Common words fall faster"
+  },
+  {
+   "style": "cipher",
+   "start": 7.4,
+   "end": 11.0,
+   "tag": "03  SECRET MESSAGE",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "padlock",
+   "title": "",
+   "text": "MEET ME AT FIVE"
+  },
+  {
+   "style": "middle",
+   "start": 11.0,
+   "end": 14.4,
+   "tag": "04  IN BETWEEN",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "network",
+   "title": "",
+   "items": [
+    {
+     "name": "YOU",
+     "sign": "phone"
+    },
+    {
+     "name": "BANK",
+     "sign": "server"
+    }
+   ]
+  },
+  {
+   "style": "spread",
+   "start": 14.4,
+   "end": 17.8,
+   "tag": "05  VIRUS SPREADING",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "server",
+   "title": "ONE BAD FILE",
+   "safe": [
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "source": "Drawn to explain. Green ones were updated"
+  },
+  {
+   "style": "firewall",
+   "start": 17.8,
+   "end": 21.2,
+   "tag": "06  FIREWALL",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "rack",
+   "title": "WHO GETS IN?",
+   "items": [
+    {
+     "name": "EMAIL"
+    },
+    {
+     "name": "VIRUS",
+     "bad": true
+    },
+    {
+     "name": "WEB PAGE"
+    },
+    {
+     "name": "STRANGER",
+     "bad": true
+    }
+   ]
+  },
+  {
+   "style": "leak",
+   "start": 21.2,
+   "end": 24.2,
+   "tag": "07  DATA LEAK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "ssd",
+   "title": "",
+   "many": 1000000,
+   "unit": "ACCOUNTS",
+   "source": "Example figure",
+   "rows": [
+    "name",
+    "email",
+    "phone",
+    "address"
+   ]
+  },
+  {
+   "style": "twostep",
+   "start": 24.2,
+   "end": 27.6,
+   "tag": "08  TWO LOCKS",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "phone",
+   "title": "ADD A SECOND LOCK"
+  }
+ ]
+}

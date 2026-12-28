@@ -1,0 +1,14 @@
+{"title": "Screen recordings", "sourced": [], "tested": [],
+"styles": {
+"clickzoom": ["The camera rushes in where you click", "photo print items", "whoosh"],
+"cursor": ["A big cursor with a trail", "photo print items"],
+"keys": ["Keys pressed, large", "photo print press", "tick*3"],
+"spot": ["Everything dark but one part", "photo print items", "whoosh"],
+"blur": ["Private things covered", "photo print items", "slap"],
+"laptop": ["A laptop opening on the screen", "photo print", "whoosh"],
+"phone": ["The screen inside a phone", "photo print", "whoosh"],
+"callouts": ["Labels pointing at parts", "photo print items"],
+"compare": ["Before and after with a slider", "photo print second", "whoosh"],
+"loupe": ["A magnifier over small text", "photo print items"],
+"tilt": ["A screen rising from flat", "photo print", "whoosh"]
+}}

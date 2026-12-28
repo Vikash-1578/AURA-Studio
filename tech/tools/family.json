@@ -1,0 +1,11 @@
+{"title": "Tools and choices", "sourced": ["price"], "tested": [],
+"styles": {
+"card": ["One tool on a card", "photo print name", "slap"],
+"versus": ["Two tools, point by point", "photo items rows", "tick*4"],
+"rank": ["A countdown to number one", "photo items"],
+"price": ["Free and paid side by side", "photo items"],
+"checklist": ["Boxes ticked one by one", "photo items"],
+"versions": ["A walk through versions", "photo items"],
+"bento": ["Features in a photo grid", "photo items"],
+"oldnew": ["The old way struck out", "photo items", "slap*2"]
+}}

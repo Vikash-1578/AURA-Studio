@@ -1,0 +1,378 @@
+{
+ "look": "tech-ai",
+ "step": 30,
+ "credits": {
+  "colour.jpg": {
+   "title": "Colorful code (Unsplash)",
+   "author": "Markus Spiske markusspiske",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+  },
+  "macro.jpg": {
+   "title": "Macro laptop coding (Unsplash)",
+   "author": "Marc Mueller seven11nash",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  "keyboard.jpg": {
+   "title": "Backlit laptop keyboard (Unsplash)",
+   "author": "Markus Petritz petritzdesigns",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg"
+  },
+  "ram.jpg": {
+   "title": "Samsung-1GB-DDR2-Laptop-RAM",
+   "author": "Evan-Amos",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung-1GB-DDR2-Laptop-RAM.jpg"
+  },
+  "chip.jpg": {
+   "title": "7705AC TI 5BF AEJ1 PORTUGAL BF73",
+   "author": "Epop",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:7705AC_TI_5BF_AEJ1_PORTUGAL_BF73.jpg"
+  },
+  "man.jpg": {
+   "title": "Elegant man with a laptop (Unsplash)",
+   "author": "Olu Eletu flenjoore",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elegant_man_with_a_laptop_(Unsplash).jpg"
+  },
+  "desk.jpg": {
+   "title": "Man with smartphone and laptop (Unsplash)",
+   "author": "Alejandro Escamilla alejandroescamilla",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg"
+  },
+  "robot.jpg": {
+   "title": "Curiosity - Robot Geologist and Chemist in One!",
+   "author": "NASA/JPL-Caltech",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg"
+  }
+ },
+ "pictures": {
+  "colour": {
+   "make": "photo",
+   "file": "colour.jpg",
+   "tone": "colour"
+  },
+  "macro": {
+   "make": "photo",
+   "file": "macro.jpg",
+   "tone": "colour"
+  },
+  "keyboard": {
+   "make": "photo",
+   "file": "keyboard.jpg",
+   "tone": "colour"
+  },
+  "ram": {
+   "make": "photo",
+   "file": "ram.jpg",
+   "tone": "colour"
+  },
+  "chip": {
+   "make": "photo",
+   "file": "chip.jpg",
+   "tone": "colour"
+  },
+  "man": {
+   "make": "photo",
+   "file": "man.jpg",
+   "tone": "colour"
+  },
+  "desk": {
+   "make": "photo",
+   "file": "desk.jpg",
+   "tone": "colour"
+  },
+  "robot": {
+   "make": "photo",
+   "file": "robot.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "chat",
+   "start": 0,
+   "end": 3.6,
+   "tag": "01  AI CHAT",
+   "cut": {
+    "type": "cut",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "ASK IT WELL",
+   "items": [
+    {
+     "me": true,
+     "text": "Explain a loop to a ten year old"
+    },
+    {
+     "text": "Imagine clapping five times. You do the same thing again and again, and stop at five. That is a loop.",
+     "over": 1.2
+    }
+   ],
+   "source": "Example chat"
+  },
+  {
+   "style": "nextword",
+   "start": 3.6,
+   "end": 6.8,
+   "tag": "02  NEXT WORD",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "macro",
+   "title": "IT GUESSES",
+   "text": "The sky is",
+   "items": [
+    {
+     "name": "blue",
+     "v": 71
+    },
+    {
+     "name": "clear",
+     "v": 14
+    },
+    {
+     "name": "dark",
+     "v": 9
+    },
+    {
+     "name": "green",
+     "v": 1
+    }
+   ],
+   "source": "Example figures, not from a real model"
+  },
+  {
+   "style": "network",
+   "start": 6.8,
+   "end": 9.8,
+   "tag": "03  NEURAL NETWORK",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "title": "LAYERS",
+   "layers": [
+    4,
+    6,
+    6,
+    2
+   ],
+   "ends": [
+    "PIXELS",
+    "CAT?"
+   ]
+  },
+  {
+   "style": "tokens",
+   "start": 9.8,
+   "end": 12.8,
+   "tag": "04  TOKENS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "colour",
+   "title": "HOW IT READS",
+   "pieces": [
+    "un",
+    "believ",
+    "able",
+    " things",
+    " happen"
+   ],
+   "source": "Example split. Every model cuts words its own way"
+  },
+  {
+   "style": "attention",
+   "start": 12.8,
+   "end": 15.8,
+   "tag": "05  ATTENTION",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "chip",
+   "title": "WHO IS 'IT'?",
+   "pieces": [
+    "The",
+    "cat",
+    "sat",
+    "because",
+    "it",
+    "was",
+    "tired"
+   ],
+   "focus": 4,
+   "weights": [
+    0.08,
+    0.9,
+    0.2,
+    0.1,
+    0,
+    0.1,
+    0.5
+   ],
+   "source": "Drawn to explain, not measured"
+  },
+  {
+   "style": "agents",
+   "start": 15.8,
+   "end": 19.0,
+   "tag": "06  MANY HELPERS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "man",
+   "title": "ONE BOSS, FIVE HELPERS",
+   "centre": {
+    "name": "YOU"
+   },
+   "items": [
+    {
+     "name": "RESEARCH"
+    },
+    {
+     "name": "WRITE"
+    },
+    {
+     "name": "CHECK"
+    },
+    {
+     "name": "DRAW"
+    },
+    {
+     "name": "TEST"
+    }
+   ]
+  },
+  {
+   "style": "window",
+   "start": 19.0,
+   "end": 22.6,
+   "tag": "07  WHAT IT REMEMBERS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "ram",
+   "title": "IT FORGETS",
+   "items": [
+    {
+     "name": "Your first question"
+    },
+    {
+     "name": "Its answer"
+    },
+    {
+     "name": "A long file"
+    },
+    {
+     "name": "Another question"
+    },
+    {
+     "name": "A big table"
+    },
+    {
+     "name": "More code"
+    },
+    {
+     "name": "A correction"
+    },
+    {
+     "name": "Your new question"
+    },
+    {
+     "name": "Its new answer"
+    }
+   ]
+  },
+  {
+   "style": "lookup",
+   "start": 22.6,
+   "end": 26.0,
+   "tag": "08  LOOK IT UP FIRST",
+   "cut": {
+    "type": "whip",
+    "over": 0.34
+   },
+   "photo": "desk",
+   "title": "",
+   "ask": "When is the exam?",
+   "answer": "12 January, room 4",
+   "items": [
+    {
+     "name": "Fees"
+    },
+    {
+     "name": "Timetable",
+     "hit": true
+    },
+    {
+     "name": "Hostel"
+    },
+    {
+     "name": "Rules"
+    },
+    {
+     "name": "Room list",
+     "hit": true
+    },
+    {
+     "name": "Library"
+    }
+   ],
+   "source": "Example"
+  },
+  {
+   "style": "arena",
+   "start": 26.0,
+   "end": 29.6,
+   "tag": "09  TWO ANSWERS",
+   "cut": {
+    "type": "fade",
+    "over": 0.34
+   },
+   "photo": "keyboard",
+   "title": "WHICH IS BETTER?",
+   "ask": "Name a sorting method",
+   "items": [
+    {
+     "name": "MODEL A",
+     "text": "Quick sort. It splits the list around one value, then sorts each side.",
+     "value": "CLEAR"
+    },
+    {
+     "name": "MODEL B",
+     "text": "There are many ways to sort and each has its own use in practice.",
+     "value": "VAGUE"
+    }
+   ],
+   "best": 0,
+   "verdict": "BETTER",
+   "source": "Example answers"
+  },
+  {
+   "style": "denoise",
+   "start": 29.6,
+   "end": 33.0,
+   "tag": "10  OUT OF NOISE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.34
+   },
+   "photo": "robot",
+   "print": "robot",
+   "photoX": 0.55
+  }
+ ]
+}
