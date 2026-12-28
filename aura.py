@@ -406,7 +406,22 @@ def main():
     produce.add_argument("--review", type=Path)
     produce.add_argument("--online", action="store_true")
     produce.add_argument("--until", choices=planner.STEPS, default="qa")
+    revise = cmd.add_parser("revise", help="produce an edited brief and rebuild only what changed")
+    revise.add_argument("id", help="project to compare with")
+    revise.add_argument("new_id")
+    revise.add_argument("spec", type=Path)
+    revise.add_argument("--review", type=Path)
+    revise.add_argument("--online", action="store_true")
+    revise.add_argument("--until", choices=planner.STEPS, default="qa")
+    cmd.add_parser("cache", help="show the size of the reusable scene store")
     a = parser.parse_args()
+    if a.op == "revise":
+        import orchestrator
+        return orchestrator.revise(a.id, a.new_id, a.spec, a.until, a.review, a.online)
+    if a.op == "cache":
+        import scene_cache
+        store = scene_cache.default()
+        return store.report() if store else dict(enabled=False)
     if a.op=="benchmark-results":
         import production_benchmark
         return production_benchmark.summarize(a.csv)
@@ -509,7 +524,8 @@ def dispatch(a):
         return product.run(a.spec, a.folder, a.cpu, a.preview)
     if a.op == "render":
         import production
-        return production.render(a.timeline, a.output, a.frame)
+        import scene_cache
+        return production.render(a.timeline, a.output, a.frame, scene_cache.default())
     if a.op == "analyze-video":
         import video_analysis
         profile=None

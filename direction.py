@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import wave
 
 import voice
 from voice_edit import ff, write
@@ -19,6 +20,7 @@ MODES = {
 PRESETS = ("veriova", "biz-blitz")
 STYLE = "Warm male Hindi documentary narrator"
 LEVEL_DBFS = -20.0  # spoken level each cue is matched to before its delivery gain
+FPS = 30  # video rate the storyboard is timed in
 LEVEL_LIMIT = 12.0  # most a single cue may be moved to reach it
 
 
@@ -72,7 +74,7 @@ def validate(cues):
             raise ValueError(f"Invalid direction cue {i}")
 
 
-def render(engine, script, folder, *, selector=None, profile=None):
+def render(engine, script, folder, *, selector=None, profile=None, cache=None):
     import numpy as np
     dest = Path(folder).absolute()
     if dest.exists() or dest.is_symlink():
@@ -81,12 +83,9 @@ def render(engine, script, folder, *, selector=None, profile=None):
     validate(cues)
     voiced = speech(engine, profile)
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    try:
-        model = voice.load_model(engine) if selector is None else None
-    except ImportError as exc:
-        raise ValueError("Missing speech dependency: " + str(exc)) from exc
+    model = None
     dest.parent.mkdir(parents=True, exist_ok=True)
-    chunks, flats, timeline, cursor, rate = [], [], [], 0, None
+    chunks, flats, timeline, reused, cursor, rate = [], [], [], [], 0, None
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         out = Path(temp)/"takes"
         out.mkdir()
@@ -95,9 +94,24 @@ def render(engine, script, folder, *, selector=None, profile=None):
             style = f"{voiced['style']}, {hint}" if engine == "voxcpm2" else None
             raw = out/f"line-{i:02}.wav"
             if selector is None:
-                samples, hz = voice.synth(engine, cue["text"].strip(), "hi",
-                                          speaker=voiced["speaker"], style=style, model=model)
-                voice.export(samples, hz, raw)
+                name = None
+                if cache:
+                    import scene_cache
+                    name = scene_cache.take(engine, cue["text"].strip(), voiced["speaker"], style)
+                if cache and cache.get(name, raw):
+                    reused.append(i)
+                    with wave.open(str(raw), "rb") as w:
+                        hz = w.getframerate()
+                else:
+                    try:
+                        model = model or voice.load_model(engine)
+                    except ImportError as exc:
+                        raise ValueError("Missing speech dependency: " + str(exc)) from exc
+                    samples, hz = voice.synth(engine, cue["text"].strip(), "hi",
+                                              speaker=voiced["speaker"], style=style, model=model)
+                    voice.export(samples, hz, raw)
+                    if cache:
+                        cache.put(name, raw)
             else:
                 hz = selector.pick(i, cue, style, raw, voiced["speaker"])
             if rate is not None and rate != hz:
@@ -122,6 +136,10 @@ def render(engine, script, folder, *, selector=None, profile=None):
                     level = max(-LEVEL_LIMIT, min(LEVEL_LIMIT,
                                                   LEVEL_DBFS-20*math.log10(loudness)))
             gap = round(rate*cue["pause_ms"]/1000)
+            if rate % FPS == 0:
+                # End every cue on a video frame, so changing one line cannot shift the
+                # rounding of the scenes after it.
+                audio = np.pad(audio, (0, -(len(audio)+gap) % (rate//FPS)))
             matched = audio*10**(level/20)
             chunks.extend([matched*10**(gain/20), np.zeros(gap)])
             flats.extend([matched, np.zeros(gap)])
@@ -151,6 +169,8 @@ def render(engine, script, folder, *, selector=None, profile=None):
                 (out/name).unlink()
             result["processed"] = dict(file="directed-processed.wav",
                                        preset=voiced["process"], eq=eq)
+        if cache:
+            result["reused_takes"] = reused
         if selector is not None:
             result["quality"] = selector.save(out)
         (out/"timeline.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")

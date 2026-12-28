@@ -176,7 +176,7 @@ def direct(shot,recipe):
                 plate=dict(kind="factory",recipe=recipe), rationale="Illustrative reconstruction")
 
 
-def materialize(spec,out,still=False):
+def materialize(spec,out,still=False,cache=None):
     from PIL import Image
     jobs=[]
     for i,shot in enumerate(spec["scenes"],1):
@@ -193,8 +193,17 @@ def materialize(spec,out,still=False):
     if not jobs:
         return
     import aura
-    aura.save(out/"sets.json",jobs)
+    import scene_cache
     import shutil
+    pending=[]
+    for job in jobs:
+        name=scene_cache.plate(job["recipe"],job["frames"]) if cache else None
+        job["reused"]=bool(cache and cache.get(name,out/job["folder"]))
+        if not job["reused"]:pending.append((name,job))
+    aura.save(out/"plates.json",jobs)
+    if not pending:
+        return
+    aura.save(out/"sets.json",[job for _,job in pending])
     if not shutil.which("blender"):
         raise ValueError("Blender missing from PATH. Use --mode plan or install Blender for rendering.")
     with (out/"blender.log").open("w",encoding="utf8") as log:
@@ -203,12 +212,13 @@ def materialize(spec,out,still=False):
                          stdout=log,stderr=subprocess.STDOUT)
     if r.returncode:
         raise ValueError(f"Blender failed. See {out/'blender.log'}")
-    for job in jobs:
+    for name,job in pending:
         for n in range(1,job["frames"]+1):
             with Image.open(out/job["folder"]/f"shot-{n:04}.png") as im:
                 if im.size!=(720,1280):
                     raise ValueError("Unexpected plate size")
                 im.verify()
+        if cache:cache.put(name,out/job["folder"])
 
 
 def run(script,out,mode,designer=None,compose=False):

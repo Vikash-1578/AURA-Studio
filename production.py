@@ -253,7 +253,48 @@ def compose(spec, frame, folder):
     return motion.grain(canvas, shot["grain"]) if shot.get("grain") else canvas
 
 
-def render(path, output, still=None):
+def encoder(ff, fps):
+    return [ff, "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", "720x1280", "-r", str(fps), "-i", "pipe:0"]
+
+
+def pipe(args, frames):
+    with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
+        try:
+            for image in frames:
+                proc.stdin.write(image.tobytes())
+            proc.stdin.close()
+            if proc.wait(timeout=90):
+                raise ValueError("Encoder failed")
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+
+
+def segments(spec, folder, tmp, ff, cache):
+    """Encode each scene to its own file, taking unchanged scenes from the cache."""
+    import scene_cache
+    rows, start = [], 0
+    for i, shot in enumerate(spec["scenes"]):
+        before = frame_image(spec, start-1, folder) if start and shot.get("tear_in", 0) else None
+        name = scene_cache.scene(spec, i, folder, before)
+        clip = tmp/f"scene-{i:03}.mp4"
+        reused = cache.get(name, clip)
+        if not reused:
+            # No B-frames: every scene starts at zero and joins without a timestamp gap.
+            pipe(encoder(ff, spec["fps"])+["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                 "-bf", "0", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip)],
+                 (frame_image(spec, n, folder, before) for n in range(start, start+shot["frames"])))
+            cache.put(name, clip)
+        rows.append(dict(id=shot["id"], frames=shot["frames"], reused=reused,
+                         sha256=scene_cache.digest(clip)))
+        start += shot["frames"]
+    (tmp/"scenes.txt").write_text("".join(f"file 'scene-{i:03}.mp4'\n" for i in range(len(rows))),
+                                  encoding="utf8", newline="\n")
+    return rows
+
+
+def render(path, output, still=None, cache=None):
     try:
         import night_art
     except ModuleNotFoundError as exc:
@@ -267,6 +308,7 @@ def render(path, output, still=None):
     path, output = Path(path).resolve(), Path(output).absolute()
     spec = load(path)
     count = sum(s["frames"] for s in spec["scenes"])
+    rows = None
     if output.exists() or output.is_symlink():
         raise ValueError("Choose a new output path")
     if output.suffix.lower() != (".png" if still is not None else ".mp4"):
@@ -279,8 +321,13 @@ def render(path, output, still=None):
             ff, probe = shutil.which("ffmpeg"), shutil.which("ffprobe")
             if not ff or not probe:
                 raise ValueError("FFmpeg and FFprobe required")
-            args = [ff, "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                    "-s", "720x1280", "-r", str(spec["fps"]), "-i", "pipe:0"]
+            if cache:
+                parts = Path(tmp) / "scenes"
+                parts.mkdir()
+                rows = segments(spec, path.parent, parts, ff, cache)
+                args = [ff, "-nostdin", "-v", "error", "-f", "concat", "-i", str(parts/"scenes.txt")]
+            else:
+                args = encoder(ff, spec["fps"])
             if spec.get("foley") in ("rail", "paper"):
                 if spec["foley"] == "rail":
                     from night_art import rail
@@ -289,22 +336,20 @@ def render(path, output, still=None):
                 wav = Path(tmp) / "rail.wav"
                 rail(wav, count/spec["fps"])
                 args += ["-i", str(wav), "-c:a", "aac", "-b:a", "160k"]
-            args += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt",
-                     "yuv420p", "-movflags", "+faststart", str(movie)]
-            with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
-                try:
+            if cache:
+                subprocess.run(args+["-c:v", "copy", "-movflags", "+faststart", str(movie)],
+                               check=True, timeout=300)
+            else:
+                args += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt",
+                         "yuv420p", "-movflags", "+faststart", str(movie)]
+                def sequence():
                     old = last = None
                     for n in range(count):
                         if locate(spec,n)[1] == 0:
                             old = last
                         last = frame_image(spec, n, path.parent, old)
-                        proc.stdin.write(last.tobytes())
-                    proc.stdin.close()
-                    if proc.wait(timeout=90):
-                        raise ValueError("Encoder failed")
-                finally:
-                    if proc.poll() is None:
-                        proc.kill()
+                        yield last
+                pipe(args, sequence())
             decoded = subprocess.check_output([probe, "-v", "error", "-select_streams", "v:0",
                 "-count_frames", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0",
                 str(movie)], timeout=120)
@@ -315,4 +360,8 @@ def render(path, output, still=None):
             os.rename(movie, output)
         else:
             os.link(movie, output)
-    return dict(output=str(output), frames=count if still is None else 1, fps=spec["fps"])
+    result = dict(output=str(output), frames=count if still is None else 1, fps=spec["fps"])
+    if rows is not None:
+        result.update(scenes=rows, reused=sum(r["reused"] for r in rows),
+                      rendered=sum(not r["reused"] for r in rows))
+    return result

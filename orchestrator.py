@@ -80,6 +80,40 @@ def run(key, spec, until="qa", review=None, online=False):
                 publish=False)
 
 
+def revise(old, new, spec, until="qa", review=None, online=False):
+    """Produce an edited, freshly checked brief as a new project and report what it reused.
+
+    New wording needs its own evidence, so the fact check runs as for any brief. The old
+    project is never touched. Repeat the command to resume after fixing a blocked stage.
+    """
+    data = json.loads(Path(spec).read_text(encoding="utf-8-sig"))
+    base, _ = aura.state(old)
+    if (base["channel"], base["brief"]) != (data["channel"], data["brief"]):
+        raise ValueError("Keep the channel and brief of the project being revised")
+    if old == new:
+        raise ValueError("Choose a new project ID. The previous version is kept for comparison.")
+    if not aura.project(new).exists():
+        aura.create(SimpleNamespace(id=new, channel=data["channel"], brief=data["brief"]))
+    result = run(new, spec, until, review, online)
+    result.update(previous=old, changes=compare(old, result["artifacts"]))
+    return result
+
+
+def compare(old, artifacts):
+    """Which scenes of the new cut are byte-identical to the previous one."""
+    root = aura.project(old)
+    done = planner.replay(aura.state(old)[1])
+    if "scenes" not in done or "scenes" not in artifacts:
+        return None
+    path = (root/done["scenes"]["evidence"]).parent/"render.json"
+    if not path.is_file():
+        return None
+    earlier = {r["id"]:r["sha256"] for r in aura.read(path).get("scenes", [])}
+    rows = aura.read(Path(artifacts["scenes"])/"render.json").get("scenes", [])
+    return dict(unchanged=[r["id"] for r in rows if earlier.get(r["id"]) == r["sha256"]],
+                changed=[r["id"] for r in rows if earlier.get(r["id"]) != r["sha256"]])
+
+
 def inventory(root, folder):
     return {p.relative_to(folder).as_posix(): planner.fingerprint(root, p.relative_to(root).as_posix())
             for p in folder.rglob("*") if p.is_file() and p != folder/"evidence.json"}
@@ -145,8 +179,9 @@ def execute(stage, data, prev, out):
             aura.save(out/"voice.json", voice)
     elif stage == "voice":
         import direction
+        import scene_cache
         direction.render(data["engine"], prev["storyboard"]/"voice.json", out/"takes",
-                         profile=voice_profile(data))
+                         profile=voice_profile(data), cache=scene_cache.default())
     else:
         finish(stage, data, prev, out)
 
@@ -174,7 +209,9 @@ def finish(stage, data, prev, out):
         ideas = aura.read(prev["storyboard"]/"board.json")
         spec = creative.timeline(ideas, board, layers)
         import asset_factory
-        asset_factory.materialize(spec,out)
+        import scene_cache
+        cache = scene_cache.default()
+        asset_factory.materialize(spec,out,cache=cache)
         if any(layer["kind"]=="field" for layer in layers):
             import field_media
             field_media.snapshot(data["beats"],prev["research"],out)
@@ -188,7 +225,7 @@ def finish(stage, data, prev, out):
         aura.save(out/"timeline.json", spec)
         aura.save(out/"visual-review.json", creative.inspect(spec,out))
         aura.save(out/"sound.json", score)
-        production.render(out/"timeline.json", out/"silent.mp4")
+        aura.save(out/"render.json", production.render(out/"timeline.json", out/"silent.mp4", cache=cache))
     elif stage == "mix":
         sound_design.mix(prev["scenes"]/"sound.json", takes, out/"mix")
     elif stage == "edit":

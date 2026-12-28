@@ -4,6 +4,20 @@ Open the desktop console with `python aura.py desktop`. Use `python aura.py read
 
 For per-video click-through rate, average percentage viewed, revenue per thousand views and profit in INR, run `python aura.py economics examples/channel-results.csv`. The example uses fictional data. Replace it with one row per video over the same reporting period. Enter clicks from counted impressions and total watch minutes across views. Include all attributable costs for that period.
 
+## Change one line without rebuilding the film
+
+Edit the line in a copy of the brief, refresh its evidence with `gather` or a new `--review`, then run:
+
+```sh
+python aura.py revise OLD-ID NEW-ID edited-brief.json
+```
+
+The old project stays as it was. Voice takes, Blender plates and encoded scenes that did not change are reused, and the result lists which scenes are identical. The sound mix and final join are always rebuilt. New wording never skips the fact check.
+
+Reuse also applies to `produce` and `render`. A scene is rebuilt when its content, an asset, a font, the drawing code or a tool version changes. A scene that wipes in from the previous one is rebuilt if the last frame of that scene changes. A sentence may also move the automatic visual choice of its neighbour.
+
+Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first. `python aura.py cache` shows the size. Set AURA_CACHE=off for a clean render. The folder can be deleted at any time.
+
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 
 [Compose full 3D scenes from script lines](SCENES.md)
