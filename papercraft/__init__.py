@@ -1,4 +1,4 @@
-"""Paper collage films from a brief: thirty paper sets, real photographs, no Blender.
+"""Paper collage films from a brief: thirty-eight paper sets, real photographs, no Blender.
 
     python aura.py papercraft setup
     python aura.py papercraft styles
@@ -57,6 +57,14 @@ STYLES = {
     "postcard": "A postcard that turns to its written side",
     "scroll": "A scroll rolling open down the frame",
     "stickers": "Stickers leaving their sheet and landing",
+    "quill": "Paper strips rolling into coils around the subject",
+    "kirigami": "One cut sheet whose blocks stand up as it opens",
+    "marble": "Colours swirling on water behind a lifted print",
+    "weave": "Two photographs woven from strips",
+    "bunting": "Cut-paper banners swinging on a string",
+    "cutaway": "Coloured sheets cut away until the photo shows",
+    "star": "A folded paper star that opens around a picture",
+    "emboss": "A picture pressed into blank paper by a plate",
 }
 # Which picture names a style reads, so a brief is checked before anything is drawn.
 NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo", "cover", "inside"),
@@ -68,11 +76,13 @@ NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo
          "bars": ("card", "bars"), "wheel": ("card", "items"), "diorama": ("photo", "items"), "fold": ("photo", "print"),
          "comic": ("items",), "mosaic": ("card", "print"), "recipe": ("photo", "title", "steps"), "journal": ("items",),
          "envelope": ("photo", "items"), "postcard": ("photo", "print"), "scroll": ("photo", "print"),
-         "stickers": ("photo", "items")}
+         "stickers": ("photo", "items"), "quill": ("card", "print"), "kirigami": ("print",), "marble": ("print",),
+         "weave": ("print", "second"), "bunting": ("card", "items"), "cutaway": ("print",), "star": ("photo", "print"),
+         "emboss": ("print",)}
 SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing")
 LISTS = ("back", "sheets", "plates")
 MAKES = ("photo", "torn", "cutout", "halftone", "trace", "silhouette", "ridge", "pieces",
-         "crumple", "window", "card", "strip")
+         "crumple", "window", "card", "strip", "emboss")
 LABELS = {"_paper": (240, 232, 214), "_red": (190, 44, 38), "_amber": (232, 163, 61), "_black": (34, 31, 29)}
 
 
@@ -211,7 +221,7 @@ def _make(folder, spec):
         return [(stock.strip(spec["colour"], *(spec.get("size") or (980, 250)), seed), {})]
     if make == "window":
         return [(stock.window(spec["colour"], spec.get("hole", .36), seed), {})]
-    if make in ("cutout", "silhouette") or (make in ("halftone", "trace") and spec.get("subject")):
+    if make in ("cutout", "silhouette") or (make in ("halftone", "trace", "emboss") and spec.get("subject")):
         rgba = _crop(_subject(folder, spec), spec.get("crop"))
         if make == "cutout":
             return [(stock.cutout(rgba, int(spec.get("width", 900)), int(spec.get("border", 22)),
@@ -226,6 +236,9 @@ def _make(folder, spec):
             out = stock.screen(rgba[..., :3], spec.get("cell", 9), spec.get("angle", 45), spec.get("ink", (24, 22, 20)))
             out[..., 3] = (out[..., 3].astype(np.float32)*(rgba[..., 3]/255)).astype(np.uint8)
             return [(out, {})]
+        if make == "emboss":
+            rgba = cv2.copyMakeBorder(rgba, 40, 40, 40, 40, cv2.BORDER_CONSTANT)
+            return [(stock.emboss(rgba[..., :3], rgba[..., 3], spec.get("depth", 1)), {})]
         return [(stock.trace(rgba[..., :3], rgba[..., 3], spec.get("ink", (38, 44, 58))), {})]
     if spec.get("file"):
         rgb = _crop(_load(folder, spec["file"])[..., :3], spec.get("crop"))
@@ -244,6 +257,8 @@ def _make(folder, spec):
         return [(stock.screen(rgb, spec.get("cell", 9), spec.get("angle", 45), spec.get("ink", (24, 22, 20))), {})]
     if make == "trace":
         return [(stock.trace(rgb, None, spec.get("ink", (38, 44, 58))), {})]
+    if make == "emboss":
+        return [(stock.emboss(rgb, None, spec.get("depth", 1)), {})]
     if make == "ridge":
         return [(stock.ridge(rgb, spec.get("level", 95)), {})]
     art = stock.tone(rgb, spec.get("tone", "mono"), spec.get("contrast", 1.2), spec.get("gain", 1)) if spec.get("file") else rgb

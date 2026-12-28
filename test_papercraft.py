@@ -11,6 +11,7 @@ from papercraft import fonts
 
 HERE = Path(__file__).resolve().parent
 EXAMPLE = json.loads((HERE/"papercraft/examples/cooper.json").read_text(encoding="utf-8"))
+CRAFT = json.loads((HERE/"papercraft/examples/apollo-craft.json").read_text(encoding="utf-8"))
 MORE = json.loads((HERE/"papercraft/examples/apollo.json").read_text(encoding="utf-8"))
 try:
     import cv2
@@ -39,16 +40,16 @@ class BriefTests(unittest.TestCase):
             pc.validate(brief)
         return str(caught.exception)
 
-    def test_the_two_examples_show_every_style_once(self):
+    def test_the_examples_show_every_style_once(self):
         shown = []
-        for brief in (EXAMPLE, MORE):
+        for brief in (EXAMPLE, MORE, CRAFT):
             pc.validate(copy.deepcopy(brief))
             shown += [s["style"] for s in brief["scenes"]]
         self.assertEqual(sorted(shown), sorted(pc.STYLES))
-        self.assertEqual(len(pc.STYLES), 30)
+        self.assertEqual(len(pc.STYLES), 38)
 
     def test_styles_named_in_python_exist_in_the_page(self):
-        code = "".join((HERE/"papercraft"/n).read_text(encoding="utf-8") for n in ("styles.js", "more.js"))
+        code = "".join((HERE/"papercraft"/n).read_text(encoding="utf-8") for n in ("styles.js", "more.js", "craft.js"))
         self.assertEqual(sorted(re.findall(r"^STYLES\.(\w+) =", code, re.M)), sorted(pc.STYLES))
         self.assertEqual(sorted(pc.NEEDS), sorted(pc.STYLES))
 
@@ -190,7 +191,7 @@ class FilmTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.media = Path(cls.tmp.name)
         y, x = np.mgrid[0:900, 0:900]
-        for i, name in enumerate({s[k] for b in (EXAMPLE, MORE) for s in b["pictures"].values() for k in ("file", "cut") if s.get(k)}):
+        for i, name in enumerate({s[k] for b in (EXAMPLE, MORE, CRAFT) for s in b["pictures"].values() for k in ("file", "cut") if s.get(k)}):
             wave = 127+90*np.sin(x/(23+i)+i)*np.cos(y/(31+i))
             image = np.dstack([wave, 255-wave, (x+y)/7.1]).clip(0, 255).astype(np.uint8)
             if name.endswith(".png"):
@@ -205,11 +206,11 @@ class FilmTests(unittest.TestCase):
         self.addCleanup(setattr, pc, "prepare", real)
         pc.prepare = lambda brief, media: real(brief, media, self.media/"cache")
 
-    def test_all_thirty_sets_draw_a_picture(self):
-        for name, brief in (("first", EXAMPLE), ("more", MORE)):
+    def test_all_sets_draw_a_picture(self):
+        for name, brief in (("first", EXAMPLE), ("more", MORE), ("craft", CRAFT)):
             out = self.media/(name+".jpg")
             times = [(i, round((s["start"]+(s["end"]-s["start"])*.6)*30)) for i, s in enumerate(brief["scenes"])]
-            self.assertEqual(pc.sheet(brief, out, self.media, times=times)["frames"], 15)
+            self.assertEqual(pc.sheet(brief, out, self.media, times=times)["frames"], len(times))
             sheet = cv2.imread(str(out))
             for i, scene in enumerate(brief["scenes"]):
                 y, x = i//10*480, i % 10*270

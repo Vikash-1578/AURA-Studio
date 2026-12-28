@@ -168,6 +168,17 @@ def trace(rgb, alpha=None, ink=(38, 44, 58)):
     return np.dstack([np.full((h, w, 3), ink, np.float32), line.clip(0, 1)*255]).astype(np.uint8)
 
 
+def emboss(rgb, alpha=None, depth=1.0):
+    """The photograph as relief in blank paper: only light and shade, no ink."""
+    grey = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    inside = np.ones_like(grey) if alpha is None else (alpha > 128).astype(np.float32)
+    height = cv2.GaussianBlur((90+grey*.55)*inside, (0, 0), 2.2)+cv2.GaussianBlur(inside*150, (0, 0), 5)
+    light = (cv2.Sobel(height, cv2.CV_32F, 1, 0, ksize=3)+cv2.Sobel(height, cv2.CV_32F, 0, 1, ksize=3))*depth
+    level = np.clip(light/75, -1, 1)
+    colour = np.where(level > 0, 255, 74).astype(np.uint8)
+    return np.dstack([colour, colour, (colour*.93).astype(np.uint8), (np.abs(level)**.8*225).astype(np.uint8)])
+
+
 def silhouette(alpha, soft=0.0):
     a = alpha.astype(np.float32)
     if soft:

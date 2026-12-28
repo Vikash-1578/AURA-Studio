@@ -96,6 +96,15 @@ def cues(brief):
         if s["style"] == "wall":
             for j in range(4):
                 add("rip", s.get("tear", s["start"]+1.1)+j*.17, .42, .3)
+        craft = {"quill": ("rustle", 7, .2), "weave": ("whoosh", 8, .24), "cutaway": ("rip", 5, .3), "star": ("rustle", 5, .3)}
+        if s["style"] in craft:
+            kind, count, gain = craft[s["style"]]
+            for j in range(count):
+                add(kind, s["start"]+.1+j*s.get("over", 1.5)/count, gain, .3)
+        if s["style"] == "kirigami":
+            add("rustle", s["start"]+.2, .5, .8)
+        if s["style"] == "emboss":
+            add("slap", s.get("press", s["start"]+.55), .95)
         if s["style"] == "flipbook":
             for j in range(int((s["end"]-s["start"]-.25)/.1333)):
                 add("tick", s["start"]+.15+j*.1333, .5)

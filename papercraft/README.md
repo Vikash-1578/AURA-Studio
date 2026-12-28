@@ -1,4 +1,4 @@
-# Papercraft: thirty paper styles without Blender
+# Papercraft: thirty-eight paper styles without Blender
 
 A film made of paper, from a JSON brief and real photographs. Photographs are torn, cut out, traced or printed in halftone. Each scene is one paper set, and scenes change by a rip, a page peel, a sheet dropped on top or an object crossing the lens. Everything runs on this computer. No image model is used, and a missing photograph stops the render.
 
@@ -59,8 +59,16 @@ python aura.py papercraft render papercraft/examples/cooper.json renders/paper.m
 | `postcard` | A picture that turns to its written side | A place and a date | Long messages |
 | `scroll` | A scroll rolling open | History, honours, lists of deeds | Modern subjects |
 | `stickers` | Stickers leaving their sheet | Four objects, the last scene | Sad subjects |
+| `quill` | Strips rolling into coils around a cut-out | One subject, a celebration | Serious news |
+| `kirigami` | A cut sheet whose blocks stand up as it opens | Cities, buildings, growth | Close-up faces |
+| `marble` | Colours swirling on water behind a print | Dreams, change, a title | Facts and figures |
+| `weave` | Two photographs woven from strips | Two sides of one story | Small detail |
+| `bunting` | Cut-paper banners swinging on a string | Festivals, up to six pictures | Tension |
+| `cutaway` | Coloured sheets cut away to the photo | A reveal, going deeper | Fast cuts under 2 s |
+| `star` | A folded paper star opening around a picture | One picture as the centre | Text |
+| `emboss` | A picture pressed into blank paper | Quiet moments, honours | Busy photographs |
 
-Two examples show every style: `examples/cooper.json` has the first fifteen and `examples/apollo.json` the rest, with public-domain NASA photographs.
+Three examples show every style: `examples/cooper.json` has the first fifteen. `examples/apollo.json` and `examples/apollo-craft.json` have the rest, with public-domain NASA photographs.
 
 ## Your own colours
 
@@ -87,7 +95,7 @@ Hindi works in every set. A typeface without Hindi letters borrows them from a m
 ## The brief
 
 - `credits` holds title, author, licence and source for each file. A picture without a credit is refused.
-- `pictures` names each paper piece and how it is made: `photo`, `torn`, `cutout`, `halftone`, `trace`, `silhouette`, `ridge`, `pieces`, `crumple`, `window`, `card` or `strip`. Cut-outs need a transparent PNG in `cut`, or rembg installed. `tone` is `mono`, `red`, `night` or `colour`.
+- `pictures` names each paper piece and how it is made: `photo`, `torn`, `cutout`, `halftone`, `trace`, `silhouette`, `ridge`, `pieces`, `crumple`, `window`, `card`, `strip` or `emboss`. Cut-outs need a transparent PNG in `cut`, or rembg installed. `tone` is `mono`, `red`, `night` or `colour`.
 - `scenes` run back to back. Each has a `style`, `start`, `end`, its pictures, and entries with a time `t` on the film's clock. `cut` describes how the scene arrives: `rip`, `peel`, `drop`, `sweep` with a cut-out in `thing`, or `cut`.
 - `tag` prints a small label in the corner. It is there for the demo. Leave it out of a real film.
 

@@ -23,7 +23,7 @@ SUITES = {
     "casefile": ("test_casefile", ("casefile/__init__.py","casefile/shots.js","casefile/more.js","casefile/examples/cooper-more.json","casefile/page.html",
         "casefile/examples/cooper.json","papercraft/__init__.py","papercraft/engine.js","papercraft/sound.py")),
     "papercraft": ("test_papercraft", ("papercraft/__init__.py","papercraft/stock.py","papercraft/transitions.py","papercraft/fonts.py",
-        "papercraft/sound.py","papercraft/engine.js","papercraft/styles.js","papercraft/more.js","papercraft/examples/apollo.json","papercraft/page.html",
+        "papercraft/sound.py","papercraft/engine.js","papercraft/styles.js","papercraft/more.js","papercraft/craft.js","papercraft/examples/apollo-craft.json","papercraft/examples/apollo.json","papercraft/page.html",
         "papercraft/package.json","papercraft/package-lock.json","papercraft/examples/cooper.json")),
     "channel-economics": ("test_console", ("studio_console.py","production_benchmark.py","test_console.py")),
     "studio-console": ("test_console", ("studio_console.py","test_console.py")),

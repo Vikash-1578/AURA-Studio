@@ -1,0 +1,404 @@
+{
+ "title": "Apollo 11, eight paper crafts",
+ "channel": "demo",
+ "step": 15,
+ "credits": {
+  "launch.jpg": {
+   "title": "Apollo 11 Launch - GPN-2000-000628",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000628.jpg"
+  },
+  "liftoff.jpg": {
+   "title": "Launch of the Saturn V with Apollo 11",
+   "author": "NASA, uploaded by Cygni_18",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Launch_of_the_Saturn_V_with_Apollo_11_(48300001196).jpg"
+  },
+  "aldrin.jpg": {
+   "title": "Aldrin Apollo 11",
+   "author": "Neil A. Armstrong",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg"
+  },
+  "earthrise.jpg": {
+   "title": "NASA-Apollo8-Dec24-Earthrise",
+   "author": "NASA/Bill Anders",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+  },
+  "crew.jpg": {
+   "title": "Apollo 11 Crew",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Crew.jpg"
+  },
+  "eagle.jpg": {
+   "title": "Eagle In Lunar Orbit - GPN-2000-001210",
+   "author": "NASA Michael Collins",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Eagle_In_Lunar_Orbit_-_GPN-2000-001210.jpg"
+  },
+  "parade.jpg": {
+   "title": "Apollo 11 ticker tape parade 2",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_ticker_tape_parade_2.jpg"
+  },
+  "flag.jpg": {
+   "title": "Buzz salutes the U.S. Flag",
+   "author": "NASA / Neil A. Armstrong",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Buzz_salutes_the_U.S._Flag.jpg"
+  },
+  "moon.jpg": {
+   "title": "AS11-44-6667 - Full Moon Photographed From Apollo 11 Spacecraft",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:AS11-44-6667_-_Full_Moon_Photographed_From_Apollo_11_Spacecraft.jpg"
+  },
+  "splash.jpg": {
+   "title": "Splashdown 3",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Splashdown_3.jpg"
+  }
+ },
+ "pictures": {
+  "sky": {
+   "make": "card",
+   "colour": [
+    88,
+    176,
+    208
+   ],
+   "seed": 1
+  },
+  "launch": {
+   "make": "photo",
+   "file": "launch.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1600
+   ],
+   "cy": 0.35
+  },
+  "crew": {
+   "make": "photo",
+   "file": "crew.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1400
+   ],
+   "cx": 0.47
+  },
+  "aldrin": {
+   "make": "photo",
+   "file": "aldrin.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1600
+   ],
+   "cx": 0.6,
+   "cy": 0.1
+  },
+  "earth": {
+   "make": "photo",
+   "file": "earthrise.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1440
+   ],
+   "cx": 0.75
+  },
+  "eagle": {
+   "make": "photo",
+   "file": "eagle.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1000
+   ],
+   "cy": 0.6
+  },
+  "flag": {
+   "make": "photo",
+   "file": "flag.jpg",
+   "tone": "colour",
+   "size": [
+    1100,
+    1300
+   ],
+   "cx": 0.55
+  },
+  "moon": {
+   "make": "photo",
+   "file": "moon.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1300
+   ]
+  },
+  "splash": {
+   "make": "photo",
+   "file": "splash.jpg",
+   "tone": "colour",
+   "size": [
+    1131,
+    1131
+   ]
+  },
+  "parade": {
+   "make": "photo",
+   "file": "parade.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1500
+   ],
+   "cx": 0.35
+  },
+  "rocketrelief": {
+   "make": "emboss",
+   "file": "aldrin.jpg",
+   "cut": "aldrin.png",
+   "subject": true,
+   "width": 900,
+   "depth": 1.1
+  },
+  "q_moon": {
+   "make": "cutout",
+   "file": "moon.jpg",
+   "cut": "moon.png",
+   "width": 800,
+   "border": 0,
+   "tone": "colour",
+   "whole": true
+  },
+  "k_parade": {
+   "make": "photo",
+   "file": "parade.jpg",
+   "tone": "colour",
+   "size": [
+    900,
+    900
+   ],
+   "cx": 0.35
+  },
+  "cream": {
+   "make": "card",
+   "colour": [
+    243,
+    233,
+    210
+   ],
+   "seed": 5
+  },
+  "w_up": {
+   "make": "photo",
+   "file": "liftoff.jpg",
+   "tone": "colour",
+   "size": [
+    900,
+    1200
+   ],
+   "cy": 0.25
+  },
+  "w_down": {
+   "make": "photo",
+   "file": "splash.jpg",
+   "tone": "colour",
+   "size": [
+    900,
+    1200
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "style": "quill",
+   "start": 0,
+   "end": 3.0,
+   "tag": "31  QUILLING",
+   "card": "cream",
+   "print": "q_moon",
+   "width": 600,
+   "words": [
+    {
+     "text": "THE MOON",
+     "t": 1.5,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "kirigami",
+   "start": 3.0,
+   "end": 6.0,
+   "tag": "32  STANDING CITY",
+   "cut": {
+    "type": "rip",
+    "angle": -34
+   },
+   "print": "launch",
+   "second": "k_parade",
+   "words": [
+    {
+     "text": "A CITY CHEERS",
+     "t": 4.4
+    }
+   ]
+  },
+  {
+   "style": "marble",
+   "start": 6.0,
+   "end": 8.9,
+   "tag": "33  MARBLED WATER",
+   "cut": {
+    "type": "drop"
+   },
+   "print": "earth",
+   "lift": 6.6,
+   "words": [
+    {
+     "text": "HOME, IN COLOUR",
+     "t": 7.4,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "weave",
+   "start": 8.9,
+   "end": 11.9,
+   "tag": "34  WOVEN PHOTOS",
+   "cut": {
+    "type": "peel",
+    "angle": 58,
+    "back": [
+     232,
+     163,
+     61
+    ]
+   },
+   "print": "w_up",
+   "second": "w_down",
+   "words": [
+    {
+     "text": "OUT AND BACK",
+     "t": 10.7
+    }
+   ]
+  },
+  {
+   "style": "bunting",
+   "start": 11.9,
+   "end": 14.9,
+   "tag": "35  CUT BANNERS",
+   "cut": {
+    "type": "drop"
+   },
+   "card": "sky",
+   "items": [
+    {
+     "photo": "crew",
+     "t": 11.95
+    },
+    {
+     "photo": "moon",
+     "t": 12.09
+    },
+    {
+     "photo": "flag",
+     "t": 12.23
+    },
+    {
+     "photo": "eagle",
+     "t": 12.37
+    },
+    {
+     "photo": "splash",
+     "t": 12.51
+    },
+    {
+     "photo": "parade",
+     "t": 12.65
+    }
+   ],
+   "words": [
+    {
+     "text": "WELCOME HOME",
+     "t": 13.3,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "cutaway",
+   "start": 14.9,
+   "end": 17.9,
+   "tag": "36  CUT LAYERS",
+   "cut": {
+    "type": "rip",
+    "angle": 30
+   },
+   "print": "aldrin",
+   "over": 1.6,
+   "words": [
+    {
+     "text": "LOOK CLOSER",
+     "t": 16.7,
+     "tone": "amber"
+    }
+   ],
+   "photoY": 1240
+  },
+  {
+   "style": "star",
+   "start": 17.9,
+   "end": 20.9,
+   "tag": "37  PAPER STAR",
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "launch",
+   "print": "crew",
+   "words": [
+    {
+     "text": "MISSION COMPLETE",
+     "t": 19.5
+    }
+   ]
+  },
+  {
+   "style": "emboss",
+   "start": 20.9,
+   "end": 23.9,
+   "tag": "38  EMBOSSED",
+   "cut": {
+    "type": "peel",
+    "angle": -58,
+    "back": [
+     31,
+     95,
+     107
+    ]
+   },
+   "print": "rocketrelief",
+   "width": 620,
+   "press": 21.4,
+   "words": [
+    {
+     "text": "38 PAPER STYLES",
+     "t": 22.6,
+     "tone": "black"
+    }
+   ]
+  }
+ ]
+}

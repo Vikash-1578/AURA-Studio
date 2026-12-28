@@ -376,7 +376,7 @@ def main():
         studio_tools.register(cmd.add_parser("tools"))
     if (ROOT/"papercraft").is_dir():
         import papercraft
-        papercraft.register(cmd.add_parser("papercraft", help="paper collage films in thirty styles"))
+        papercraft.register(cmd.add_parser("papercraft", help="paper collage films in thirty-eight styles"))
     if (ROOT/"casefile").is_dir():
         papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twenty shots"))
     story = cmd.add_parser("story")
