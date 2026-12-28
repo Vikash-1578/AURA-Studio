@@ -6,7 +6,7 @@ const TINT = { gold: GOLD, red: HOT, ice: ICE, green: LEAF, white: "#ffffff", bl
 const tint = (name, other = GOLD) => TINT[name] || (/^#/.test(name || "") ? name : other);
 const BITS = {}, LAND = {}, RAD = Math.PI / 180;
 const ease = p => { p = clamp(p); return p * p * (3 - 2 * p); };
-const outBack = p => { p = clamp(p); return 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2; };
+const outBack = p => { p = clamp(p); return Math.max(0, 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2); };
 const since = (t, from, over = .3) => clamp((t - from) / over);
 const mix = (a, b, p) => a + (b - a) * p;
 

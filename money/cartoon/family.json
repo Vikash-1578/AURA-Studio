@@ -1,0 +1,6 @@
+{"title": "Paper cartoon rooms", "sourced": [],
+"styles": {
+"office": ["The boss behind his desk", "photo", "tick"], "shop": ["Owner and customer at the counter", "photo", "ping"], "court": ["A judge with a hammer", "photo", "slap*2"], "meeting": ["Four people round a table", "photo", "rustle"],
+"factory": ["Workers, gears and a running belt", "photo thing", "tick*8"], "vault": ["A round vault door swings open", "photo", "engine"], "studio": ["A news desk with a screen", "photo board", "ping"], "street": ["A street where shops close", "photo names", "slap*2"],
+"stage": ["Curtains open on one person", "photo", "rustle*2"], "auction": ["Bidders raising cards", "photo bids", "slap*4"], "class": ["A lesson on the blackboard", "photo rows", "pen*4"], "phone": ["Two people on the phone", "photo", "ping*2"],
+"scales": ["Two things weighed", "photo sides", "slap"], "deal": ["A handshake", "photo pair", "step*4"], "lastday": ["The last day of a shop", "photo board", "thunder"]}}

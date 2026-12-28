@@ -1,0 +1,5 @@
+{"title": "Where the money goes", "sourced": ["leak","funnel","lift","inflation"],
+"styles": {
+"chain": ["Notes travel from hand to hand", "photo items"], "tree": ["One pot splits between many", "photo top items"], "loop": ["Money going round in a circle", "photo items", "tick*4"], "leak": ["A tank of cash with holes", "photo items total left"],
+"funnel": ["Many at the top, few at the bottom", "photo data", "slap*4"], "fish": ["A big company eats the small ones", "photo top items", "slap*3"], "belt": ["A conveyor that jams", "photo block", "tick*8"],
+"tide": ["The water drops and boats are stranded", "photo items water"], "lift": ["A lift between price floors", "photo floors to", "ping"], "inflation": ["A coin that buys less each year", "photo coin left years worth", "tick*10"]}}

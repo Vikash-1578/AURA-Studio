@@ -1,0 +1,9 @@
+{"title": "Money charts", "sourced": ["crash","climb","race","candles","skyline","coins","bills","waterfall","donut","treemap","gauge","odometer","window","cross","icons","receipt","ticker","slope","bubbles","slicednote","heartbeat"],
+"styles": {
+"crash": ["A line falling, red under it", "photo data"], "climb": ["A line rising, green under it", "photo data"], "race": ["Bars overtaking each other by year", "photo names frames"],
+"candles": ["Candles, one per day", "photo data", "tick*8"], "skyline": ["Bars as lit towers", "photo data", "slap*4"], "coins": ["Coins dropping into stacks", "photo data", "tick*12"],
+"bills": ["Bundles of notes piling up", "photo note data", "slap*6"], "waterfall": ["What adds and what takes away", "photo data", "slap*5"], "donut": ["Shares around a picture", "photo data"],
+"treemap": ["Blocks sized by share", "photo data", "slap*4"], "gauge": ["A needle in a danger dial", "photo range value"], "odometer": ["Big rolling digits", "photo to", "tick*14"],
+"window": ["The photograph shows through the rise", "photo data"], "cross": ["Two lines trading places", "photo lines"], "icons": ["Out of a hundred, some disappear", "photo of lost icon", "tick*12"],
+"receipt": ["A till prints where the money goes", "photo shop data", "tick*14"], "ticker": ["Share boards running past", "photo items"], "slope": ["Before and after", "photo ends data"],
+"bubbles": ["Bubbles sized by value", "photo data", "slap*4"], "slicednote": ["A banknote cut into shares", "photo note data", "rip*4"], "heartbeat": ["A heart monitor for a nervous market", "photo data", "ping*4"]}}

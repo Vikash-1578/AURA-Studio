@@ -24,6 +24,8 @@ Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first.
 
 [Make moving-map films in thirty styles from real satellite pictures](mapfilm/README.md)
 
+[Make business and money films in ninety-three shots](money/README.md)
+
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 
 [Compose full 3D scenes from script lines](SCENES.md)

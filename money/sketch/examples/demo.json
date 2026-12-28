@@ -1,0 +1,319 @@
+{
+ "look": "money-sketch",
+ "step": 30,
+ "credits": {
+  "nyse.jpg": {
+   "title": "Sign of the New York Stock Exchange, Broad Street",
+   "author": "Billie Grace Ward",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_New_York_Stock_Exchange,_Broad_Street.jpg"
+  },
+  "crowd.jpg": {
+   "title": "Crowds gathering outside New York Stock Exchange (2)",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange_(2).jpg"
+  },
+  "coins.jpg": {
+   "title": "A pile of Ukrainian currency coins",
+   "author": "Роман Рябенко",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_pile_of_Ukrainian_currency_coins.jpg"
+  },
+  "fed.jpg": {
+   "title": "Eccles Building (26088200676)",
+   "author": "Federalreserve",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"
+  },
+  "oldstore.jpg": {
+   "title": "Lelystad bijna gereed. Een supermarkt wordt ingericht, Bestanddeelnr 920-7403",
+   "author": "Ron Kroon / Anefo",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lelystad_bijna_gereed._Een_supermarkt_wordt_ingericht,_Bestanddeelnr_920-7403.jpg"
+  },
+  "mall.jpg": {
+   "title": "Israel Batch 3 (171)",
+   "author": "User:Mattes",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Israel_Batch_3_(171).JPG"
+  },
+  "burger.jpg": {
+   "title": "Lunch-fast-food-hamburger-bacon (24031285020)",
+   "author": "www.Pixel.la Free Stock Photos",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lunch-fast-food-hamburger-bacon_(24031285020).jpg"
+  },
+  "skyline.jpg": {
+   "title": "Manhattan Skyline (95010593)",
+   "author": "Sushant Sakhalkar",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_(95010593).jpeg"
+  },
+  "office.jpg": {
+   "title": "LOOM office workspaces",
+   "author": "Loominade",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:LOOM_office_workspaces.jpg"
+  },
+  "street.jpg": {
+   "title": "Milang. The Lake Hotel first licensed in 1856 just after the River Murray paddle steam trade began. Oldest part on the right. Additions made later in the 19th century. (29934439577)",
+   "author": "denisbin from Adelaide, Australia",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Milang._The_Lake_Hotel_first_licensed_in_1856_just_after_the_River_Murray_paddle_steam_trade_began._Oldest_part_on_the_right._Additions_made_later_in_the_19th_century._(29934439577).jpg"
+  }
+ },
+ "pictures": {
+  "nyse": {
+   "make": "photo",
+   "file": "nyse.jpg",
+   "tone": "colour"
+  },
+  "crowd": {
+   "make": "photo",
+   "file": "crowd.jpg",
+   "tone": "colour"
+  },
+  "coins": {
+   "make": "photo",
+   "file": "coins.jpg",
+   "tone": "colour"
+  },
+  "fed": {
+   "make": "photo",
+   "file": "fed.jpg",
+   "tone": "colour"
+  },
+  "oldstore": {
+   "make": "photo",
+   "file": "oldstore.jpg",
+   "tone": "colour"
+  },
+  "mall": {
+   "make": "photo",
+   "file": "mall.jpg",
+   "tone": "colour"
+  },
+  "burger": {
+   "make": "photo",
+   "file": "burger.jpg",
+   "tone": "colour"
+  },
+  "skyline": {
+   "make": "photo",
+   "file": "skyline.jpg",
+   "tone": "colour"
+  },
+  "office": {
+   "make": "photo",
+   "file": "office.jpg",
+   "tone": "colour"
+  },
+  "street": {
+   "make": "photo",
+   "file": "street.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "talk",
+   "start": 0,
+   "end": 2.6,
+   "tag": "01  TWO PEOPLE",
+   "cut": {
+    "type": "cut",
+    "over": 0.36
+   },
+   "photo": "office",
+   "lines": [
+    {
+     "t": 0.7,
+     "text": "Buy a franchise!"
+    },
+    {
+     "t": 1.3,
+     "text": "Who keeps the profit?"
+    }
+   ]
+  },
+  {
+   "style": "queue",
+   "start": 2.6,
+   "end": 5.3,
+   "tag": "02  SHRINKING QUEUE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "street",
+   "head": "The first year was great",
+   "name": "SUBS",
+   "of": 7,
+   "left": 2,
+   "below": "then they stopped coming"
+  },
+  {
+   "style": "napkin",
+   "start": 5.3,
+   "end": 7.9,
+   "tag": "03  NAPKIN CHART",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "burger",
+   "head": "Price of a Model T",
+   "prefix": "$",
+   "data": [
+    [
+     "1910",
+     950
+    ],
+    [
+     "1914",
+     490
+    ],
+    [
+     "1921",
+     355
+    ],
+    [
+     "1925",
+     290
+    ]
+   ],
+   "source": "Source: Model T price lists, 1909 to 1925"
+  },
+  {
+   "style": "seesaw",
+   "start": 7.9,
+   "end": 10.5,
+   "tag": "04  SEESAW",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "fed",
+   "head": "Who carries the risk?",
+   "sides": [
+    "the owner",
+    "the loan"
+   ]
+  },
+  {
+   "style": "snowball",
+   "start": 10.5,
+   "end": 13.2,
+   "tag": "05  SNOWBALL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "head": "Debt does not wait",
+   "prefix": "$",
+   "to": 9000,
+   "below": "it only grows",
+   "from": 100
+  },
+  {
+   "style": "ladder",
+   "start": 13.2,
+   "end": 16.0,
+   "tag": "06  BROKEN LADDER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "head": "Growing too fast",
+   "rungs": [
+    "1 shop",
+    "10 shops",
+    "100 shops",
+    "1,000 shops"
+   ],
+   "below": "one step too far"
+  },
+  {
+   "style": "balloon",
+   "start": 16.0,
+   "end": 18.7,
+   "tag": "07  THE BUBBLE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "word": "PRICE",
+   "below": "everyone keeps blowing"
+  },
+  {
+   "style": "mill",
+   "start": 18.7,
+   "end": 21.2,
+   "tag": "08  TREADMILL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oldstore",
+   "head": "Sales go up. So does the rent.",
+   "below": "same place, more tired"
+  },
+  {
+   "style": "crossroads",
+   "start": 21.2,
+   "end": 23.8,
+   "tag": "09  CROSSROADS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "mall",
+   "items": [
+    {
+     "t": 21.9,
+     "name": "CLOSE",
+     "note": "lose the shop"
+    },
+    {
+     "t": 22.3,
+     "name": "BORROW",
+     "note": "lose more later"
+    }
+   ]
+  },
+  {
+   "style": "equation",
+   "start": 23.8,
+   "end": 26.6,
+   "tag": "10  DO THE SUM",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "coins",
+   "head": "One bad month",
+   "rows": [
+    [
+     "Sales",
+     "$40k"
+    ],
+    [
+     "Costs",
+     "-$24k"
+    ],
+    [
+     "Rent + fees",
+     "-$17k"
+    ],
+    [
+     "Left",
+     "-$1k"
+    ]
+   ]
+  }
+ ]
+}

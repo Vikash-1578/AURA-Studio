@@ -1,0 +1,443 @@
+{
+ "look": "money-cartoon",
+ "step": 30,
+ "credits": {
+  "nyse.jpg": {
+   "title": "Sign of the New York Stock Exchange, Broad Street",
+   "author": "Billie Grace Ward",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_New_York_Stock_Exchange,_Broad_Street.jpg"
+  },
+  "crowd.jpg": {
+   "title": "Crowds gathering outside New York Stock Exchange (2)",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange_(2).jpg"
+  },
+  "gold.jpg": {
+   "title": "Gold bullion bars",
+   "author": "Stevebidmead",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gold_bullion_bars.jpg"
+  },
+  "coins.jpg": {
+   "title": "A pile of Ukrainian currency coins",
+   "author": "Роман Рябенко",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_pile_of_Ukrainian_currency_coins.jpg"
+  },
+  "fed.jpg": {
+   "title": "Eccles Building (26088200676)",
+   "author": "Federalreserve",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"
+  },
+  "modelt.jpg": {
+   "title": "A-line1913",
+   "author": "Ford company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:A-line1913.jpg"
+  },
+  "oil.jpg": {
+   "title": "Oil wells just offshore at Summerland, California, c.1915",
+   "author": "G.H. Eldridge (1854–1905)",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Oil_wells_just_offshore_at_Summerland,_California,_c.1915.jpg"
+  },
+  "oldstore.jpg": {
+   "title": "Lelystad bijna gereed. Een supermarkt wordt ingericht, Bestanddeelnr 920-7403",
+   "author": "Ron Kroon / Anefo",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lelystad_bijna_gereed._Een_supermarkt_wordt_ingericht,_Bestanddeelnr_920-7403.jpg"
+  },
+  "mall.jpg": {
+   "title": "Israel Batch 3 (171)",
+   "author": "User:Mattes",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Israel_Batch_3_(171).JPG"
+  },
+  "burger.jpg": {
+   "title": "Lunch-fast-food-hamburger-bacon (24031285020)",
+   "author": "www.Pixel.la Free Stock Photos",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lunch-fast-food-hamburger-bacon_(24031285020).jpg"
+  },
+  "ship.jpg": {
+   "title": "Eco mistral, Container Ship, IMO 1020643, Port of Rotterdam pic1",
+   "author": "Alfvanbeem",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eco_mistral,_Container_Ship,_IMO_1020643,_Port_of_Rotterdam_pic1.jpg"
+  },
+  "skyline.jpg": {
+   "title": "Manhattan Skyline (95010593)",
+   "author": "Sushant Sakhalkar",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_(95010593).jpeg"
+  },
+  "court.jpg": {
+   "title": "SECOND FLOOR, MUNICIPAL COURTROOM, VIEW OF AUDIENCE CHAIRS AND JUDGES BENCH - City Hall, Atlantic and Tennessee Avenues, Atlantic City, Atlantic County, NJ HABS NJ,1-ATCI,5-21",
+   "author": "Unknown",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:SECOND_FLOOR,_MUNICIPAL_COURTROOM,_VIEW_OF_AUDIENCE_CHAIRS_AND_JUDGES_BENCH_-_City_Hall,_Atlantic_and_Tennessee_Avenues,_Atlantic_City,_Atlantic_County,_NJ_HABS_NJ,1-ATCI,5-21.tif"
+  }
+ },
+ "pictures": {
+  "nyse": {
+   "make": "photo",
+   "file": "nyse.jpg",
+   "tone": "colour"
+  },
+  "crowd": {
+   "make": "photo",
+   "file": "crowd.jpg",
+   "tone": "colour"
+  },
+  "coins": {
+   "make": "photo",
+   "file": "coins.jpg",
+   "tone": "colour"
+  },
+  "fed": {
+   "make": "photo",
+   "file": "fed.jpg",
+   "tone": "colour"
+  },
+  "modelt": {
+   "make": "photo",
+   "file": "modelt.jpg",
+   "tone": "colour"
+  },
+  "oil": {
+   "make": "photo",
+   "file": "oil.jpg",
+   "tone": "colour"
+  },
+  "oldstore": {
+   "make": "photo",
+   "file": "oldstore.jpg",
+   "tone": "colour"
+  },
+  "mall": {
+   "make": "photo",
+   "file": "mall.jpg",
+   "tone": "colour"
+  },
+  "burger": {
+   "make": "photo",
+   "file": "burger.jpg",
+   "tone": "colour"
+  },
+  "ship": {
+   "make": "photo",
+   "file": "ship.jpg",
+   "tone": "colour"
+  },
+  "skyline": {
+   "make": "photo",
+   "file": "skyline.jpg",
+   "tone": "colour"
+  },
+  "gold": {
+   "make": "photo",
+   "file": "gold.jpg",
+   "tone": "colour"
+  },
+  "court": {
+   "make": "photo",
+   "file": "court.jpg",
+   "tone": "colour",
+   "crop": [
+    0.04,
+    0.04,
+    0.97,
+    0.95
+   ]
+  },
+  "burger_cut": {
+   "make": "subject",
+   "file": "burger.jpg",
+   "cut": "burger.png",
+   "width": 1000,
+   "tone": "colour",
+   "contrast": 1.15
+  }
+ },
+ "scenes": [
+  {
+   "style": "office",
+   "start": 0,
+   "end": 2.4,
+   "tag": "01  THE BOSS",
+   "cut": {
+    "type": "cut",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "lines": [
+    {
+     "text": "OPEN MORE\nSHOPS!",
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "style": "shop",
+   "start": 2.4,
+   "end": 5.0,
+   "tag": "02  THE SHOP",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "burger",
+   "lines": [
+    {
+     "text": "SEVEN\nDOLLARS",
+     "t": 2.7
+    },
+    {
+     "text": "LAST YEAR IT\nWAS FIVE!",
+     "t": 3.5
+    }
+   ]
+  },
+  {
+   "style": "court",
+   "start": 5.0,
+   "end": 7.6,
+   "tag": "03  THE COURT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "lines": [
+    {
+     "text": "ORDER!",
+     "t": 5.5,
+     "out": 6.2
+    },
+    {
+     "text": "WHERE IS\nTHE MONEY?",
+     "t": 6.2
+    }
+   ]
+  },
+  {
+   "style": "meeting",
+   "start": 7.6,
+   "end": 10.3,
+   "tag": "04  BOARD MEETING",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "lines": [
+    {
+     "text": "SELL?",
+     "t": 7.9,
+     "out": 8.6
+    },
+    {
+     "text": "NEVER.",
+     "t": 8.4,
+     "out": 9.1
+    },
+    {
+     "text": "RAISE\nPRICES!",
+     "t": 8.9
+    }
+   ]
+  },
+  {
+   "style": "factory",
+   "start": 10.3,
+   "end": 12.7,
+   "tag": "05  THE FACTORY",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "thing": "burger_cut",
+   "board": "1,000 A DAY"
+  },
+  {
+   "style": "vault",
+   "start": 12.7,
+   "end": 15.3,
+   "tag": "06  THE VAULT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "gold",
+   "lines": [
+    {
+     "text": "ALL OURS",
+     "t": 14.1
+    }
+   ]
+  },
+  {
+   "style": "studio",
+   "start": 15.3,
+   "end": 17.7,
+   "tag": "07  NEWS DESK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "board": "MARKET FALLS AGAIN"
+  },
+  {
+   "style": "street",
+   "start": 17.7,
+   "end": 20.4,
+   "tag": "08  CLOSING STREET",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "mall",
+   "names": [
+    "BOOKS",
+    "SHOES",
+    "TOYS"
+   ],
+   "closed": [
+    1,
+    0
+   ]
+  },
+  {
+   "style": "stage",
+   "start": 20.4,
+   "end": 22.9,
+   "tag": "09  ON STAGE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oil",
+   "lines": [
+    {
+     "text": "TRUST ME",
+     "t": 21.4
+    }
+   ]
+  },
+  {
+   "style": "auction",
+   "start": 22.9,
+   "end": 25.6,
+   "tag": "10  THE AUCTION",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "fed",
+   "bids": [
+    "$1 MILLION",
+    "$3 MILLION",
+    "$7 MILLION",
+    "$12 MILLION",
+    "SOLD!"
+   ]
+  },
+  {
+   "style": "class",
+   "start": 25.6,
+   "end": 28.3,
+   "tag": "11  THE LESSON",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "coins",
+   "rows": [
+    "Earn $100",
+    "Spend $120",
+    "Borrow $20",
+    "Pay it back... later?"
+   ]
+  },
+  {
+   "style": "phone",
+   "start": 28.3,
+   "end": 30.9,
+   "tag": "12  PHONE CALL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "lines": [
+    {
+     "text": "THE RENT\nIS DOUBLE",
+     "t": 28.6
+    },
+    {
+     "text": "WHAT?!",
+     "t": 29.6
+    }
+   ]
+  },
+  {
+   "style": "scales",
+   "start": 30.9,
+   "end": 33.3,
+   "tag": "13  WEIGHED UP",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "court",
+   "sides": [
+    {
+     "name": "ONE OWNER",
+     "who": "owner"
+    },
+    {
+     "name": "FEES"
+    }
+   ]
+  },
+  {
+   "style": "deal",
+   "start": 33.3,
+   "end": 35.8,
+   "tag": "14  THE HANDSHAKE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "ship",
+   "pair": [
+    "boss",
+    "owner"
+   ],
+   "board": "DEAL DONE"
+  },
+  {
+   "style": "lastday",
+   "start": 35.8,
+   "end": 38.5,
+   "tag": "15  LAST DAY",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oldstore",
+   "board": "CLOSING TODAY",
+   "lines": [
+    {
+     "text": "THIRTY YEARS...",
+     "t": 36.3
+    }
+   ]
+  }
+ ]
+}

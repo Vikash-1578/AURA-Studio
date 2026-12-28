@@ -15,3 +15,4 @@ To change a finished film, prefer `python aura.py revise OLD NEW brief.json` ove
 For a paper collage scene read papercraft/README.md. Its thirty-eight styles are for any channel and any subject. Every scene needs a real, credited photograph. Never replace a missing one with a generated image or an empty card. Draw a contact sheet with `python aura.py papercraft still` and look at it before a full render.
 For a black-and-white case-file scene read casefile/README.md. It is open to any channel too. Keep it apart from the paper styles: one film uses one look.
 For a map, route, globe or mountain scene read mapfilm/README.md. It is open to any channel. Check its note on borders before drawing India or any disputed line.
+For business, brand or finance scenes read money/README.md. Its seven families stay separate, and charts and papers must name their source.

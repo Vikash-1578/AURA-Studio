@@ -1,0 +1,6 @@
+{"title": "Papers and news", "sourced": ["headline","pile","filing","circled","scroller","post","mail","contract","ledger","clash","shredder","bill"],
+"styles": {
+"headline": ["A newspaper page with a marked headline", "photo text paper date"], "pile": ["Headlines landing on top of each other", "photo items"], "filing": ["A company paper, zooming to one line", "photo head text mark", "pen"],
+"circled": ["One phrase circled in red", "photo text mark", "pen"], "scroller": ["A web page scrolling to the line", "photo text address", "tick*10"], "post": ["A public post with a face", "photo face name date text"],
+"mail": ["An email typed out", "photo text from to subject", "tick*18"], "contract": ["An agreement being signed", "photo head text signer", "pen*2"], "ledger": ["An account book filled by hand", "photo head data", "pen*4"],
+"clash": ["Two statements against each other", "photo items"], "shredder": ["A paper going through the shredder", "photo head text", "rip*6"], "bill": ["An invoice adding up to a shock", "photo head data total", "tick*5"]}}

@@ -1,0 +1,7 @@
+{"title": "Dark cinema", "sourced": ["quote"],
+"styles": {
+"spotlight": ["A face comes out of the dark, one colour behind it", "person"], "eyes": ["Only the eyes, in a strip", "face"], "shape": ["A black shape, then the face", "photo person", "slap"],
+"block": ["A solid title crossed by light", "photo big", "slap"], "halves": ["Two faces split by a slanted line", "items", "slap"], "gallery": ["A wall of portraits, one lit", "items pick", "tick"],
+"filmstrip": ["Frames of film running past", "items", "tick*14"], "smoke": ["Smoke clearing off a photograph", "photo"], "depth": ["The person and the place move apart", "photo person"],
+"quote": ["A real quotation beside the face", "face text by", "tick*8"], "letters": ["The photograph inside a huge word", "photo big", "slap"], "web": ["One man in the middle of a web", "face items name"],
+"oldfilm": ["A worn projector print", "photo", "tick*16"], "shatter": ["The picture breaks like glass", "photo", "slap"], "burn": ["The picture burns away to another", "photo", "rustle*4"]}}

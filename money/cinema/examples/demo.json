@@ -1,0 +1,478 @@
+{
+ "look": "money-cinema",
+ "step": 30,
+ "credits": {
+  "nyse.jpg": {
+   "title": "Sign of the New York Stock Exchange, Broad Street",
+   "author": "Billie Grace Ward",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_New_York_Stock_Exchange,_Broad_Street.jpg"
+  },
+  "crowd.jpg": {
+   "title": "Crowds gathering outside New York Stock Exchange (2)",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange_(2).jpg"
+  },
+  "ford.jpg": {
+   "title": "Henry ford 1919 (cropped)",
+   "author": "Hartsook, photographer.",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_ford_1919_(cropped).jpg"
+  },
+  "modelt.jpg": {
+   "title": "A-line1913",
+   "author": "Ford company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:A-line1913.jpg"
+  },
+  "rockefeller.jpg": {
+   "title": "Portrait of 49-year-old John D. Rockefeller",
+   "author": "Unknown authorUnknown author",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_49-year-old_John_D._Rockefeller.jpg"
+  },
+  "morgan.jpg": {
+   "title": "J. P. Morgan in 1902 (cropped)",
+   "author": "Pach Brothers",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:J._P._Morgan_in_1902_(cropped).jpg"
+  },
+  "carnegie.jpg": {
+   "title": "Andrew Carnegie in National Portrait Gallery IMG 4441",
+   "author": "Unidentified painter",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Andrew_Carnegie_in_National_Portrait_Gallery_IMG_4441.JPG"
+  },
+  "edison.jpg": {
+   "title": "Thomas Edison2",
+   "author": "Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg"
+  },
+  "vanderbilt.jpg": {
+   "title": "Cornelius Vanderbilt Daguerrotype2",
+   "author": "Produced by Mathew Brady's studio, restored by Michel Vuijlsteke",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Cornelius_Vanderbilt_Daguerrotype2.jpg"
+  },
+  "oil.jpg": {
+   "title": "Oil wells just offshore at Summerland, California, c.1915",
+   "author": "G.H. Eldridge (1854–1905)",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Oil_wells_just_offshore_at_Summerland,_California,_c.1915.jpg"
+  },
+  "oldstore.jpg": {
+   "title": "Lelystad bijna gereed. Een supermarkt wordt ingericht, Bestanddeelnr 920-7403",
+   "author": "Ron Kroon / Anefo",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lelystad_bijna_gereed._Een_supermarkt_wordt_ingericht,_Bestanddeelnr_920-7403.jpg"
+  },
+  "mall.jpg": {
+   "title": "Israel Batch 3 (171)",
+   "author": "User:Mattes",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Israel_Batch_3_(171).JPG"
+  },
+  "ship.jpg": {
+   "title": "Eco mistral, Container Ship, IMO 1020643, Port of Rotterdam pic1",
+   "author": "Alfvanbeem",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eco_mistral,_Container_Ship,_IMO_1020643,_Port_of_Rotterdam_pic1.jpg"
+  },
+  "skyline.jpg": {
+   "title": "Manhattan Skyline (95010593)",
+   "author": "Sushant Sakhalkar",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_(95010593).jpeg"
+  },
+  "steel.jpg": {
+   "title": "Pittsburgh-steel-company-monessen-works-blast-furnace-no-1-and-no-2-donner-7",
+   "author": "Historic American Engineering Record, creator Pittsburgh Steel Company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Pittsburgh-steel-company-monessen-works-blast-furnace-no-1-and-no-2-donner-7.jpg"
+  }
+ },
+ "pictures": {
+  "nyse": {
+   "make": "photo",
+   "file": "nyse.jpg",
+   "tone": "colour"
+  },
+  "crowd": {
+   "make": "photo",
+   "file": "crowd.jpg",
+   "tone": "colour"
+  },
+  "modelt": {
+   "make": "photo",
+   "file": "modelt.jpg",
+   "tone": "colour"
+  },
+  "oil": {
+   "make": "photo",
+   "file": "oil.jpg",
+   "tone": "colour"
+  },
+  "oldstore": {
+   "make": "photo",
+   "file": "oldstore.jpg",
+   "tone": "colour"
+  },
+  "mall": {
+   "make": "photo",
+   "file": "mall.jpg",
+   "tone": "colour"
+  },
+  "ship": {
+   "make": "photo",
+   "file": "ship.jpg",
+   "tone": "colour"
+  },
+  "skyline": {
+   "make": "photo",
+   "file": "skyline.jpg",
+   "tone": "colour"
+  },
+  "steel": {
+   "make": "photo",
+   "file": "steel.jpg",
+   "tone": "colour",
+   "crop": [
+    0.03,
+    0.04,
+    0.97,
+    0.95
+   ]
+  },
+  "carnegie": {
+   "make": "photo",
+   "file": "carnegie.jpg",
+   "tone": "colour"
+  },
+  "edison": {
+   "make": "photo",
+   "file": "edison.jpg",
+   "tone": "colour"
+  },
+  "ford": {
+   "make": "photo",
+   "file": "ford.jpg",
+   "tone": "colour"
+  },
+  "morgan": {
+   "make": "photo",
+   "file": "morgan.jpg",
+   "tone": "colour"
+  },
+  "rockefeller": {
+   "make": "photo",
+   "file": "rockefeller.jpg",
+   "tone": "colour"
+  },
+  "vanderbilt": {
+   "make": "photo",
+   "file": "vanderbilt.jpg",
+   "tone": "colour"
+  },
+  "ford_cut": {
+   "make": "subject",
+   "file": "ford.jpg",
+   "cut": "ford.png",
+   "width": 1000,
+   "tone": "mono",
+   "contrast": 1.15
+  },
+  "rockefeller_cut": {
+   "make": "subject",
+   "file": "rockefeller.jpg",
+   "cut": "rockefeller.png",
+   "width": 1000,
+   "tone": "mono",
+   "contrast": 1.15
+  },
+  "vanderbilt_cut": {
+   "make": "subject",
+   "file": "vanderbilt.jpg",
+   "cut": "vanderbilt.png",
+   "width": 1000,
+   "tone": "mono",
+   "contrast": 1.15
+  }
+ },
+ "scenes": [
+  {
+   "style": "spotlight",
+   "start": 0,
+   "end": 2.4,
+   "tag": "01  SPOTLIGHT",
+   "cut": {
+    "type": "cut",
+    "over": 0.36
+   },
+   "person": "rockefeller_cut",
+   "name": "ROCKEFELLER",
+   "role": "STANDARD OIL"
+  },
+  {
+   "style": "eyes",
+   "start": 2.4,
+   "end": 4.8,
+   "tag": "02  ONLY THE EYES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "face": "morgan",
+   "eyeY": 0.405,
+   "zoom": 1.55,
+   "name": "J. P. MORGAN",
+   "role": "THE BANKER",
+   "accent": "gold"
+  },
+  {
+   "style": "shape",
+   "start": 4.8,
+   "end": 7.4,
+   "tag": "03  WHO IS HE?",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "person": "vanderbilt_cut",
+   "ask": "WHO OWNS THE RAILWAY?",
+   "name": "VANDERBILT"
+  },
+  {
+   "style": "block",
+   "start": 7.4,
+   "end": 9.8,
+   "tag": "04  SOLID TITLE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oil",
+   "big": "OIL",
+   "below": "THE FIRST GIANT FORTUNE",
+   "accent": "orange"
+  },
+  {
+   "style": "halves",
+   "start": 9.8,
+   "end": 12.2,
+   "tag": "05  TWO RIVALS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "items": [
+    {
+     "photo": "vanderbilt",
+     "name": "VANDERBILT",
+     "role": "RAILWAYS"
+    },
+    {
+     "photo": "rockefeller",
+     "name": "ROCKEFELLER",
+     "role": "OIL"
+    }
+   ]
+  },
+  {
+   "style": "gallery",
+   "start": 12.2,
+   "end": 14.8,
+   "tag": "06  WALL OF FACES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "pick": 3,
+   "items": [
+    {
+     "photo": "ford",
+     "name": "FORD"
+    },
+    {
+     "photo": "edison",
+     "name": "EDISON"
+    },
+    {
+     "photo": "morgan",
+     "name": "MORGAN"
+    },
+    {
+     "photo": "rockefeller",
+     "name": "ROCKEFELLER"
+    },
+    {
+     "photo": "carnegie",
+     "name": "CARNEGIE"
+    },
+    {
+     "photo": "vanderbilt",
+     "name": "VANDERBILT"
+    }
+   ]
+  },
+  {
+   "style": "filmstrip",
+   "start": 14.8,
+   "end": 17.5,
+   "tag": "07  FILM STRIP",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "items": [
+    {
+     "photo": "oil",
+     "name": "OIL"
+    },
+    {
+     "photo": "steel",
+     "name": "STEEL"
+    },
+    {
+     "photo": "modelt",
+     "name": "CARS"
+    },
+    {
+     "photo": "nyse",
+     "name": "SHARES"
+    }
+   ]
+  },
+  {
+   "style": "smoke",
+   "start": 17.5,
+   "end": 20.1,
+   "tag": "08  SMOKE CLEARS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "steel",
+   "name": "THE MILL IS EMPTY",
+   "accent": "gold"
+  },
+  {
+   "style": "depth",
+   "start": 20.1,
+   "end": 22.5,
+   "tag": "09  MOVING DEPTH",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "person": "ford_cut",
+   "name": "HENRY FORD",
+   "role": "THE CAR FOR EVERYONE",
+   "accent": "gold"
+  },
+  {
+   "style": "quote",
+   "start": 22.5,
+   "end": 25.3,
+   "tag": "10  SPOKEN WORDS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "face": "ford",
+   "text": "Any customer can have a car painted any color that he wants so long as it is black.",
+   "by": "HENRY FORD, MY LIFE AND WORK, 1922",
+   "size": 80,
+   "source": "Quoted from the 1922 book"
+  },
+  {
+   "style": "letters",
+   "start": 25.3,
+   "end": 27.7,
+   "tag": "11  PHOTO IN LETTERS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "big": "1929",
+   "chapter": "CHAPTER ONE",
+   "below": "THE CRASH"
+  },
+  {
+   "style": "web",
+   "start": 27.7,
+   "end": 30.4,
+   "tag": "12  WEB OF POWER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "face": "morgan",
+   "name": "MORGAN",
+   "items": [
+    {
+     "t": 28.0,
+     "photo": "steel",
+     "name": "STEEL"
+    },
+    {
+     "t": 28.3,
+     "photo": "edison",
+     "name": "ELECTRICITY"
+    },
+    {
+     "t": 28.6,
+     "photo": "ship",
+     "name": "SHIPPING"
+    },
+    {
+     "t": 28.9,
+     "photo": "nyse",
+     "name": "WALL STREET"
+    }
+   ]
+  },
+  {
+   "style": "oldfilm",
+   "start": 30.4,
+   "end": 32.8,
+   "tag": "13  OLD PROJECTOR",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "big": "October 1929"
+  },
+  {
+   "style": "shatter",
+   "start": 32.8,
+   "end": 35.2,
+   "tag": "14  BREAKING GLASS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "under": "crowd",
+   "big": "GONE"
+  },
+  {
+   "style": "burn",
+   "start": 35.2,
+   "end": 37.9,
+   "tag": "15  BURNING PICTURE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oldstore",
+   "under": "mall",
+   "big": "ALL OF IT"
+  }
+ ]
+}

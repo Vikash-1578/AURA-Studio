@@ -1,0 +1,451 @@
+{
+ "look": "money-flow",
+ "step": 30,
+ "credits": {
+  "nyse.jpg": {
+   "title": "Sign of the New York Stock Exchange, Broad Street",
+   "author": "Billie Grace Ward",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_New_York_Stock_Exchange,_Broad_Street.jpg"
+  },
+  "crowd.jpg": {
+   "title": "Crowds gathering outside New York Stock Exchange (2)",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange_(2).jpg"
+  },
+  "vault.jpg": {
+   "title": "Cleveland FRB Vault Door - brightened",
+   "author": "Spamguy at English Wikipedia",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Cleveland_FRB_Vault_Door_-_brightened.jpg"
+  },
+  "coins.jpg": {
+   "title": "A pile of Ukrainian currency coins",
+   "author": "Роман Рябенко",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_pile_of_Ukrainian_currency_coins.jpg"
+  },
+  "fed.jpg": {
+   "title": "Eccles Building (26088200676)",
+   "author": "Federalreserve",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"
+  },
+  "modelt.jpg": {
+   "title": "A-line1913",
+   "author": "Ford company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:A-line1913.jpg"
+  },
+  "shelves.jpg": {
+   "title": "Detergents-department-ramat-gan-supermarket-october-2015",
+   "author": "Rakoon",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Detergents-department-ramat-gan-supermarket-october-2015.jpg"
+  },
+  "oldstore.jpg": {
+   "title": "Lelystad bijna gereed. Een supermarkt wordt ingericht, Bestanddeelnr 920-7403",
+   "author": "Ron Kroon / Anefo",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lelystad_bijna_gereed._Een_supermarkt_wordt_ingericht,_Bestanddeelnr_920-7403.jpg"
+  },
+  "mall.jpg": {
+   "title": "Israel Batch 3 (171)",
+   "author": "User:Mattes",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Israel_Batch_3_(171).JPG"
+  },
+  "burger.jpg": {
+   "title": "Lunch-fast-food-hamburger-bacon (24031285020)",
+   "author": "www.Pixel.la Free Stock Photos",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lunch-fast-food-hamburger-bacon_(24031285020).jpg"
+  },
+  "ship.jpg": {
+   "title": "Eco mistral, Container Ship, IMO 1020643, Port of Rotterdam pic1",
+   "author": "Alfvanbeem",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eco_mistral,_Container_Ship,_IMO_1020643,_Port_of_Rotterdam_pic1.jpg"
+  },
+  "skyline.jpg": {
+   "title": "Manhattan Skyline (95010593)",
+   "author": "Sushant Sakhalkar",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_(95010593).jpeg"
+  },
+  "office.jpg": {
+   "title": "LOOM office workspaces",
+   "author": "Loominade",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:LOOM_office_workspaces.jpg"
+  },
+  "steel.jpg": {
+   "title": "Pittsburgh-steel-company-monessen-works-blast-furnace-no-1-and-no-2-donner-7",
+   "author": "Historic American Engineering Record, creator Pittsburgh Steel Company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Pittsburgh-steel-company-monessen-works-blast-furnace-no-1-and-no-2-donner-7.jpg"
+  },
+  "street.jpg": {
+   "title": "Milang. The Lake Hotel first licensed in 1856 just after the River Murray paddle steam trade began. Oldest part on the right. Additions made later in the 19th century. (29934439577)",
+   "author": "denisbin from Adelaide, Australia",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Milang._The_Lake_Hotel_first_licensed_in_1856_just_after_the_River_Murray_paddle_steam_trade_began._Oldest_part_on_the_right._Additions_made_later_in_the_19th_century._(29934439577).jpg"
+  }
+ },
+ "pictures": {
+  "nyse": {
+   "make": "photo",
+   "file": "nyse.jpg",
+   "tone": "colour"
+  },
+  "crowd": {
+   "make": "photo",
+   "file": "crowd.jpg",
+   "tone": "colour"
+  },
+  "coins": {
+   "make": "photo",
+   "file": "coins.jpg",
+   "tone": "colour"
+  },
+  "fed": {
+   "make": "photo",
+   "file": "fed.jpg",
+   "tone": "colour"
+  },
+  "modelt": {
+   "make": "photo",
+   "file": "modelt.jpg",
+   "tone": "colour"
+  },
+  "shelves": {
+   "make": "photo",
+   "file": "shelves.jpg",
+   "tone": "colour"
+  },
+  "oldstore": {
+   "make": "photo",
+   "file": "oldstore.jpg",
+   "tone": "colour"
+  },
+  "mall": {
+   "make": "photo",
+   "file": "mall.jpg",
+   "tone": "colour"
+  },
+  "burger": {
+   "make": "photo",
+   "file": "burger.jpg",
+   "tone": "colour"
+  },
+  "ship": {
+   "make": "photo",
+   "file": "ship.jpg",
+   "tone": "colour"
+  },
+  "skyline": {
+   "make": "photo",
+   "file": "skyline.jpg",
+   "tone": "colour"
+  },
+  "office": {
+   "make": "photo",
+   "file": "office.jpg",
+   "tone": "colour"
+  },
+  "steel": {
+   "make": "photo",
+   "file": "steel.jpg",
+   "tone": "colour",
+   "crop": [
+    0.03,
+    0.04,
+    0.97,
+    0.95
+   ]
+  },
+  "street": {
+   "make": "photo",
+   "file": "street.jpg",
+   "tone": "colour"
+  },
+  "vault": {
+   "make": "photo",
+   "file": "vault.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "chain",
+   "start": 0,
+   "end": 2.7,
+   "tag": "01  HAND TO HAND",
+   "cut": {
+    "type": "cut",
+    "over": 0.36
+   },
+   "photo": "shelves",
+   "title": "WHO GETS PAID?",
+   "items": [
+    {
+     "t": 0.15,
+     "photo": "oldstore",
+     "name": "CUSTOMER"
+    },
+    {
+     "t": 0.5,
+     "photo": "street",
+     "name": "SHOP"
+    },
+    {
+     "t": 0.85,
+     "photo": "office",
+     "name": "HEAD OFFICE"
+    },
+    {
+     "t": 1.2,
+     "photo": "nyse",
+     "name": "INVESTORS"
+    }
+   ]
+  },
+  {
+   "style": "tree",
+   "start": 2.7,
+   "end": 5.3,
+   "tag": "02  MONEY TREE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "vault",
+   "title": "ONE POT, MANY HANDS",
+   "top": {
+    "name": "SALES",
+    "value": "$100"
+   },
+   "items": [
+    {
+     "t": 3.15,
+     "photo": "burger",
+     "name": "FOOD"
+    },
+    {
+     "t": 3.35,
+     "photo": "oldstore",
+     "name": "STAFF"
+    },
+    {
+     "t": 3.55,
+     "photo": "street",
+     "name": "RENT"
+    },
+    {
+     "t": 3.75,
+     "photo": "fed",
+     "name": "TAX"
+    }
+   ]
+  },
+  {
+   "style": "loop",
+   "start": 5.3,
+   "end": 7.9,
+   "tag": "03  MONEY LOOP",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "title": "ROUND AND ROUND",
+   "middle": "AGAIN",
+   "items": [
+    {
+     "photo": "fed",
+     "name": "BANK"
+    },
+    {
+     "photo": "street",
+     "name": "SHOP"
+    },
+    {
+     "photo": "modelt",
+     "name": "WORKER"
+    },
+    {
+     "photo": "shelves",
+     "name": "SPENDING"
+    }
+   ]
+  },
+  {
+   "style": "leak",
+   "start": 7.9,
+   "end": 10.7,
+   "tag": "04  LEAKING TANK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "mall",
+   "title": "WHERE DID IT GO?",
+   "total": 10000,
+   "left": 0.18,
+   "items": [
+    {
+     "t": 8.3,
+     "name": "RENT"
+    },
+    {
+     "t": 8.65,
+     "name": "FEES"
+    },
+    {
+     "t": 9.0,
+     "name": "DEBT"
+    }
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "funnel",
+   "start": 10.7,
+   "end": 13.1,
+   "tag": "05  FUNNEL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "title": "FROM STREET TO SALE",
+   "data": [
+    [
+     "PEOPLE WALK PAST",
+     1000
+    ],
+    [
+     "LOOK INSIDE",
+     300
+    ],
+    [
+     "COME IN",
+     80
+    ],
+    [
+     "BUY",
+     20
+    ]
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "fish",
+   "start": 13.1,
+   "end": 15.9,
+   "tag": "06  BIG FISH",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "ship",
+   "title": "BUY THE RIVAL",
+   "top": {
+    "name": "GIANT"
+   },
+   "items": [
+    {
+     "name": "SMALL"
+    },
+    {
+     "name": "LOCAL"
+    },
+    {
+     "name": "FAMILY SHOP"
+    }
+   ]
+  },
+  {
+   "style": "belt",
+   "start": 15.9,
+   "end": 18.6,
+   "tag": "07  JAMMED BELT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "steel",
+   "title": "THE BOTTLENECK",
+   "jam": 1.2,
+   "block": "NO DRIVERS",
+   "remark": "EVERYTHING STOPS"
+  },
+  {
+   "style": "tide",
+   "start": 18.6,
+   "end": 21.3,
+   "tag": "08  WATER DROPS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "ship",
+   "title": "WHEN CREDIT DRIES UP",
+   "water": "CHEAP LOANS",
+   "items": [
+    {
+     "name": "BANK"
+    },
+    {
+     "name": "SHOP"
+    },
+    {
+     "name": "FACTORY"
+    }
+   ]
+  },
+  {
+   "style": "lift",
+   "start": 21.3,
+   "end": 23.7,
+   "tag": "09  PRICE LIFT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "title": "PRICE GOES DOWN",
+   "sub": "MODEL T TOURING CAR",
+   "floors": [
+    "$290",
+    "$490",
+    "$690",
+    "$850"
+   ],
+   "to": 0,
+   "source": "Source: Model T price lists, 1909 to 1925",
+   "from": 3
+  },
+  {
+   "style": "inflation",
+   "start": 23.7,
+   "end": 26.3,
+   "tag": "10  SHRINKING COIN",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "coins",
+   "title": "SAME DOLLAR",
+   "coin": "$1",
+   "left": 0.5,
+   "worth": 1,
+   "years": [
+    1,
+    24
+   ],
+   "source": "Example: 3% inflation a year for 24 years"
+  }
+ ]
+}

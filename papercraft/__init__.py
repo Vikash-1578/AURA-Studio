@@ -79,10 +79,10 @@ NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo
          "stickers": ("photo", "items"), "quill": ("card", "print"), "kirigami": ("print",), "marble": ("print",),
          "weave": ("print", "second"), "bunting": ("card", "items"), "cutaway": ("print",), "star": ("photo", "print"),
          "emboss": ("print",)}
-SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing", "base", "height", "night", "old")
+SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing", "base", "height", "night", "old", "inside", "note", "face", "person", "under")
 LISTS = ("back", "sheets", "plates", "levels")
 MAKES = ("photo", "torn", "cutout", "halftone", "trace", "silhouette", "ridge", "pieces",
-         "crumple", "window", "card", "strip", "emboss", "height")
+         "crumple", "window", "card", "strip", "emboss", "height", "subject")
 LABELS = {"_paper": (240, 232, 214), "_red": (190, 44, 38), "_amber": (232, 163, 61), "_black": (34, 31, 29)}
 
 
@@ -97,6 +97,9 @@ def look(brief):
     if name == "map":
         import mapfilm
         return mapfilm.LOOK
+    if str(name).startswith("money-"):
+        import money
+        return money.look(name)
     raise ValueError("Unknown look: "+str(name))
 
 
@@ -105,7 +108,9 @@ def names(scene):
     found = [scene[k] for k in SINGLE if scene.get(k)]
     for key in LISTS:
         found += [n for n in scene.get(key) or [] if isinstance(n, str)]
-    found += [m[k] for m in scene.get("items") or [] for k in ("photo", "back") if m.get(k)]
+    found += [m[k] for m in scene.get("items") or [] if isinstance(m, dict) for k in ("photo", "back") if m.get(k)]
+    # A chart row may carry a picture after its name and value.
+    found += [m[2] for m in scene.get("data") or [] if len(m) > 2 and isinstance(m[2], str) and not isinstance(m[1], str)]
     found += [m["photo"] for m in scene.get("bars") or [] if m.get("photo")]
     found += [scene["stamp"]["photo"]] if (scene.get("stamp") or {}).get("photo") else []
     sweep = (scene.get("cut") or {}).get("thing")
@@ -226,6 +231,15 @@ def _make(folder, spec):
         return [(stock.strip(spec["colour"], *(spec.get("size") or (980, 250)), seed), {})]
     if make == "window":
         return [(stock.window(spec["colour"], spec.get("hole", .36), seed), {})]
+    if make == "subject":
+        # The subject alone, without the paper margin a collage leaves.
+        rgba = _crop(_subject(folder, spec), spec.get("crop"))
+        ys, xs = np.where(rgba[..., 3] > 60)
+        rgba = rgba[ys.min():ys.max()+1, xs.min():xs.max()+1]
+        w = int(spec.get("width", 900))
+        rgba = cv2.resize(rgba, (w, max(1, round(rgba.shape[0]*w/rgba.shape[1]))), interpolation=cv2.INTER_AREA if w < rgba.shape[1] else cv2.INTER_CUBIC)
+        rgb = stock.tone(np.ascontiguousarray(rgba[..., :3]), spec.get("tone", "colour"), spec.get("contrast", 1.1), spec.get("gain", 1))
+        return [(np.dstack([rgb, np.clip((rgba[..., 3].astype(np.float32)-20)*1.25, 0, 255).astype(np.uint8)]), {})]
     if make in ("cutout", "silhouette") or (make in ("halftone", "trace", "emboss") and spec.get("subject")):
         rgba = _crop(_subject(folder, spec), spec.get("crop"))
         if make == "cutout":

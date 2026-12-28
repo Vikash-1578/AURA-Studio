@@ -1,0 +1,931 @@
+{
+ "look": "money-charts",
+ "step": 30,
+ "credits": {
+  "nyse.jpg": {
+   "title": "Sign of the New York Stock Exchange, Broad Street",
+   "author": "Billie Grace Ward",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_New_York_Stock_Exchange,_Broad_Street.jpg"
+  },
+  "crowd.jpg": {
+   "title": "Crowds gathering outside New York Stock Exchange (2)",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange_(2).jpg"
+  },
+  "brokers.jpg": {
+   "title": "Stockbrokers at the New York Stock Exchange",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Stockbrokers_at_the_New_York_Stock_Exchange.jpg"
+  },
+  "cash.jpg": {
+   "title": "U.S. hundred dollar bill, 1999",
+   "author": "United States Treasury",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:U.S._hundred_dollar_bill,_1999.jpg"
+  },
+  "vault.jpg": {
+   "title": "Cleveland FRB Vault Door - brightened",
+   "author": "Spamguy at English Wikipedia",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Cleveland_FRB_Vault_Door_-_brightened.jpg"
+  },
+  "coins.jpg": {
+   "title": "A pile of Ukrainian currency coins",
+   "author": "Роман Рябенко",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_pile_of_Ukrainian_currency_coins.jpg"
+  },
+  "fed.jpg": {
+   "title": "Eccles Building (26088200676)",
+   "author": "Federalreserve",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"
+  },
+  "modelt.jpg": {
+   "title": "A-line1913",
+   "author": "Ford company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:A-line1913.jpg"
+  },
+  "oil.jpg": {
+   "title": "Oil wells just offshore at Summerland, California, c.1915",
+   "author": "G.H. Eldridge (1854–1905)",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Oil_wells_just_offshore_at_Summerland,_California,_c.1915.jpg"
+  },
+  "shelves.jpg": {
+   "title": "Detergents-department-ramat-gan-supermarket-october-2015",
+   "author": "Rakoon",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Detergents-department-ramat-gan-supermarket-october-2015.jpg"
+  },
+  "oldstore.jpg": {
+   "title": "Lelystad bijna gereed. Een supermarkt wordt ingericht, Bestanddeelnr 920-7403",
+   "author": "Ron Kroon / Anefo",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lelystad_bijna_gereed._Een_supermarkt_wordt_ingericht,_Bestanddeelnr_920-7403.jpg"
+  },
+  "mall.jpg": {
+   "title": "Israel Batch 3 (171)",
+   "author": "User:Mattes",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Israel_Batch_3_(171).JPG"
+  },
+  "burger.jpg": {
+   "title": "Lunch-fast-food-hamburger-bacon (24031285020)",
+   "author": "www.Pixel.la Free Stock Photos",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lunch-fast-food-hamburger-bacon_(24031285020).jpg"
+  },
+  "sub.jpg": {
+   "title": "Submarine sandwich sub subway",
+   "author": "Pixabay",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Submarine_sandwich_sub_subway.jpg"
+  },
+  "ship.jpg": {
+   "title": "Eco mistral, Container Ship, IMO 1020643, Port of Rotterdam pic1",
+   "author": "Alfvanbeem",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eco_mistral,_Container_Ship,_IMO_1020643,_Port_of_Rotterdam_pic1.jpg"
+  },
+  "skyline.jpg": {
+   "title": "Manhattan Skyline (95010593)",
+   "author": "Sushant Sakhalkar",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_(95010593).jpeg"
+  },
+  "steel.jpg": {
+   "title": "Pittsburgh-steel-company-monessen-works-blast-furnace-no-1-and-no-2-donner-7",
+   "author": "Historic American Engineering Record, creator Pittsburgh Steel Company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Pittsburgh-steel-company-monessen-works-blast-furnace-no-1-and-no-2-donner-7.jpg"
+  },
+  "street.jpg": {
+   "title": "Milang. The Lake Hotel first licensed in 1856 just after the River Murray paddle steam trade began. Oldest part on the right. Additions made later in the 19th century. (29934439577)",
+   "author": "denisbin from Adelaide, Australia",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Milang._The_Lake_Hotel_first_licensed_in_1856_just_after_the_River_Murray_paddle_steam_trade_began._Oldest_part_on_the_right._Additions_made_later_in_the_19th_century._(29934439577).jpg"
+  }
+ },
+ "pictures": {
+  "nyse": {
+   "make": "photo",
+   "file": "nyse.jpg",
+   "tone": "colour"
+  },
+  "crowd": {
+   "make": "photo",
+   "file": "crowd.jpg",
+   "tone": "colour"
+  },
+  "brokers": {
+   "make": "photo",
+   "file": "brokers.jpg",
+   "tone": "colour"
+  },
+  "coins": {
+   "make": "photo",
+   "file": "coins.jpg",
+   "tone": "colour"
+  },
+  "fed": {
+   "make": "photo",
+   "file": "fed.jpg",
+   "tone": "colour"
+  },
+  "modelt": {
+   "make": "photo",
+   "file": "modelt.jpg",
+   "tone": "colour"
+  },
+  "oil": {
+   "make": "photo",
+   "file": "oil.jpg",
+   "tone": "colour"
+  },
+  "shelves": {
+   "make": "photo",
+   "file": "shelves.jpg",
+   "tone": "colour"
+  },
+  "oldstore": {
+   "make": "photo",
+   "file": "oldstore.jpg",
+   "tone": "colour"
+  },
+  "mall": {
+   "make": "photo",
+   "file": "mall.jpg",
+   "tone": "colour"
+  },
+  "burger": {
+   "make": "photo",
+   "file": "burger.jpg",
+   "tone": "colour"
+  },
+  "sub": {
+   "make": "photo",
+   "file": "sub.jpg",
+   "tone": "colour"
+  },
+  "ship": {
+   "make": "photo",
+   "file": "ship.jpg",
+   "tone": "colour"
+  },
+  "skyline": {
+   "make": "photo",
+   "file": "skyline.jpg",
+   "tone": "colour"
+  },
+  "steel": {
+   "make": "photo",
+   "file": "steel.jpg",
+   "tone": "colour",
+   "crop": [
+    0.03,
+    0.04,
+    0.97,
+    0.95
+   ]
+  },
+  "street": {
+   "make": "photo",
+   "file": "street.jpg",
+   "tone": "colour"
+  },
+  "vault": {
+   "make": "photo",
+   "file": "vault.jpg",
+   "tone": "colour"
+  },
+  "cash": {
+   "make": "photo",
+   "file": "cash.jpg",
+   "tone": "colour",
+   "crop": [
+    0.012,
+    0.02,
+    0.985,
+    0.985
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "style": "crash",
+   "start": 0,
+   "end": 2.4,
+   "tag": "01  FALLING LINE",
+   "cut": {
+    "type": "cut",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "title": "THE CRASH",
+   "sub": "DOW JONES, 1929 TO 1932",
+   "data": [
+    [
+     "1929",
+     381
+    ],
+    [
+     "NOV 1929",
+     199
+    ],
+    [
+     "APR 1930",
+     294
+    ],
+    [
+     "DEC 1930",
+     158
+    ],
+    [
+     "FEB 1931",
+     194
+    ],
+    [
+     "DEC 1931",
+     74
+    ],
+    [
+     "JULY 1932",
+     41
+    ]
+   ],
+   "source": "Source: Dow Jones closing values, Federal Reserve History",
+   "words": [
+    {
+     "text": "DOWN 89%",
+     "t": 1.5,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "climb",
+   "start": 2.4,
+   "end": 4.8,
+   "tag": "02  RISING LINE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "title": "FORD SPEEDS UP",
+   "sub": "SHARE OF ALL U.S. CARS",
+   "suffix": "%",
+   "data": [
+    [
+     "1908",
+     15
+    ],
+    [
+     "1914",
+     48
+    ],
+    [
+     "1923",
+     57
+    ]
+   ],
+   "source": "Source: IEEE Spectrum, August 1908"
+  },
+  {
+   "style": "race",
+   "start": 4.8,
+   "end": 7.5,
+   "tag": "03  BAR RACE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "shelves",
+   "title": "WHO HAS MOST SHOPS?",
+   "sub": "THOUSANDS OF U.S. STORES",
+   "places": 1,
+   "names": [
+    "SUBWAY",
+    "STARBUCKS",
+    "MCDONALD'S"
+   ],
+   "frames": [
+    {
+     "at": 2015,
+     "v": [
+      27.1,
+      12.5,
+      14.3
+     ]
+    },
+    {
+     "at": 2025,
+     "v": [
+      18.8,
+      16.9,
+      13.7
+     ]
+    }
+   ],
+   "source": "Source: company filings, rounded"
+  },
+  {
+   "style": "candles",
+   "start": 7.5,
+   "end": 9.9,
+   "tag": "04  CANDLES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "brokers",
+   "title": "EIGHT DAYS",
+   "sub": "DOW JONES, OCTOBER 1929",
+   "data": [
+    [
+     "23",
+     326.51,
+     305.85
+    ],
+    [
+     "24",
+     305.85,
+     299.47
+    ],
+    [
+     "25",
+     299.47,
+     301.22
+    ],
+    [
+     "26",
+     301.22,
+     298.97
+    ],
+    [
+     "28",
+     298.97,
+     260.64
+    ],
+    [
+     "29",
+     260.64,
+     230.07
+    ],
+    [
+     "30",
+     230.07,
+     258.47
+    ],
+    [
+     "31",
+     258.47,
+     273.51
+    ]
+   ],
+   "source": "Source: Dow Jones daily closes. Each candle opens at the last close"
+  },
+  {
+   "style": "skyline",
+   "start": 9.9,
+   "end": 12.3,
+   "tag": "05  TOWER BARS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "skyline",
+   "title": "SHOPS GOING DARK",
+   "sub": "SUBWAY, THOUSANDS OF U.S. STORES",
+   "places": 1,
+   "data": [
+    [
+     "2015",
+     27.1
+    ],
+    [
+     "2017",
+     25.9
+    ],
+    [
+     "2019",
+     23.8
+    ],
+    [
+     "2021",
+     21.1
+    ],
+    [
+     "2023",
+     20.1
+    ],
+    [
+     "2025",
+     18.8
+    ]
+   ],
+   "source": "Source: Subway franchise disclosure documents, U.S. stores"
+  },
+  {
+   "style": "coins",
+   "start": 12.3,
+   "end": 14.7,
+   "tag": "06  COIN STACKS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "coins",
+   "title": "PRICE OF A MODEL T",
+   "prefix": "$",
+   "data": [
+    [
+     "1910",
+     950
+    ],
+    [
+     "1914",
+     490
+    ],
+    [
+     "1921",
+     355
+    ],
+    [
+     "1925",
+     290
+    ]
+   ],
+   "source": "Source: Model T price lists, 1909 to 1925"
+  },
+  {
+   "style": "bills",
+   "start": 14.7,
+   "end": 17.1,
+   "tag": "07  CASH PILES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "vault",
+   "note": "cash",
+   "title": "SAME CAR, LESS CASH",
+   "prefix": "$",
+   "data": [
+    [
+     "1910",
+     950
+    ],
+    [
+     "1914",
+     490
+    ],
+    [
+     "1925",
+     290
+    ]
+   ],
+   "source": "Source: Model T price lists, 1909 to 1925"
+  },
+  {
+   "style": "waterfall",
+   "start": 17.1,
+   "end": 19.5,
+   "tag": "08  WATERFALL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "burger",
+   "title": "WHERE PROFIT GOES",
+   "sub": "ONE $10 MEAL",
+   "prefix": "$",
+   "accent": "gold",
+   "data": [
+    [
+     "PRICE",
+     10,
+     true
+    ],
+    [
+     "FOOD",
+     -3
+    ],
+    [
+     "STAFF",
+     -3
+    ],
+    [
+     "RENT",
+     -1
+    ],
+    [
+     "OTHER",
+     -2
+    ],
+    [
+     "LEFT",
+     1,
+     true
+    ]
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "donut",
+   "start": 19.5,
+   "end": 21.9,
+   "tag": "09  PHOTO DONUT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "shelves",
+   "inside": "sub",
+   "title": "ONE SANDWICH",
+   "pick": 3,
+   "data": [
+    [
+     "FOOD",
+     30
+    ],
+    [
+     "STAFF",
+     30
+    ],
+    [
+     "RENT",
+     12
+    ],
+    [
+     "ROYALTY",
+     13
+    ],
+    [
+     "OTHER",
+     15
+    ]
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "treemap",
+   "start": 21.9,
+   "end": 24.3,
+   "tag": "10  SHARE BLOCKS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "ship",
+   "title": "WHO GETS THE MONEY",
+   "data": [
+    [
+     "FACTORY",
+     40,
+     "steel"
+    ],
+    [
+     "SHIPPING",
+     15,
+     "ship"
+    ],
+    [
+     "SHOP",
+     30,
+     "shelves"
+    ],
+    [
+     "TAX",
+     15,
+     "fed"
+    ]
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "gauge",
+   "start": 24.3,
+   "end": 26.7,
+   "tag": "11  DANGER DIAL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "title": "FALL FROM THE TOP",
+   "range": [
+    0,
+    100
+   ],
+   "value": 89,
+   "suffix": "%",
+   "accent": "red",
+   "source": "Source: Dow Jones closing values, Federal Reserve History"
+  },
+  {
+   "style": "odometer",
+   "start": 26.7,
+   "end": 29.1,
+   "tag": "12  ROLLING NUMBER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "title": "FORD MODEL T",
+   "to": 15000000,
+   "unit": "CARS SOLD",
+   "source": "Source: IEEE Spectrum"
+  },
+  {
+   "style": "window",
+   "start": 29.1,
+   "end": 31.5,
+   "tag": "13  PHOTO IN THE CURVE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oil",
+   "inside": "skyline",
+   "title": "CARS MADE A YEAR",
+   "sub": "FORD MODEL T, THOUSANDS",
+   "data": [
+    [
+     "1913",
+     200
+    ],
+    [
+     "1919",
+     820
+    ],
+    [
+     "1923",
+     1800
+    ]
+   ],
+   "source": "Source: CarWhere Research, rounded"
+  },
+  {
+   "style": "cross",
+   "start": 31.5,
+   "end": 33.9,
+   "tag": "14  LINES CROSS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "street",
+   "title": "TRADING PLACES",
+   "sub": "THOUSANDS OF U.S. STORES",
+   "places": 1,
+   "lines": [
+    {
+     "name": "SUBWAY",
+     "tone": "green",
+     "data": [
+      [
+       "2015",
+       27.1
+      ],
+      [
+       "2025",
+       18.8
+      ]
+     ]
+    },
+    {
+     "name": "STARBUCKS",
+     "tone": "gold",
+     "data": [
+      [
+       "2015",
+       12.5
+      ],
+      [
+       "2025",
+       16.9
+      ]
+     ]
+    }
+   ],
+   "source": "Source: company filings, rounded"
+  },
+  {
+   "style": "icons",
+   "start": 33.9,
+   "end": 36.3,
+   "tag": "15  OUT OF 100",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "mall",
+   "title": "SHOPS THAT VANISHED",
+   "sub": "SUBWAY, 2015 TO 2025",
+   "icon": "shop",
+   "of": 100,
+   "lost": 31,
+   "accent": "gold",
+   "source": "Source: Subway franchise disclosure documents, U.S. stores"
+  },
+  {
+   "style": "receipt",
+   "start": 36.3,
+   "end": 39.0,
+   "tag": "16  THE RECEIPT",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oldstore",
+   "shop": "THE $10 MEAL",
+   "prefix": "$",
+   "pick": 4,
+   "data": [
+    [
+     "FOOD",
+     3
+    ],
+    [
+     "STAFF",
+     3
+    ],
+    [
+     "RENT",
+     1
+    ],
+    [
+     "EVERYTHING ELSE",
+     2
+    ],
+    [
+     "PROFIT",
+     1
+    ]
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "ticker",
+   "start": 39.0,
+   "end": 41.4,
+   "tag": "17  SHARE BOARD",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "prefix": "",
+   "items": [
+    {
+     "name": "DOW, 29 OCT",
+     "v": 230.07,
+     "move": -12
+    },
+    {
+     "name": "DOW, 30 OCT",
+     "v": 258.47,
+     "move": 12
+    },
+    {
+     "name": "DOW, 28 OCT",
+     "v": 260.64,
+     "move": -13
+    }
+   ],
+   "source": "Source: Dow Jones daily closes, 1929"
+  },
+  {
+   "style": "slope",
+   "start": 41.4,
+   "end": 43.8,
+   "tag": "18  BEFORE AND AFTER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "title": "CHEAPER EVERY YEAR",
+   "ends": [
+    "1909",
+    "1925"
+   ],
+   "prefix": "$",
+   "data": [
+    [
+     "TOURING",
+     850,
+     290
+    ],
+    [
+     "COUPE",
+     950,
+     520
+    ]
+   ],
+   "source": "Source: Model T price lists, 1909 to 1925"
+  },
+  {
+   "style": "bubbles",
+   "start": 43.8,
+   "end": 46.2,
+   "tag": "19  BUBBLES",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "street",
+   "title": "U.S. STORES, 2025",
+   "sub": "THOUSANDS",
+   "places": 1,
+   "data": [
+    [
+     "SUBWAY",
+     18.8,
+     "sub"
+    ],
+    [
+     "STARBUCKS",
+     16.9
+    ],
+    [
+     "MCDONALD'S",
+     13.7,
+     "burger"
+    ]
+   ],
+   "source": "Source: company filings, rounded"
+  },
+  {
+   "style": "slicednote",
+   "start": 46.2,
+   "end": 48.6,
+   "tag": "20  SLICED NOTE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "shelves",
+   "note": "cash",
+   "title": "FOLLOW $100",
+   "prefix": "$",
+   "data": [
+    [
+     "FOOD",
+     30
+    ],
+    [
+     "STAFF",
+     30
+    ],
+    [
+     "RENT AND BILLS",
+     30
+    ],
+    [
+     "PROFIT",
+     10
+    ]
+   ],
+   "source": "Example figures, not a real company"
+  },
+  {
+   "style": "heartbeat",
+   "start": 48.6,
+   "end": 51.0,
+   "tag": "21  MARKET PULSE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "title": "",
+   "data": [
+    [
+     "24 OCT",
+     -2
+    ],
+    [
+     "28 OCT",
+     -13
+    ],
+    [
+     "29 OCT",
+     -12
+    ],
+    [
+     "30 OCT",
+     12
+    ]
+   ],
+   "source": "Source: Dow Jones, October 1929, rounded"
+  }
+ ]
+}

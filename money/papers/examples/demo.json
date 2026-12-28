@@ -1,0 +1,358 @@
+{
+ "look": "money-papers",
+ "step": 30,
+ "credits": {
+  "nyse.jpg": {
+   "title": "Sign of the New York Stock Exchange, Broad Street",
+   "author": "Billie Grace Ward",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_New_York_Stock_Exchange,_Broad_Street.jpg"
+  },
+  "crowd.jpg": {
+   "title": "Crowds gathering outside New York Stock Exchange (2)",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange_(2).jpg"
+  },
+  "brokers.jpg": {
+   "title": "Stockbrokers at the New York Stock Exchange",
+   "author": "Associated Press",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Stockbrokers_at_the_New_York_Stock_Exchange.jpg"
+  },
+  "ford.jpg": {
+   "title": "Henry ford 1919 (cropped)",
+   "author": "Hartsook, photographer.",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_ford_1919_(cropped).jpg"
+  },
+  "modelt.jpg": {
+   "title": "A-line1913",
+   "author": "Ford company",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:A-line1913.jpg"
+  },
+  "oldstore.jpg": {
+   "title": "Lelystad bijna gereed. Een supermarkt wordt ingericht, Bestanddeelnr 920-7403",
+   "author": "Ron Kroon / Anefo",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lelystad_bijna_gereed._Een_supermarkt_wordt_ingericht,_Bestanddeelnr_920-7403.jpg"
+  },
+  "mall.jpg": {
+   "title": "Israel Batch 3 (171)",
+   "author": "User:Mattes",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Israel_Batch_3_(171).JPG"
+  },
+  "office.jpg": {
+   "title": "LOOM office workspaces",
+   "author": "Loominade",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:LOOM_office_workspaces.jpg"
+  },
+  "street.jpg": {
+   "title": "Milang. The Lake Hotel first licensed in 1856 just after the River Murray paddle steam trade began. Oldest part on the right. Additions made later in the 19th century. (29934439577)",
+   "author": "denisbin from Adelaide, Australia",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Milang._The_Lake_Hotel_first_licensed_in_1856_just_after_the_River_Murray_paddle_steam_trade_began._Oldest_part_on_the_right._Additions_made_later_in_the_19th_century._(29934439577).jpg"
+  }
+ },
+ "pictures": {
+  "nyse": {
+   "make": "photo",
+   "file": "nyse.jpg",
+   "tone": "colour"
+  },
+  "crowd": {
+   "make": "photo",
+   "file": "crowd.jpg",
+   "tone": "colour"
+  },
+  "brokers": {
+   "make": "photo",
+   "file": "brokers.jpg",
+   "tone": "colour"
+  },
+  "modelt": {
+   "make": "photo",
+   "file": "modelt.jpg",
+   "tone": "colour"
+  },
+  "oldstore": {
+   "make": "photo",
+   "file": "oldstore.jpg",
+   "tone": "colour"
+  },
+  "mall": {
+   "make": "photo",
+   "file": "mall.jpg",
+   "tone": "colour"
+  },
+  "office": {
+   "make": "photo",
+   "file": "office.jpg",
+   "tone": "colour"
+  },
+  "street": {
+   "make": "photo",
+   "file": "street.jpg",
+   "tone": "colour"
+  },
+  "ford": {
+   "make": "photo",
+   "file": "ford.jpg",
+   "tone": "colour"
+  }
+ },
+ "scenes": [
+  {
+   "style": "headline",
+   "start": 0,
+   "end": 2.4,
+   "tag": "01  NEWSPAPER",
+   "cut": {
+    "type": "cut",
+    "over": 0.36
+   },
+   "photo": "crowd",
+   "paper": "The Market Story",
+   "date": "Retold from the record",
+   "text": "The Dow lost 89 percent in under three years",
+   "mark": "89 percent",
+   "source": "Source: Federal Reserve History, Stock Market Crash of 1929. Page made for this film"
+  },
+  {
+   "style": "pile",
+   "start": 2.4,
+   "end": 4.8,
+   "tag": "02  HEADLINE PILE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "mall",
+   "items": [
+    {
+     "t": 2.55,
+     "from": "2023",
+     "text": "443 fewer Subway stores in one year"
+    },
+    {
+     "t": 3.0,
+     "from": "2024",
+     "text": "631 fewer the year after",
+     "mark": "631"
+    },
+    {
+     "t": 3.45,
+     "from": "2025",
+     "text": "729 fewer again",
+     "mark": "729"
+    }
+   ],
+   "source": "Source: QSR Magazine, U.S. net store counts"
+  },
+  {
+   "style": "filing",
+   "start": 4.8,
+   "end": 7.5,
+   "tag": "03  COMPANY PAPER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "office",
+   "head": "Annual store count",
+   "text": "At the end of 2024 the chain had 19,502 restaurants in the United States, down from about 27,100 in 2015.",
+   "mark": "19,502 restaurants",
+   "source": "Source: Subway franchise disclosure documents. Page made for this film"
+  },
+  {
+   "style": "circled",
+   "start": 7.5,
+   "end": 9.9,
+   "tag": "04  RED CIRCLE",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "brokers",
+   "text": "Stock prices have reached what looks like a permanently high plateau.",
+   "mark": "permanently high",
+   "remark": "wrong",
+   "source": "Irving Fisher, economist, October 1929"
+  },
+  {
+   "style": "scroller",
+   "start": 9.9,
+   "end": 12.6,
+   "tag": "05  PAGE SCROLL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "address": "federalreservehistory.org",
+   "text": "The Dow did not return to its pre-crash heights until November 1954.",
+   "mark": "November 1954",
+   "source": "Source: Federal Reserve History"
+  },
+  {
+   "style": "post",
+   "start": 12.6,
+   "end": 15.0,
+   "tag": "06  PUBLIC POST",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "modelt",
+   "face": "ford",
+   "name": "Henry Ford",
+   "date": "On the Model T",
+   "text": "Any customer can have a car painted any color that he wants so long as it is black.",
+   "mark": "so long as it is black",
+   "source": "Henry Ford, My Life and Work, 1922. Card made for this film"
+  },
+  {
+   "style": "mail",
+   "start": 15.0,
+   "end": 17.8,
+   "tag": "07  EMAIL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "office",
+   "subject": "Rent goes up",
+   "from": "Landlord",
+   "to": "Shop owner",
+   "text": "From next month your rent is double. Please sign by Friday.",
+   "source": "Example message, not a real one"
+  },
+  {
+   "style": "contract",
+   "start": 17.8,
+   "end": 20.6,
+   "tag": "08  SIGNED DEAL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "street",
+   "head": "Franchise Agreement",
+   "text": "The owner pays a share of every sale, even in a month with no profit.",
+   "mark": "even in a month with no profit",
+   "signer": "A. Owner",
+   "seal": "SIGNED",
+   "source": "Example agreement, not a real one"
+  },
+  {
+   "style": "ledger",
+   "start": 20.6,
+   "end": 23.4,
+   "tag": "09  ACCOUNT BOOK",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "oldstore",
+   "head": "Shop account, June",
+   "data": [
+    [
+     "Sales",
+     "$40,000"
+    ],
+    [
+     "Food",
+     "$12,000"
+    ],
+    [
+     "Staff",
+     "$12,000"
+    ],
+    [
+     "Rent and fees",
+     "$15,000"
+    ],
+    [
+     "Left",
+     "$1,000"
+    ]
+   ],
+   "pick": 4,
+   "source": "Example figures, not a real shop"
+  },
+  {
+   "style": "clash",
+   "start": 23.4,
+   "end": 26.1,
+   "tag": "10  TWO STATEMENTS",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "nyse",
+   "items": [
+    {
+     "t": 23.55,
+     "photo": "brokers",
+     "from": "OCTOBER 1929",
+     "text": "Prices are on a permanently high plateau",
+     "mark": "permanently high"
+    },
+    {
+     "t": 24.1,
+     "photo": "crowd",
+     "from": "JULY 1932",
+     "text": "The Dow closes at 41, down 89 percent",
+     "mark": "down 89 percent"
+    }
+   ],
+   "source": "Source: Federal Reserve History. First line shortened from Irving Fisher"
+  },
+  {
+   "style": "shredder",
+   "start": 26.1,
+   "end": 28.9,
+   "tag": "11  SHREDDER",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "office",
+   "head": "The old plan",
+   "text": "Open a new shop on every corner.",
+   "mark": "every corner",
+   "source": "Example page, not a real document"
+  },
+  {
+   "style": "bill",
+   "start": 28.9,
+   "end": 31.6,
+   "tag": "12  SHOCK BILL",
+   "cut": {
+    "type": "zoom",
+    "over": 0.36
+   },
+   "photo": "mall",
+   "head": "One closed shop",
+   "data": [
+    [
+     "Lease left to pay",
+     "$60,000"
+    ],
+    [
+     "Equipment loan",
+     "$45,000"
+    ],
+    [
+     "Back wages",
+     "$15,000"
+    ]
+   ],
+   "total": "$120,000 OWED",
+   "source": "Example figures, not a real shop"
+  }
+ ]
+}
