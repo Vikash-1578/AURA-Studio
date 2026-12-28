@@ -62,8 +62,10 @@ STYLES.bars = (root, s) => {
 // 20. A paper wheel that turns pictures past a window
 STYLES.wheel = (root, s) => {
   // The hub sits below the frame, so each picture fills the window and the next one swings in whole.
-  const n = s.items.length * Math.max(1, Math.round(6 / s.items.length)), cx = 540, cy = 2700, rad = 1830, disc = at(el("o", root, "width:2px;height:2px"), cx, cy);
-  [...Array(n).keys()].forEach(i => { const g = el("", disc, `position:absolute;left:1px;top:1px;width:0;height:0;transform:rotate(${i * 360 / n}deg)`); el("", g, `position:absolute;left:-1100px;top:${-rad - 800}px;width:2200px;height:1700px;${TEX("#efe4cb")}`); shot(g, s.items[i % s.items.length].photo, -500, -rad - 600, 1000, 1200); });
+  const n = s.items.length * Math.max(1, Math.round(9 / s.items.length)), cx = 540, cy = 2700, rad = 1830, disc = at(el("o", root, "width:2px;height:2px"), cx, cy);
+  const spoke = i => el("", disc, `position:absolute;left:1px;top:1px;width:0;height:0;transform:rotate(${i * 360 / n}deg)`);
+  for (let i = 0; i < n; i++) el("", spoke(i), `position:absolute;left:-1300px;top:${-rad - 900}px;width:2600px;height:1900px;${TEX("#efe4cb")}`);
+  for (let i = 0; i < n; i++) shot(spoke(i), s.items[i % s.items.length].photo, -500, -rad - 600, 1000, 1200);
   const turn = i => -i * 360 / n; tl.fromTo(disc, { rotation: 45 }, { rotation: 0, duration: .5, ease: "back.out(1.1)", immediateRender: false }, s.start - .1); s.items.forEach((m, i) => { if (i) tl.to(disc, { rotation: turn(i), duration: .5, ease: "back.inOut(1.1)" }, m.t); });
   const hole = "M80 380Q540 190 1000 380L945 1390Q540 1270 135 1390Z", cover = el("o", root); svg(cover, `<path fill-rule="evenodd" fill="${s.colour || "#1f5f6b"}" d="M-50-50H1130V1970H-50Z${hole}"/><path d="${hole}" fill="none" stroke="#f5ecd8" stroke-width="12"/>`, "filter:drop-shadow(0 14px 16px #000a)");
   s.items.forEach((m, i) => { if (!m.text) return; const e = label(root, m.text, { x: 540, y: 1560, w: 900, h: 220, r: i % 2 ? 1.5 : -1.5 }); slap(e, m.t + .3, 1.4); if (s.items[i + 1]) tl.set(e, { autoAlpha: 0 }, s.items[i + 1].t); });
