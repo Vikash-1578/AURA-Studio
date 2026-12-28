@@ -1,6 +1,6 @@
 # Case file: twelve black-and-white shots
 
-The Veriova case-file look from the Valentich film, rebuilt so that a real photograph sits behind every shot. Photographs are black and white. Amber marks the word or detail that matters. Red is for danger and for what was never found.
+A case-file look for any channel, first made for the Valentich film, rebuilt so that a real photograph sits behind every shot. Photographs are black and white. Amber marks the word or detail that matters. Red is for danger and for what was never found.
 
 It uses papercraft's setup, brief format, picture making and renderer. Install [papercraft](../papercraft/README.md) first, then:
 

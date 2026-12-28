@@ -1,4 +1,4 @@
-"""The Veriova case file: black-and-white photographs, amber on what matters, red for danger.
+"""The case file: black-and-white photographs, amber on what matters, red for danger.
 
 Twelve shots drawn by casefile/shots.js. The brief format, picture making and renderer are
 papercraft's; this folder only adds the look. Set "look": "casefile" in the brief.

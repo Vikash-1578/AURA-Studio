@@ -88,6 +88,20 @@ def cues(brief):
                 add("pen", m["t"], .22, m.get("over", .5))
         if s.get("stamp"):
             add("slap", s["stamp"]["t"], .75)
+        for key, name in (("steps", "pen"), ("bars", "whoosh")):
+            for m in s.get(key) or []:
+                add(name, m["t"], .34, .45)
+        if s.get("bubble"):
+            add("slap", s["bubble"]["t"], .4)
+        if s["style"] == "wall":
+            for j in range(4):
+                add("rip", s.get("tear", s["start"]+1.1)+j*.17, .42, .3)
+        if s["style"] == "flipbook":
+            for j in range(int((s["end"]-s["start"]-.25)/.1333)):
+                add("tick", s["start"]+.15+j*.1333, .5)
+        if s["style"] == "mosaic":
+            for j in range(24):
+                add("tick", s["start"]+.12+j*s.get("over", 1.5)/24, .42)
         for key, name in (("turn", "rustle"), ("open", "rustle"), ("close", "slap"), ("lift", "whoosh")):
             if s.get(key) is not None:
                 add(name, s[key]+(.5 if key == "close" else 0), .5 if key != "lift" else .3)

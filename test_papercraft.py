@@ -10,6 +10,7 @@ import papercraft as pc
 
 HERE = Path(__file__).resolve().parent
 EXAMPLE = json.loads((HERE/"papercraft/examples/cooper.json").read_text(encoding="utf-8"))
+MORE = json.loads((HERE/"papercraft/examples/apollo.json").read_text(encoding="utf-8"))
 try:
     import cv2
     import numpy as np
@@ -37,14 +38,17 @@ class BriefTests(unittest.TestCase):
             pc.validate(brief)
         return str(caught.exception)
 
-    def test_example_shows_every_style_once(self):
-        pc.validate(copy.deepcopy(EXAMPLE))
-        self.assertEqual(sorted(s["style"] for s in EXAMPLE["scenes"]), sorted(pc.STYLES))
-        self.assertEqual(len(pc.STYLES), 15)
+    def test_the_two_examples_show_every_style_once(self):
+        shown = []
+        for brief in (EXAMPLE, MORE):
+            pc.validate(copy.deepcopy(brief))
+            shown += [s["style"] for s in brief["scenes"]]
+        self.assertEqual(sorted(shown), sorted(pc.STYLES))
+        self.assertEqual(len(pc.STYLES), 30)
 
     def test_styles_named_in_python_exist_in_the_page(self):
-        drawn = re.findall(r"^STYLES\.(\w+) =", (HERE/"papercraft/styles.js").read_text(encoding="utf-8"), re.M)
-        self.assertEqual(sorted(drawn), sorted(pc.STYLES))
+        code = "".join((HERE/"papercraft"/n).read_text(encoding="utf-8") for n in ("styles.js", "more.js"))
+        self.assertEqual(sorted(re.findall(r"^STYLES\.(\w+) =", code, re.M)), sorted(pc.STYLES))
         self.assertEqual(sorted(pc.NEEDS), sorted(pc.STYLES))
 
     def test_a_photograph_without_a_credit_is_refused(self):
@@ -148,7 +152,7 @@ class FilmTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.media = Path(cls.tmp.name)
         y, x = np.mgrid[0:900, 0:900]
-        for i, name in enumerate({s[k] for s in EXAMPLE["pictures"].values() for k in ("file", "cut") if s.get(k)}):
+        for i, name in enumerate({s[k] for b in (EXAMPLE, MORE) for s in b["pictures"].values() for k in ("file", "cut") if s.get(k)}):
             wave = 127+90*np.sin(x/(23+i)+i)*np.cos(y/(31+i))
             image = np.dstack([wave, 255-wave, (x+y)/7.1]).clip(0, 255).astype(np.uint8)
             if name.endswith(".png"):
@@ -163,14 +167,15 @@ class FilmTests(unittest.TestCase):
         self.addCleanup(setattr, pc, "prepare", real)
         pc.prepare = lambda brief, media: real(brief, media, self.media/"cache")
 
-    def test_all_fifteen_sets_draw_a_picture(self):
-        out = self.media/"sheet.jpg"
-        times = [(i, round((s["start"]+(s["end"]-s["start"])*.6)*30)) for i, s in enumerate(EXAMPLE["scenes"])]
-        self.assertEqual(pc.sheet(EXAMPLE, out, self.media, times=times)["frames"], 15)
-        sheet = cv2.imread(str(out))
-        for i, scene in enumerate(EXAMPLE["scenes"]):
-            y, x = i//10*480, i % 10*270
-            self.assertGreater(sheet[y+60:y+480, x:x+270].std(), 12, scene["style"]+" drew an empty frame")
+    def test_all_thirty_sets_draw_a_picture(self):
+        for name, brief in (("first", EXAMPLE), ("more", MORE)):
+            out = self.media/(name+".jpg")
+            times = [(i, round((s["start"]+(s["end"]-s["start"])*.6)*30)) for i, s in enumerate(brief["scenes"])]
+            self.assertEqual(pc.sheet(brief, out, self.media, times=times)["frames"], 15)
+            sheet = cv2.imread(str(out))
+            for i, scene in enumerate(brief["scenes"]):
+                y, x = i//10*480, i % 10*270
+                self.assertGreater(sheet[y+60:y+480, x:x+270].std(), 12, scene["style"]+" drew an empty frame")
 
     def test_a_short_film_has_the_right_length_and_sound(self):
         import subprocess

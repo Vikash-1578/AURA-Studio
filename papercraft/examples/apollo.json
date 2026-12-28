@@ -1,0 +1,895 @@
+{
+ "title": "Apollo 11, fifteen more paper styles",
+ "channel": "demo",
+ "step": 15,
+ "credits": {
+  "launch.jpg": {
+   "title": "Apollo 11 Launch - GPN-2000-000628",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000628.jpg"
+  },
+  "liftoff.jpg": {
+   "title": "Launch of the Saturn V with Apollo 11",
+   "author": "NASA, uploaded by Cygni_18",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Launch_of_the_Saturn_V_with_Apollo_11_(48300001196).jpg"
+  },
+  "aldrin.jpg": {
+   "title": "Aldrin Apollo 11",
+   "author": "Neil A. Armstrong",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg"
+  },
+  "bootprint.jpg": {
+   "title": "Apollo 11 bootprint",
+   "author": "NASA / Buzz Aldrin",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg"
+  },
+  "earthrise.jpg": {
+   "title": "NASA-Apollo8-Dec24-Earthrise",
+   "author": "NASA/Bill Anders",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+  },
+  "crew.jpg": {
+   "title": "Apollo 11 Crew",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Crew.jpg"
+  },
+  "eagle.jpg": {
+   "title": "Eagle In Lunar Orbit - GPN-2000-001210",
+   "author": "NASA Michael Collins",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Eagle_In_Lunar_Orbit_-_GPN-2000-001210.jpg"
+  },
+  "ascent.jpg": {
+   "title": "Earth, Moon and Lunar Module, AS11-44-6643",
+   "author": "NASA / Apollo 11",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Earth,_Moon_and_Lunar_Module,_AS11-44-6643.jpg"
+  },
+  "control.jpg": {
+   "title": "Apollo 11 Celebration at Mission Control - GPN-2000-001141",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Celebration_at_Mission_Control_-_GPN-2000-001141.jpg"
+  },
+  "parade.jpg": {
+   "title": "Apollo 11 ticker tape parade 2",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_ticker_tape_parade_2.jpg"
+  },
+  "flag.jpg": {
+   "title": "Buzz salutes the U.S. Flag",
+   "author": "NASA / Neil A. Armstrong",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Buzz_salutes_the_U.S._Flag.jpg"
+  },
+  "moon.jpg": {
+   "title": "AS11-44-6667 - Full Moon Photographed From Apollo 11 Spacecraft",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:AS11-44-6667_-_Full_Moon_Photographed_From_Apollo_11_Spacecraft.jpg"
+  },
+  "rocks.jpg": {
+   "title": "View of lunar rocks contained on second Apollo 11 sample return container (s69-45519)",
+   "author": "NASA Johnson Space Center",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:View_of_lunar_rocks_contained_on_second_Apollo_11_sample_return_container_(s69-45519).jpg"
+  },
+  "splash.jpg": {
+   "title": "Splashdown 3",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Splashdown_3.jpg"
+  },
+  "planks.jpg": {
+   "title": "Weatherworn planks on top of wooden table",
+   "author": "W.carter",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Weatherworn_planks_on_top_of_wooden_table.jpg"
+  }
+ },
+ "pictures": {
+  "sky": {
+   "make": "card",
+   "colour": [
+    88,
+    176,
+    208
+   ],
+   "seed": 1
+  },
+  "teal": {
+   "make": "card",
+   "colour": [
+    31,
+    95,
+    107
+   ],
+   "seed": 2
+  },
+  "navy": {
+   "make": "card",
+   "colour": [
+    28,
+    42,
+    74
+   ],
+   "seed": 3
+  },
+  "desk": {
+   "make": "photo",
+   "file": "planks.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    2200
+   ]
+  },
+  "launch": {
+   "make": "photo",
+   "file": "launch.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1600
+   ],
+   "cy": 0.35
+  },
+  "liftoff": {
+   "make": "photo",
+   "file": "liftoff.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1650
+   ],
+   "cy": 0.3
+  },
+  "crew": {
+   "make": "photo",
+   "file": "crew.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1400
+   ],
+   "cx": 0.47
+  },
+  "crew_wide": {
+   "make": "photo",
+   "file": "crew.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1020
+   ]
+  },
+  "aldrin": {
+   "make": "photo",
+   "file": "aldrin.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1600
+   ],
+   "cx": 0.6,
+   "cy": 0.1
+  },
+  "boot": {
+   "make": "photo",
+   "file": "bootprint.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1680
+   ],
+   "cx": 0.52
+  },
+  "earth": {
+   "make": "photo",
+   "file": "earthrise.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1440
+   ],
+   "cx": 0.75
+  },
+  "eagle": {
+   "make": "photo",
+   "file": "eagle.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1000
+   ],
+   "cy": 0.6
+  },
+  "ascent": {
+   "make": "photo",
+   "file": "ascent.jpg",
+   "tone": "colour",
+   "size": [
+    1100,
+    1150
+   ],
+   "cy": 0.9
+  },
+  "flag": {
+   "make": "photo",
+   "file": "flag.jpg",
+   "tone": "colour",
+   "size": [
+    1100,
+    1300
+   ],
+   "cx": 0.55
+  },
+  "moon": {
+   "make": "photo",
+   "file": "moon.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1300
+   ]
+  },
+  "rocks": {
+   "make": "photo",
+   "file": "rocks.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1040
+   ]
+  },
+  "splash": {
+   "make": "photo",
+   "file": "splash.jpg",
+   "tone": "colour",
+   "size": [
+    1131,
+    1131
+   ]
+  },
+  "parade": {
+   "make": "photo",
+   "file": "parade.jpg",
+   "tone": "colour",
+   "size": [
+    1300,
+    1500
+   ],
+   "cx": 0.35
+  },
+  "control": {
+   "make": "photo",
+   "file": "control.jpg",
+   "tone": "colour",
+   "size": [
+    1200,
+    1440
+   ],
+   "cx": 0.45
+  },
+  "surface": {
+   "make": "photo",
+   "file": "flag.jpg",
+   "tone": "colour",
+   "size": [
+    1500,
+    1800
+   ],
+   "cx": 0.3,
+   "cy": 0.9
+  },
+  "bluesky": {
+   "make": "photo",
+   "file": "launch.jpg",
+   "tone": "colour",
+   "crop": [
+    0,
+    0,
+    0.45,
+    0.45
+   ],
+   "size": [
+    1000,
+    1300
+   ]
+  },
+  "c_rocket": {
+   "make": "cutout",
+   "file": "liftoff.jpg",
+   "cut": "liftoff.png",
+   "width": 420,
+   "border": 14,
+   "tone": "colour",
+   "whole": true
+  },
+  "c_moon": {
+   "make": "cutout",
+   "file": "moon.jpg",
+   "cut": "moon.png",
+   "width": 560,
+   "border": 16,
+   "tone": "colour",
+   "whole": true
+  },
+  "c_crew": {
+   "make": "cutout",
+   "file": "crew.jpg",
+   "cut": "crew.png",
+   "width": 1000,
+   "border": 16,
+   "tone": "colour",
+   "whole": true
+  },
+  "c_eagle": {
+   "make": "cutout",
+   "file": "eagle.jpg",
+   "cut": "eagle.png",
+   "width": 900,
+   "border": 0,
+   "tone": "colour",
+   "whole": true
+  },
+  "c_aldrin": {
+   "make": "cutout",
+   "file": "aldrin.jpg",
+   "cut": "aldrin.png",
+   "width": 700,
+   "border": 0,
+   "tone": "colour",
+   "whole": true
+  },
+  "s_aldrin": {
+   "make": "cutout",
+   "file": "aldrin.jpg",
+   "cut": "aldrin.png",
+   "width": 520,
+   "border": 20,
+   "tone": "colour",
+   "whole": true
+  },
+  "s_eagle": {
+   "make": "cutout",
+   "file": "eagle.jpg",
+   "cut": "eagle.png",
+   "width": 640,
+   "border": 20,
+   "tone": "colour",
+   "whole": true
+  },
+  "s_moon": {
+   "make": "cutout",
+   "file": "moon.jpg",
+   "cut": "moon.png",
+   "width": 560,
+   "border": 20,
+   "tone": "colour",
+   "whole": true
+  },
+  "s_rocket": {
+   "make": "cutout",
+   "file": "liftoff.jpg",
+   "cut": "liftoff.png",
+   "width": 300,
+   "border": 20,
+   "tone": "colour",
+   "whole": true
+  },
+  "c_flame": {
+   "make": "cutout",
+   "file": "launch.jpg",
+   "cut": "launch.png",
+   "width": 900,
+   "border": 0,
+   "tone": "colour",
+   "whole": true
+  }
+ },
+ "scenes": [
+  {
+   "style": "stage",
+   "start": 0,
+   "end": 2.8,
+   "tag": "16  PAPER THEATRE",
+   "card": "sky",
+   "items": [
+    {
+     "photo": "c_moon",
+     "t": 0.05,
+     "x": 800,
+     "y": 430,
+     "w": 420,
+     "layer": 0
+    },
+    {
+     "photo": "c_rocket",
+     "t": 0.3,
+     "x": 300,
+     "y": 760,
+     "w": 300,
+     "r": -6,
+     "layer": 1
+    },
+    {
+     "photo": "c_crew",
+     "t": 0.65,
+     "x": 590,
+     "y": 1270,
+     "w": 800,
+     "layer": 2
+    }
+   ],
+   "words": [
+    {
+     "text": "THREE MEN. ONE ROCKET.",
+     "t": 1.1,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "wall",
+   "start": 2.8,
+   "end": 5.7,
+   "tag": "17  STREET POSTERS",
+   "cut": {
+    "type": "rip",
+    "angle": -34
+   },
+   "photo": "desk",
+   "items": [
+    {
+     "photo": "moon",
+     "t": 2.82,
+     "enter": "none"
+    },
+    {
+     "photo": "aldrin",
+     "t": 2.82,
+     "enter": "none"
+    }
+   ],
+   "cover": "crew",
+   "print": "launch",
+   "tear": 3.7,
+   "words": [
+    {
+     "text": "16 JULY 1969",
+     "t": 4.7,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "flipbook",
+   "start": 5.7,
+   "end": 8.5,
+   "tag": "18  FLIP BOOK",
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "desk",
+   "print": "bluesky",
+   "thing": "c_flame",
+   "width": 760,
+   "words": [
+    {
+     "text": "LIFTOFF",
+     "t": 6.2,
+     "tone": "red"
+    }
+   ],
+   "from": 1500,
+   "to": 520,
+   "across": 420
+  },
+  {
+   "style": "bars",
+   "start": 8.5,
+   "end": 11.4,
+   "tag": "19  PAPER BARS",
+   "cut": {
+    "type": "rip",
+    "angle": 30
+   },
+   "card": "teal",
+   "unit": " FT",
+   "bars": [
+    {
+     "name": "STATUE OF LIBERTY",
+     "value": 305,
+     "t": 8.75,
+     "colour": "#8fb7a4"
+    },
+    {
+     "name": "SATURN V",
+     "value": 363,
+     "t": 9.35,
+     "colour": "#e9694c",
+     "photo": "c_rocket",
+     "w": 300
+    }
+   ],
+   "words": [
+    {
+     "text": "TALLER THAN LIBERTY",
+     "t": 10.2,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "wheel",
+   "start": 11.4,
+   "end": 14.6,
+   "tag": "20  PAPER WHEEL",
+   "cut": {
+    "type": "peel",
+    "angle": 58,
+    "back": [
+     232,
+     163,
+     61
+    ]
+   },
+   "card": "teal",
+   "items": [
+    {
+     "photo": "launch",
+     "t": 11.45,
+     "text": "DAY 1  LAUNCH"
+    },
+    {
+     "photo": "ascent",
+     "t": 12.45,
+     "text": "DAY 4  LUNAR ORBIT"
+    },
+    {
+     "photo": "eagle",
+     "t": 13.45,
+     "text": "DAY 5  LANDING"
+    }
+   ]
+  },
+  {
+   "style": "diorama",
+   "start": 14.6,
+   "end": 17.5,
+   "tag": "21  CARDBOARD BOX",
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "surface",
+   "items": [
+    {
+     "photo": "c_eagle",
+     "t": 14.9,
+     "x": 300,
+     "y": 560,
+     "w": 620
+    },
+    {
+     "photo": "c_aldrin",
+     "t": 15.4,
+     "x": 650,
+     "y": 850,
+     "w": 440
+    }
+   ],
+   "words": [
+    {
+     "text": "20 JULY 1969",
+     "t": 15.9
+    }
+   ]
+  },
+  {
+   "style": "fold",
+   "start": 17.5,
+   "end": 20.3,
+   "tag": "22  FOLDED SHEET",
+   "cut": {
+    "type": "rip",
+    "angle": -34
+   },
+   "photo": "desk",
+   "print": "boot",
+   "title": "One small step",
+   "open": 18.0,
+   "words": [
+    {
+     "text": "A BOOTPRINT ON THE MOON",
+     "t": 19.1,
+     "tone": "amber"
+    }
+   ]
+  },
+  {
+   "style": "comic",
+   "start": 20.3,
+   "end": 23.3,
+   "tag": "23  COMIC PAGE",
+   "cut": {
+    "type": "drop"
+   },
+   "items": [
+    {
+     "photo": "eagle",
+     "t": 20.35,
+     "text": "TRANQUILITY BASE"
+    },
+    {
+     "photo": "aldrin",
+     "t": 21.0,
+     "dots": "#8f1d1d55"
+    },
+    {
+     "photo": "flag",
+     "t": 21.45,
+     "dots": "#8f6a1d55"
+    }
+   ],
+   "bubble": {
+    "text": "THE EAGLE\nHAS LANDED",
+    "t": 20.65,
+    "x": 690,
+    "y": 640
+   }
+  },
+  {
+   "style": "mosaic",
+   "start": 23.3,
+   "end": 26.1,
+   "tag": "24  STICKY NOTES",
+   "cut": {
+    "type": "rip",
+    "angle": 28
+   },
+   "card": "navy",
+   "print": "aldrin",
+   "over": 1.35,
+   "words": [
+    {
+     "text": "BUZZ ALDRIN",
+     "t": 24.9
+    }
+   ],
+   "light": 1.45,
+   "tint": 0.3
+  },
+  {
+   "style": "recipe",
+   "start": 26.1,
+   "end": 29.3,
+   "tag": "25  STEP CARD",
+   "cut": {
+    "type": "peel",
+    "angle": 58,
+    "back": [
+     232,
+     163,
+     61
+    ]
+   },
+   "photo": "desk",
+   "title": "How to reach the Moon",
+   "print": "moon",
+   "printAt": 28.3,
+   "printX": 770,
+   "steps": [
+    {
+     "text": "Ride a 363 ft rocket",
+     "t": 26.45
+    },
+    {
+     "text": "Coast for three days",
+     "t": 26.95
+    },
+    {
+     "text": "Land with care",
+     "t": 27.45
+    },
+    {
+     "text": "Bring rocks home",
+     "t": 27.9
+    }
+   ]
+  },
+  {
+   "style": "journal",
+   "start": 29.3,
+   "end": 32.3,
+   "tag": "26  TRAVEL JOURNAL",
+   "cut": {
+    "type": "drop"
+   },
+   "items": [
+    {
+     "photo": "rocks",
+     "t": 29.45,
+     "x": 500,
+     "y": 640,
+     "w": 860,
+     "r": -4
+    },
+    {
+     "photo": "eagle",
+     "t": 30.6,
+     "x": 790,
+     "y": 1330,
+     "w": 470,
+     "h": 400,
+     "r": 6
+    }
+   ],
+   "stamp": {
+    "photo": "moon",
+    "t": 29.9,
+    "text": "JULY\n1969",
+    "x": 860,
+    "y": 300
+   },
+   "ticket": {
+    "text": "MOON",
+    "kicker": "EARTH TO",
+    "side": "11",
+    "t": 30.25,
+    "x": 330,
+    "y": 1150
+   },
+   "notes": [
+    {
+     "text": "21.5 kg of Moon rock",
+     "t": 31.0,
+     "x": 540,
+     "y": 1660,
+     "size": 140
+    }
+   ]
+  },
+  {
+   "style": "envelope",
+   "start": 32.3,
+   "end": 35.3,
+   "tag": "27  ENVELOPE",
+   "cut": {
+    "type": "rip",
+    "angle": -34
+   },
+   "photo": "desk",
+   "open": 32.55,
+   "items": [
+    {
+     "photo": "control",
+     "t": 32.95
+    },
+    {
+     "photo": "splash",
+     "t": 33.35,
+     "h": 600
+    },
+    {
+     "photo": "earth",
+     "t": 33.75,
+     "w": 680,
+     "y": 600
+    }
+   ],
+   "words": [
+    {
+     "text": "EARTH, FROM THE MOON",
+     "t": 34.25
+    }
+   ]
+  },
+  {
+   "style": "postcard",
+   "start": 35.3,
+   "end": 38.4,
+   "tag": "28  POSTCARD",
+   "cut": {
+    "type": "peel",
+    "angle": -58,
+    "back": [
+     31,
+     95,
+     107
+    ]
+   },
+   "photo": "desk",
+   "print": "splash",
+   "title": "SPLASHDOWN",
+   "turn": 36.55,
+   "stamp": {
+    "photo": "earth",
+    "text": "24 JUL\n1969",
+    "t": 37.1
+   },
+   "notes": [
+    {
+     "text": "Pacific Ocean",
+     "t": 37.1
+    },
+    {
+     "text": "8 days, 3 hours",
+     "t": 37.4
+    },
+    {
+     "text": "All three are safe.",
+     "t": 37.7
+    }
+   ]
+  },
+  {
+   "style": "scroll",
+   "start": 38.4,
+   "end": 41.2,
+   "tag": "29  SCROLL",
+   "cut": {
+    "type": "drop"
+   },
+   "photo": "desk",
+   "print": "parade",
+   "title": "Heroes",
+   "open": 38.55,
+   "over": 1.0,
+   "words": [
+    {
+     "text": "NEW YORK, 1969",
+     "t": 39.8,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "style": "stickers",
+   "start": 41.2,
+   "end": 44.4,
+   "tag": "30  STICKERS",
+   "cut": {
+    "type": "rip",
+    "angle": 30
+   },
+   "photo": "desk",
+   "items": [
+    {
+     "photo": "s_moon",
+     "t": 41.55
+    },
+    {
+     "photo": "s_rocket",
+     "t": 41.9,
+     "w": 250,
+     "y": 560
+    },
+    {
+     "photo": "s_eagle",
+     "t": 42.25,
+     "w": 500
+    },
+    {
+     "photo": "s_aldrin",
+     "t": 42.6,
+     "w": 330
+    }
+   ],
+   "words": [
+    {
+     "text": "30 PAPER STYLES",
+     "t": 43.2,
+     "tone": "amber"
+    }
+   ]
+  }
+ ]
+}

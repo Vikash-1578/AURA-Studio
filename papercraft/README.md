@@ -1,4 +1,4 @@
-# Papercraft: fifteen paper styles without Blender
+# Papercraft: thirty paper styles without Blender
 
 A film made of paper, from a JSON brief and real photographs. Photographs are torn, cut out, traced or printed in halftone. Each scene is one paper set, and scenes change by a rip, a page peel, a sheet dropped on top or an object crossing the lens. Everything runs on this computer. No image model is used, and a missing photograph stops the render.
 
@@ -44,6 +44,27 @@ python aura.py papercraft render papercraft/examples/cooper.json renders/paper.m
 | `crumple` | A crushed print opening on the desk | A document that surfaced | Delicate images |
 | `tunnel` | A flight through layers of cut card | Falling, entering, depth | Reading text |
 | `riso` | A two-ink poster sliding into register | The first two seconds | Realistic colour |
+| `stage` | A toy theatre of coloured hills with cut-outs on sticks | Children, light stories | Grim subjects |
+| `wall` | Street posters, the top one torn off in strips | Before and after, a launch | Small print |
+| `flipbook` | A flip book moving a cut-out page by page | One movement: up, down, across | Anything still |
+| `bars` | Cut-paper bars with counting figures | Two to four numbers compared | Long time series |
+| `wheel` | A paper wheel turning pictures past a window | Three to six steps in order | One single picture |
+| `diorama` | A cardboard box theatre with depth | A place and who was there | Flat documents |
+| `fold` | A sheet folded in three that opens | One picture worth waiting for | Several pictures |
+| `comic` | A comic page, panel by panel, with a bubble | Action, a famous line | Calm scenes |
+| `mosaic` | Sticky notes that make one picture | A face, a reveal | Fine detail |
+| `recipe` | An index card with numbered steps | How something is done | More than four steps |
+| `journal` | Ticket, stamp, postmark, tape and photos | Travel, a journey | Urgency |
+| `envelope` | An envelope that lets pictures out | A set of three pictures | Text |
+| `postcard` | A picture that turns to its written side | A place and a date | Long messages |
+| `scroll` | A scroll rolling open | History, honours, lists of deeds | Modern subjects |
+| `stickers` | Stickers leaving their sheet | Four objects, the last scene | Sad subjects |
+
+Two examples show every style: `examples/cooper.json` has the first fifteen and `examples/apollo.json` the rest, with public-domain NASA photographs.
+
+## Your own colours
+
+The sets know no channel and no topic. Change the `colour` of any `card` or `strip` picture, or give a set its own: `colours` for the hills of `stage`, `colour` for `wheel`, `fold`, `envelope`, `journal` and `stickers`, and one for each entry in `bars`.
 
 ## The brief
 

@@ -1,4 +1,4 @@
-"""Paper collage films from a brief: fifteen paper sets, real photographs, no Blender.
+"""Paper collage films from a brief: thirty paper sets, real photographs, no Blender.
 
     python aura.py papercraft setup
     python aura.py papercraft styles
@@ -42,14 +42,34 @@ STYLES = {
     "crumple": "A crushed print opening on the desk",
     "tunnel": "A flight through layers of cut card",
     "riso": "A two-ink poster sliding into register",
+    "stage": "A toy theatre of coloured paper with cut-outs on sticks",
+    "wall": "Street posters, the top one torn off in strips",
+    "flipbook": "A flip book that moves the subject page by page",
+    "bars": "A bar chart of cut paper with counting figures",
+    "wheel": "A paper wheel turning pictures past a window",
+    "diorama": "A cardboard box theatre with depth",
+    "fold": "A sheet folded in three that opens to the picture",
+    "comic": "A comic page built panel by panel",
+    "mosaic": "Sticky notes that make one picture",
+    "recipe": "An index card with numbered steps",
+    "journal": "A travel journal with ticket, stamp and postmark",
+    "envelope": "An envelope that opens and lets pictures out",
+    "postcard": "A postcard that turns to its written side",
+    "scroll": "A scroll rolling open down the frame",
+    "stickers": "Stickers leaving their sheet and landing",
 }
 # Which picture names a style reads, so a brief is checked before anything is drawn.
 NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo", "cover", "inside"),
          "scrapbook": ("items",), "popup": ("page", "items"), "ransom": ("photo", "notes"),
          "polaroid": ("photo", "items"), "mapjoin": ("map",), "shadow": ("items",),
          "tracing": ("photo", "items"), "evidence": ("photo", "items"), "calendar": ("photo", "from", "to"),
-         "crumple": ("photo", "print"), "tunnel": ("photo", "sheets"), "riso": ("plates",)}
-SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second")
+         "crumple": ("photo", "print"), "tunnel": ("photo", "sheets"), "riso": ("plates",),
+         "stage": ("card", "items"), "wall": ("photo", "cover", "print"), "flipbook": ("photo", "print", "thing"),
+         "bars": ("card", "bars"), "wheel": ("card", "items"), "diorama": ("photo", "items"), "fold": ("photo", "print"),
+         "comic": ("items",), "mosaic": ("card", "print"), "recipe": ("photo", "title", "steps"), "journal": ("items",),
+         "envelope": ("photo", "items"), "postcard": ("photo", "print"), "scroll": ("photo", "print"),
+         "stickers": ("photo", "items")}
+SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second", "thing")
 LISTS = ("back", "sheets", "plates")
 MAKES = ("photo", "torn", "cutout", "halftone", "trace", "silhouette", "ridge", "pieces",
          "crumple", "window", "card", "strip")
@@ -73,6 +93,8 @@ def names(scene):
     for key in LISTS:
         found += scene.get(key) or []
     found += [m[k] for m in scene.get("items") or [] for k in ("photo", "back") if m.get(k)]
+    found += [m["photo"] for m in scene.get("bars") or [] if m.get("photo")]
+    found += [scene["stamp"]["photo"]] if (scene.get("stamp") or {}).get("photo") else []
     sweep = (scene.get("cut") or {}).get("thing")
     return found+([sweep] if sweep else [])
 
@@ -115,7 +137,7 @@ def validate(brief):
         before = end
         wrong += [f"{where}: {style} needs {k}" for k in using["needs"][style] if scene.get(k) in (None, [], "")]
         wrong += [f"{where}: no picture called {n}" for n in names(scene) if n not in pictures]
-        for key in ("items", "words", "notes", "marks", "pins", "routes", "strings", "type")+using.get("timed", ()):
+        for key in ("items", "words", "notes", "marks", "pins", "routes", "strings", "type", "steps", "bars")+using.get("timed", ()):
             # Layers of a pop-up and frames of a contact strip carry no time of their own.
             if style in ("popup", "contact") and key == "items":
                 continue
@@ -236,6 +258,7 @@ def _make(folder, spec):
 
 def _builtin():
     specs = {k: dict(make="strip", colour=list(v), seed=i+3) for i, (k, v) in enumerate(LABELS.items())}
+    specs["_grain"] = dict(make="card", colour=[250, 248, 243], size=[1080, 1920], seed=21)
     specs["_news"] = dict(make="torn", colour=[232, 222, 198], size=[980, 1480], border=14, seed=11)
     specs["_vellum"] = dict(make="torn", colour=[240, 236, 220], size=[990, 1500], border=8, seed=12)
     specs["_screen"] = dict(make="card", colour=[238, 230, 212], seed=13)
