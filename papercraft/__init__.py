@@ -49,11 +49,22 @@ NEEDS = {"torn": ("back",), "newsprint": ("photo", "print"), "magazine": ("photo
          "polaroid": ("photo", "items"), "mapjoin": ("map",), "shadow": ("items",),
          "tracing": ("photo", "items"), "evidence": ("photo", "items"), "calendar": ("photo", "from", "to"),
          "crumple": ("photo", "print"), "tunnel": ("photo", "sheets"), "riso": ("plates",)}
-SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask")
+SINGLE = ("card", "photo", "print", "cover", "inside", "ground", "page", "floor", "binding", "map", "sheet", "mask", "second")
 LISTS = ("back", "sheets", "plates")
 MAKES = ("photo", "torn", "cutout", "halftone", "trace", "silhouette", "ridge", "pieces",
          "crumple", "window", "card", "strip")
 LABELS = {"_paper": (240, 232, 214), "_red": (190, 44, 38), "_amber": (232, 163, 61), "_black": (34, 31, 29)}
+
+
+def look(brief):
+    """What a brief is drawn with. Another look brings its own sets, page, cuts and finish."""
+    name = brief.get("look", "paper")
+    if name == "paper":
+        return dict(styles=STYLES, needs=NEEDS, page=HERE/"page.html", cuts={}, grain=3, shade=.26, flicker=0, cues=None)
+    if name == "casefile":
+        import casefile
+        return casefile.LOOK
+    raise ValueError("Unknown look: "+str(name))
 
 
 def names(scene):
@@ -61,7 +72,7 @@ def names(scene):
     found = [scene[k] for k in SINGLE if scene.get(k)]
     for key in LISTS:
         found += scene.get(key) or []
-    found += [m["photo"] for m in scene.get("items") or [] if m.get("photo")]
+    found += [m[k] for m in scene.get("items") or [] for k in ("photo", "back") if m.get(k)]
     sweep = (scene.get("cut") or {}).get("thing")
     return found+([sweep] if sweep else [])
 
@@ -71,6 +82,8 @@ def validate(brief):
     wrong = []
     if not isinstance(brief, dict) or not isinstance(brief.get("scenes"), list) or not brief["scenes"]:
         raise ValueError("A paper brief needs a list of scenes")
+    using = look(brief)
+    cuts = tuple(transitions.NAMES)+tuple(using["cuts"])
     pictures = brief.get("pictures") or {}
     for name, spec in pictures.items():
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,40}", name):
@@ -89,7 +102,7 @@ def validate(brief):
     for i, scene in enumerate(brief["scenes"]):
         where = f"scene {i+1}"
         style = scene.get("style")
-        if style not in STYLES:
+        if style not in using["styles"]:
             wrong.append(f"{where}: unknown style {style!r}")
             continue
         try:
@@ -100,11 +113,11 @@ def validate(brief):
         if not math.isfinite(start+end) or abs(start-before) > .001 or end-start < .8:
             wrong.append(f"{where}: must start at {before:g} and last at least 0.8 s")
         before = end
-        wrong += [f"{where}: {style} needs {k}" for k in NEEDS[style] if scene.get(k) in (None, [], "")]
+        wrong += [f"{where}: {style} needs {k}" for k in using["needs"][style] if scene.get(k) in (None, [], "")]
         wrong += [f"{where}: no picture called {n}" for n in names(scene) if n not in pictures]
-        for key in ("items", "words", "notes", "marks", "pins", "routes", "strings", "type"):
-            # Layers of a pop-up rise with the page, so they carry no time of their own.
-            if style == "popup" and key == "items":
+        for key in ("items", "words", "notes", "marks", "pins", "routes", "strings", "type")+using.get("timed", ()):
+            # Layers of a pop-up and frames of a contact strip carry no time of their own.
+            if style in ("popup", "contact") and key == "items":
                 continue
             for entry in scene.get(key) or []:
                 t = entry.get("t")
@@ -113,8 +126,8 @@ def validate(brief):
         if style == "magazine" and scene.get("turn") is not None and not start <= scene["turn"] <= end:
             wrong.append(f"{where}: turn the cover inside the scene")
         kind = (scene.get("cut") or {}).get("type", "cut")
-        if kind not in transitions.NAMES:
-            wrong.append(f"{where}: cut type must be one of {', '.join(transitions.NAMES)}")
+        if kind not in cuts:
+            wrong.append(f"{where}: cut type must be one of {', '.join(cuts)}")
         if kind == "sweep" and not scene["cut"].get("thing"):
             wrong.append(f"{where}: a sweep needs the cut-out that crosses the lens")
     if wrong:
@@ -291,7 +304,7 @@ def _shoot(job):
         page = browser.new_page(viewport=dict(width=SIZE[0], height=SIZE[1]))
         faults = []
         page.on("pageerror", lambda e: faults.append(str(e)))
-        page.goto((HERE/"page.html").as_uri())
+        page.goto(look(brief)["page"].as_uri())
         page.evaluate("([b, a]) => boot(b, a)", [brief, art])
         for n, f in pairs:
             page.evaluate(f"seek({n}, {(f+.01)/step})")
@@ -342,6 +355,7 @@ def render(brief, output, media=None, audio=None, workers=2, voice=None):
     if FPS % step:
         raise ValueError("step must divide 30")
     scenes, cuts = timeline(brief)
+    using = look(brief)
     brief["duration"] = total = float(scenes[-1]["end"])
     art = prepare(brief, media)
     count = round(total*FPS)
@@ -350,14 +364,14 @@ def render(brief, output, media=None, audio=None, workers=2, voice=None):
     pairs = sorted({(n, held(f)) for f, (a, b, _) in enumerate(plan) for n in (a, b) if n is not None})
     cutter = transitions.Cutter(*SIZE)
     rng = np.random.default_rng(5)
-    grain = [cv2.resize(rng.normal(0, 3, (SIZE[1]//2, SIZE[0]//2)).astype(np.float32), SIZE)[..., None] for _ in range(6)]
+    grain = [cv2.resize(rng.normal(0, using["grain"], (SIZE[1]//2, SIZE[0]//2)).astype(np.float32), SIZE)[..., None] for _ in range(6)]
     x, y = np.meshgrid(np.linspace(-1, 1, SIZE[0], dtype=np.float32), np.linspace(-1, 1, SIZE[1], dtype=np.float32))
-    shade = (1-.26*np.clip((x*.72)**2+(y*.76)**2-.42, 0, 1))[..., None]
+    shade = (1-using["shade"]*np.clip((x*.72)**2+(y*.76)**2-.42, 0, 1))[..., None]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         if not audio:
             from papercraft import sound
-            audio = sound.mix(brief, Path(folder)/"mix.wav", voice)
+            audio = sound.mix(brief, Path(folder)/"mix.wav", voice, using["cues"])
         _film(pairs, folder, brief, art, step, workers)
         command = ["ffmpeg", "-n", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-"]
         command += ["-i", str(audio), "-c:a", "aac", "-b:a", "256k", "-shortest"] if audio else []
@@ -376,7 +390,9 @@ def render(brief, output, media=None, audio=None, workers=2, voice=None):
             if coming is not None:
                 cut, after = scenes[coming]["cut"], shot(coming, f)
                 kind = cut["type"]
-                if kind == "rip":
+                if kind in using["cuts"]:
+                    frame = using["cuts"][kind](frame, after, p)
+                elif kind == "rip":
                     frame = cutter.rip(frame, after, p, cut.get("angle", -34), coming)
                 elif kind == "peel":
                     frame = cutter.peel(frame, after, p, cut.get("angle", 58), tuple(reversed(cut.get("back", (74, 99, 124)))))
@@ -386,7 +402,8 @@ def render(brief, output, media=None, audio=None, workers=2, voice=None):
                     name = cut["thing"]
                     things.setdefault(name, cv2.imread(art[name]["path"], cv2.IMREAD_UNCHANGED))
                     frame = cutter.sweep(frame, after, p, things[name])
-            frame = (frame*shade+grain[(f//2) % 6]).clip(0, 255).astype(np.uint8)
+            lamp = 1+using["flicker"]*math.sin(f*2.3)*math.sin(f*.71)
+            frame = (frame*shade*lamp+grain[(f//2) % 6]).clip(0, 255).astype(np.uint8)
             encoder.stdin.write(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB).tobytes())
         encoder.stdin.close()
         if encoder.wait():

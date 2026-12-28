@@ -75,7 +75,8 @@ window.boot = async (brief, pictures) => {
     // a and b run a little past the cut on both sides, because a tear shows both scenes
     s.a = Math.max(0, s.start - .25); s.b = s.end + .35;
     STYLES[s.style](root, s);
-    if (s.tag) { const e = label(root, s.tag, { x: 40 + 30 + s.tag.length * 13, y: 96, w: 70 + s.tag.length * 26, h: 78, r: -1.5, tone: "black", font: "Oswald" }); e.style.zIndex = 99; }
+    if (s.tag && window.caseTag) window.caseTag(root, s.tag);
+    else if (s.tag) { const e = label(root, s.tag, { x: 40 + 30 + s.tag.length * 13, y: 96, w: 70 + s.tag.length * 26, h: 78, r: -1.5, tone: "black", font: "Oswald" }); e.style.zIndex = 99; }
   });
   await Promise.all([...document.images].map(i => i.decode()));
   tl.set({}, {}, brief.duration + 1);

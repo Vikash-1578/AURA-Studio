@@ -110,12 +110,12 @@ def _read(path, seconds):
     return np.frombuffer(raw, np.int16).astype(np.float64)/32768
 
 
-def mix(brief, output, voice=None):
+def mix(brief, output, voice=None, listed=None):
     """Write one stereo WAV near -14 LUFS. Effects duck while the narrator speaks."""
     total = float(brief["scenes"][-1]["end"])
     n = int(total*RATE)
     bed = np.zeros((n, 2))
-    for j, (kind, t, gain, over) in enumerate(cues(brief)):
+    for j, (kind, t, gain, over) in enumerate((listed or cues)(brief)):
         x = make(kind, over, j+1)
         i = max(0, int(t*RATE))
         x = x[:max(0, n-i)]

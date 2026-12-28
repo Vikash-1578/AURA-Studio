@@ -20,6 +20,8 @@ Finished pieces are kept in .aura-local/cache, up to 8 GB, oldest removed first.
 
 [Make paper collage films in fifteen styles without Blender](papercraft/README.md)
 
+[Make black-and-white case-file films in twelve shots](casefile/README.md)
+
 [Render smoke, fire, water and cinematic lighting](PHYSICS.md)
 
 [Compose full 3D scenes from script lines](SCENES.md)
