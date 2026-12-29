@@ -14,7 +14,7 @@ Do them in that order. `plan` says how many seconds each line gives its pictures
 
 ## The voice
 
-A channel with a `reference` has one fixed speaker ([voices](../voices/README.md)). Leave `--style` out. `timeline.json` lists `drift` for each line: above 0.3 means listen to it and make it again.
+A channel with a `reference` has one fixed speaker ([voices](../voices/README.md)). Leave `--style` out. `timeline.json` lists `drift` for each line: above 0.2 means listen to it and make it again.
 
 ## The brief
 

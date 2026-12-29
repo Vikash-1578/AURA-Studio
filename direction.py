@@ -21,7 +21,7 @@ PRESETS = ("veriova", "biz-blitz")
 STYLE = "Warm male Hindi documentary narrator"
 LEVEL_DBFS = -20.0  # spoken level each cue is matched to before its delivery gain
 FPS = 30  # video rate the storyboard is timed in
-DRIFT = .3  # octaves a line may move from the fixed speaker before it is said again
+DRIFT = .2  # octaves a line may move from the fixed speaker before it is said again
 LEVEL_LIMIT = 12.0  # most a single cue may be moved to reach it
 
 
@@ -67,7 +67,7 @@ def speech(engine, profile):
     return result
 
 
-def steady(make, raw, expected, tries=3):
+def steady(make, raw, expected, tries=4):
     """Keep the take closest to the fixed speaker's pitch. Stops at the first good one."""
     import voice_qa
     best = None
