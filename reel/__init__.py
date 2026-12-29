@@ -17,8 +17,10 @@ import subprocess
 import tempfile
 
 import papercraft
+import fieldwork
 
 ROOT = Path(__file__).resolve().parent.parent
+PLATE_LOOKS = ("photo", "loupe", "scope")
 FPS = 30
 GREY = {"casefile"}                # looks that are black and white by design
 FASTEST, SLOWEST = .7, 3.2         # seconds a photograph or clip may stay
@@ -68,7 +70,7 @@ def inner(part, brief, seconds):
 
 def used(part, brief):
     """The photographs a part shows, by filename."""
-    if part.get("look", "photo") == "photo":
+    if part.get("look", "photo") in PLATE_LOOKS:
         return [s.get("photo") or s.get("clip") for s in part["shots"]]
     pictures = brief.get("pictures") or {}
     return [pictures[n]["file"] for n in dict.fromkeys(x for s in part["scenes"] for x in papercraft.names(s)) if pictures.get(n, {}).get("file")]
@@ -134,7 +136,7 @@ def problems(brief, spoken, media=None):
         for text in texts(part):
             if "@" in text or brief["channel"].replace("-", " ") in text.lower():
                 wrong.append(f"{where}: no channel name or handle on the picture")
-        if look == "photo":
+        if look in PLATE_LOOKS:
             shots = part.get("shots") or []
             if not shots or any(bool(s.get("photo")) == bool(s.get("clip")) for s in shots):
                 wrong.append(f"{where}: every shot names one photo or one clip")
@@ -149,6 +151,8 @@ def problems(brief, spoken, media=None):
                     wrong.append(f"{where}: add {name} to credits with its source and licence")
                 elif media and not (Path(media)/name).is_file():
                     wrong.append(f"{where}: missing file {name}")
+                elif media and "sha256" in s and fieldwork.digest(fieldwork.local(Path(media).resolve(), name)) != s["sha256"]:
+                    wrong.append(f"{where}: selected media changed: {name}")
                 elif media and s.get("grade", "colour") == "colour" and vivid(media, name):
                     colour += long
             for o in part.get("words") or []:
@@ -257,10 +261,10 @@ def build(brief, spoken, words, media, folder, workers=2, draw=True):
     for n, (part, line) in enumerate(zip(brief["parts"], plan(spoken))):
         t, y = line["start"], part.get("capY")
         extra = dict(capY=y) if y else {}
-        if part.get("look", "photo") == "photo":
+        if part.get("look", "photo") in PLATE_LOOKS:
             for j, (s, long) in enumerate(zip(part["shots"], shares(len(part["shots"]), [s.get("seconds") for s in part["shots"]], line["seconds"]))):
                 shot = {k: s[k] for k in ("zoom", "focus", "to", "crop", "grade", "full", "height", "top", "dim") if k in s}
-                shot.update(extra, a=t, b=t+long)
+                shot.update(extra, a=t, b=t+long, layout=part.get("look", "photo"))
                 if s.get("clip"):
                     frames(media/s["clip"], folder/f"clip-{n}-{j}", s.get("at", 0), long+.1)
                     shot["film"] = str(folder/f"clip-{n}-{j}")
@@ -338,11 +342,11 @@ def credits(brief):
 
 def register(parser):
     sub = parser.add_subparsers(dest="action", required=True)
-    for name, note in (("plan", "how many seconds each line gives its pictures"), ("check", "every rule the brief breaks"),
+    for name, note in (("direct", "cast local media against narration"), ("plan", "how many seconds each line gives its pictures"), ("check", "every rule the brief breaks"),
                        ("still", "a contact sheet with captions and ending"), ("render", "the finished reel")):
         p = sub.add_parser(name, help=note)
         p.add_argument("brief", type=Path)
-        if name in ("still", "render"):
+        if name in ("direct", "still", "render"):
             p.add_argument("output", type=Path)
             p.add_argument("--workers", type=int, default=2)
         p.add_argument("--voice", type=Path, required=True, help="folder written by direct-voice")
@@ -354,6 +358,20 @@ def command(a):
     spoken, data = cues(a.voice)
     if a.action == "plan":
         return dict(parts=plan(spoken), ending=spoken[-1]["text"], seconds=round(spoken[-1]["end"]+.9, 2))
+    if a.action == "direct":
+        from reel.casting import direct
+        if not a.media:
+            raise ValueError("Specify --media for casting")
+        brief = direct(brief, spoken, a.media) | {"captions": brief.get("captions"), "casting_cues": spoken}
+    if "casting_cues" in brief and brief["casting_cues"] != spoken:
+        raise ValueError("Narration changed. Run reel direct again.")
+    if "casting_cues" in brief and not a.media:
+        raise ValueError("Specify --media to verify the selected files")
+    if "casting_cues" in brief and brief.get("captions") is not None:
+        labels = brief["captions"]
+        if not isinstance(labels, list) or len(labels) != len(spoken) or not all(isinstance(t, str) and plain(t) for t in labels):
+            raise ValueError("Supply one Latin caption per cue including the ending")
+        spoken = [c | {"text": t} for c, t in zip(spoken, labels)]
     wrong = problems(brief, spoken, a.media)
     if wrong:
         raise ValueError("\n".join(dict.fromkeys(wrong)))
@@ -362,6 +380,10 @@ def command(a):
     if a.output.exists():
         raise ValueError("Choose a new output filename")
     a.output.parent.mkdir(parents=True, exist_ok=True)
+    if a.action == "direct":
+        with a.output.open("x", encoding="utf-8") as f:
+            json.dump(brief, f, ensure_ascii=False, indent=2)
+        return dict(file=str(a.output), decisions=brief["decisions"], rejected=brief["rejected"])
     voice = sound_file(a.voice, data)
     words = align(spoken, hear(voice))
     with tempfile.TemporaryDirectory() as folder:

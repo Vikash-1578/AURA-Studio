@@ -117,6 +117,29 @@ class Painter:
             edge = cv2.merge([(np.clip(edge, 0, 1)*255).astype(np.uint8)[:, None].repeat(W, 1)]*3)
             middle = cv2.multiply(window(image, W, h, zoom, x, y), edge, scale=1/255)
             frame[top:top+h] = cv2.add(middle, cv2.multiply(frame[top:top+h], 255-edge, scale=1/255))
+        if s.get("layout") == "loupe":
+            radius = 388
+            cx, cy = W//2, 826
+            lens = window(image, W, H, zoom*(1.26+.14*ease(p)), x, y)
+            frame = cv2.convertScaleAbs(frame, alpha=.45)
+            mask = np.zeros((H, W), np.uint8)
+            cv2.circle(mask, (cx, cy), radius, 255, -1)
+            cv2.copyTo(lens, mask, frame)
+            for r, colour in [(radius, (185, 224, 255)), (radius+14, (70, 109, 146))]:
+                cv2.circle(frame, (cx, cy), r, colour, 2, cv2.LINE_AA)
+            cv2.ellipse(frame, (cx, cy), (410, 410), 0, -90, -90+360*p, (52, 185, 255), 5, cv2.LINE_AA)
+        elif s.get("layout") == "scope":
+            grid = frame.copy()
+            for x0 in range(60, W, 60):
+                cv2.line(grid, (x0, 240), (x0, 1380), (208, 192, 130), 1)
+            for y0 in range(240, 1381, 60):
+                cv2.line(grid, (60, y0), (1020, y0), (208, 192, 130), 1)
+            cv2.addWeighted(frame, .85, grid, .15, 0, frame)
+            for x0 in (60, 1020):
+                for y0 in (240, 1380):
+                    cv2.line(frame, (x0, y0), (x0+(48 if x0==60 else -48), y0), (214, 236, 251), 3)
+                    cv2.line(frame, (x0, y0), (x0, y0+(48 if y0==240 else -48)), (214, 236, 251), 3)
+            cv2.line(frame, (60, 1410), (60+int(960*p), 1410), (62, 188, 255), 3)
         frame = cv2.convertScaleAbs(frame, alpha=s.get("dim", .95))
         return cv2.multiply(frame, self.shade, scale=1/255)
 

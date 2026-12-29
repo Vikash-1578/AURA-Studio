@@ -59,3 +59,37 @@ These are the owner's corrections on earlier reels.
 ## The script
 
 Open on what people say about it. Put the question in the middle. Explain in short, everyday words. End on a question. Then the ending alone as the last line. A phrase the viewer has to hear twice is rewritten: not "a painted-over break cut it to two miles" but "her radio was broken, and nobody knew".
+
+## Select visuals for a recorded script
+
+Run this after fact review and voice direction. Keep the media library outside Git.
+
+```sh
+python aura.py reel direct library.json cut.json --voice voice --media media
+python aura.py reel check cut.json --voice voice --media media
+python aura.py reel still cut.json sheet.jpg --voice voice --media media
+python aura.py reel render cut.json short.mp4 --voice voice --media media
+```
+
+Library example showing one record. Add enough distinct files for every spoken line except the closing CTA. Use the actual SHA-256 from the file you reviewed.
+
+```json
+{
+  "channel": "veriova", "for": "youtube",
+  "assets": [
+    {
+      "file": "reef.mp4", "kind": "illustration", "credit": "Studio",
+      "heading": "Coral cross-section", "license": "Original",
+      "origin": "Local artwork", "sha256": "REPLACE_WITH_DIGEST",
+      "tags": ["coral", "reef", "मूंगा"], "avoid": ["coral snake"],
+      "subjects": ["reef", "coral", "मूंगा"], "roles": ["cause"], "look": "loupe"
+    }
+  ]
+}
+```
+
+- Use honest tags in the script language. The selector checks whole phrases, including Hindi vowel marks. It does not infer the subject from unlabelled footage. A supplied subjects list requires at least one hit. An avoid phrase vetoes the shot.
+- Optional roles are hook, question, cause, contrast and measure. Without an explicit look, measurements and comparisons suggest a scope grid, detail words suggest a loupe, and other lines use full frame. The loupe magnifies the centre. Check the crop on the sheet.
+- For Hindi narration supply a top-level captions list of Roman transliterations, one per voice cue including the question and CTA. Selection still uses the original text. Caption timing can be estimated from cue duration.
+- The bounded search retains up to 128 partial sequences, reserves unique matches and prevents file reuse by digest. The normal reel rules still apply, including three looks and 0.7 to 3.2 seconds per single shot. Longer beats need manual splits.
+- Inspect decisions, alternatives, close-score review flags and rejected files. Crop resolution and sampled contrast are technical checks. Verify factual relevance, rights and pacing yourself. When coverage fails, add reviewed media or revise the brief. Re-run direct to a new file after changing the voice timeline.
