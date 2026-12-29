@@ -50,10 +50,11 @@ These are the owner's corrections on earlier reels.
 - Fewer than three looks, or less than 40% of the reel in real colour.
 - A photograph that stays longer than 3.2 s, or a designed scene longer than 4.6 s.
 - The same photograph in more than two lines.
+- The same look for more than two lines in a row, or the same designed style more than twice.
 - A last line with anything besides like, comment and subscribe or follow, or no question before it.
 - The channel's name or handle written on the picture, or a file without a source and licence.
 
-`check` cannot see whether the picture is the right one. Before `render`, ask of every shot: does it show what is being said? A person named in the line must be that person. A clock must not show another time than the one spoken. If no true picture exists, show the place or the thing and do not pretend.
+`check` cannot see whether the picture is the right one. Before `render`, ask of every shot: does it show what is being said? A person named in the line must be that person. A clock must not show another time than the one spoken. The first shot shows the subject itself, the ship, the person or the product, not scenery. A story from 1955 has no modern crowd, car or city in it. If no true picture exists, show the place or the thing and do not pretend.
 
 ## The script
 

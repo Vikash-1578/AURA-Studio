@@ -170,6 +170,12 @@ def problems(brief, spoken, media=None):
         for name in set(used(part, brief)):
             seen[name] = seen.get(name, 0)+1
     wrong += [f"{n} is used in {k} lines. Twice is the most" for n, k in seen.items() if k > 2]
+    row = [p.get("look", "photo") for p in parts]
+    for i in range(len(row)-2):
+        if row[i] == row[i+1] == row[i+2]:
+            wrong.append(f"lines {i+1} to {i+3} all use {row[i]}. Two in a row is the most, then change the look")
+    drawn = [s["style"] for p in parts if p.get("look", "photo") != "photo" for s in p.get("scenes") or [] if s.get("style")]
+    wrong += [f"The style {n} is used {drawn.count(n)} times. Twice is the most" for n in dict.fromkeys(drawn) if drawn.count(n) > 2]
     if len(looks) < LOOKS:
         wrong.append(f"Only {len(looks)} look(s): {', '.join(sorted(looks))}. Use at least {LOOKS}, each chosen for its line")
     share = colour/max(.1, spoken[-1]["start"])

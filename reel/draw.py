@@ -195,7 +195,7 @@ class Painter:
             if not p[0][1]-.04 <= t < until:
                 continue
             frame[:] = cv2.multiply(frame, self.band(y), scale=1/255)
-            said, size, gap = [w[0].strip("—").upper() for w in p], 78, 20
+            said, size, gap = [w[0].strip("—").upper() for w in p], 78, 32
             measure = lambda: [self.font(INTER, size).getlength(x) for x in said]
             while sum(measure())+gap*(len(said)-1) > 960:
                 size -= 2

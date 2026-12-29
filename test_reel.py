@@ -96,6 +96,8 @@ class RuleTests(unittest.TestCase):
             (lambda b: b["parts"][0]["words"][0].update(text="FOLLOW @veriova.official"), "handle"),
             (lambda b: b["parts"][0]["words"][0].update(y=1500), "captions are below"),
             (lambda b: b["parts"][2]["scenes"].pop(), "at most 4.6 s"),
+            (lambda b: b["parts"][2]["scenes"].append(dict(b["parts"][2]["scenes"][1], start=5.5, end=6)), "style telex is used 3 times"),
+            (lambda b: [b["parts"][i].update(look="casefile") for i in (0, 1, 2)], "Two in a row"),
             (lambda b: b["credits"].pop("p0.jpg"), "add p0.jpg to credits"),
             (lambda b: b["parts"].pop(), "one part for each line"),
             (lambda b: b.update({"for": "meta"}), "follow"),
