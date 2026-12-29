@@ -95,7 +95,7 @@ def vivid(media, name):
     if strong.mean() <= .12:
         return False
     tint = hue[..., 0][strong]
-    return bool(tint.std() > 9 or hue[..., 1].mean() > 70 or not 5 <= float(np.median(tint)) <= 28)
+    return bool(tint.std() > 9 or not 5 <= float(np.median(tint)) <= 28)
 
 
 def texts(node):
