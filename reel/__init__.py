@@ -77,6 +77,7 @@ def used(part, brief):
 def vivid(media, name):
     """True when a photograph is really in colour, not a toned black-and-white print."""
     import cv2
+    import numpy as np
     path = Path(media)/name
     if path.suffix.lower() in CLIPS:
         film = cv2.VideoCapture(str(path))
@@ -89,9 +90,12 @@ def vivid(media, name):
         raise ValueError("Not a readable picture: "+name)
     small = cv2.resize(image, (120, 120), interpolation=cv2.INTER_AREA)
     hue = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
-    # A sepia print is one hue all over; a colour photograph has several.
+    # A sepia print is one brown hue all over. The open sea is one hue too, but a blue one.
     strong = hue[..., 1] > 45
-    return bool(strong.mean() > .12 and (hue[..., 0][strong].std() > 9 or hue[..., 1].mean() > 70))
+    if strong.mean() <= .12:
+        return False
+    tint = hue[..., 0][strong]
+    return bool(tint.std() > 9 or hue[..., 1].mean() > 70 or not 5 <= float(np.median(tint)) <= 28)
 
 
 def texts(node):

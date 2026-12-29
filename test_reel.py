@@ -115,6 +115,11 @@ class RuleTests(unittest.TestCase):
     def test_a_grey_photograph_is_not_colour(self):
         self.assertTrue(reel.vivid(self.root, "p0.jpg"))
         self.assertFalse(reel.vivid(self.root, "p5.jpg"))
+        flat = np.full((60, 60, 3), (170, 130, 90), np.uint8)
+        cv2.imwrite(str(self.root/"sea.png"), flat)
+        cv2.imwrite(str(self.root/"sepia.png"), flat[..., ::-1])
+        self.assertTrue(reel.vivid(self.root, "sea.png"))
+        self.assertFalse(reel.vivid(self.root, "sepia.png"))
 
     def test_captions_keep_the_script_and_take_the_heard_times(self):
         cue = [dict(text="MV Joyita drifted, empty.", start=0, end=3)]
