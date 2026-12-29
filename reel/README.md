@@ -1,0 +1,60 @@
+# Reel: the whole film in one brief
+
+Use this for every reel, Short or Facebook video on a channel. It joins the looks AURA already has, puts each spoken word on the screen, adds music and cut sounds, and finishes on the channel's real logo with buttons that light up as they are said.
+
+```sh
+python aura.py direct-voice voxcpm2 lines.json renders/x/voice --channel veriova
+python aura.py reel plan   reel.json --voice renders/x/voice
+python aura.py reel check  reel.json --voice renders/x/voice --media inbox/x
+python aura.py reel still  reel.json renders/x/sheet.jpg --voice renders/x/voice --media inbox/x
+python aura.py reel render reel.json renders/x/reel.mp4  --voice renders/x/voice --media inbox/x
+```
+
+Do them in that order. `plan` says how many seconds each line gives its pictures. Look at the `still` sheet and fix it before `render`.
+
+## The voice
+
+A channel with a `reference` has one fixed speaker ([voices](../voices/README.md)). Leave `--style` out. `timeline.json` lists `drift` for each line: above 0.3 means listen to it and make it again.
+
+## The brief
+
+```json
+{
+  "channel": "veriova",
+  "for": "youtube",
+  "mood": "mystery",
+  "credits": {"sea.jpg": {"title": "...", "author": "...", "licence": "...", "source": "https://..."}},
+  "pictures": {"wire": {"make": "photo", "file": "ship.jpg", "size": [760, 780]}},
+  "parts": [
+    {"line": 1, "shots": [
+      {"photo": "sea.jpg", "zoom": [1, 1.15], "focus": [0.5, 0.4]},
+      {"clip": "waves.webm", "at": 3}],
+     "words": [{"text": "25 PEOPLE", "t": 0.4, "kind": "stamp", "box": "red", "turn": -4}]},
+    {"line": 2, "look": "map", "step": 30, "scenes": ["a scene from prompts/map.md, with times from 0"]},
+    {"line": 3, "look": "casefile", "step": 30, "scenes": ["a scene from prompts/casefile.md"]}
+  ]
+}
+```
+
+- `for` is `youtube` (ends on subscribe) or `meta` (Instagram and Facebook, ends on follow). `mood` is `mystery` or `business`.
+- One part for each line except the last. The last line is the ending and draws itself.
+- A part without `look` shows full-screen photographs or clips. A shot takes `zoom` from and to, `focus` and `to` as fractions, `crop` as `[left, top, right, bottom]` fractions, `grade` (`colour`, `mono`, `cold`), `full: false` for a wide picture, and `seconds`. Without `seconds` the shots share the line equally.
+- Any other `look` takes that look's own scenes. Their times count from 0 at the start of the part. The last `end` is set for you.
+- `words` are the few big words of a line. `t` counts from the start of the line. `kind` is `wipe`, `pop` or `stamp`; `colour` and `box` are `white`, `gold`, `amber`, `red`, `black`; `count: [0, 600]` with `#` in the text runs a figure.
+- Captions sit at 1480. When a designed scene has its own words there, move them for that part with `capY`, for example 1700 or 300.
+
+## What `check` refuses
+
+These are the owner's corrections on earlier reels.
+
+- Fewer than three looks, or less than 40% of the reel in real colour.
+- A photograph that stays longer than 3.2 s, or a designed scene longer than 4.6 s.
+- The same photograph in more than two lines.
+- A last line with anything besides like, comment and subscribe or follow, or no question before it.
+- The channel's name or handle written on the picture, or a file without a source and licence.
+
+`check` cannot see whether the picture is the right one. Before `render`, ask of every shot: does it show what is being said? A person named in the line must be that person. A clock must not show another time than the one spoken. If no true picture exists, show the place or the thing and do not pretend.
+
+## The script
+
+Open on what people say about it. Put the question in the middle. Explain in short, everyday words. End on a question. Then the ending alone as the last line. A phrase the viewer has to hear twice is rewritten: not "a painted-over break cut it to two miles" but "her radio was broken, and nobody knew".

@@ -24,7 +24,7 @@ Subject: [TOPIC, or "choose one that is not in this repository"]. Language: [LAN
 3. Write the story in 8 to 12 lines. Open on what most people believe or on the strangest true fact. Put a question in the
    middle, answer it before the end, and finish on a question for the viewer and then the call to like and subscribe.
 4. For each line, write what the viewer must understand. Then choose the style whose moment matches that line.
-   Do not use the same style twice. One look carries the whole film unless you are told to join parts.
+   Do not use the same style twice. A finished reel joins at least three looks: write it as parts, as in reel/README.md.
 5. Open the prompt of each chosen style and follow it. Every scene needs a real photograph with an open licence. Give its
    page, author and licence. No AI pictures, no logos.
 6. Write one brief: "look", "step", "credits", "pictures" and "scenes". Scenes run back to back from 0, each starting where

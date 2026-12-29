@@ -163,7 +163,8 @@ class Studio(unittest.TestCase):
             self.assertEqual(kokoro["speaker"], profile["speaker"])
             self.assertIsNone(kokoro["style"], "Kokoro takes a speaker, never a style prompt")
             self.assertIsNone(vox["speaker"], "VoxCPM2 takes a style, never a speaker")
-            self.assertEqual(vox["style"], profile["style"])
+            # A channel with a fixed voice sends no description: it would change the speaker.
+            self.assertEqual(vox["style"], None if profile.get("reference") else profile["style"])
             self.assertEqual(kokoro["process"], channel)
         self.assertEqual(direction.speech("voxcpm2", None)["style"], direction.STYLE)
         self.assertIsNone(direction.speech("kokoro", {"process": None})["process"])

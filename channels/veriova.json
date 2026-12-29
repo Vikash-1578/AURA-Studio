@@ -10,6 +10,7 @@
     "speaker": "hm_psi",
     "style": "Warm male Hindi documentary narrator",
     "level": true,
-    "process": "veriova"
+    "process": "veriova",
+    "reference": "veriova-en.wav"
   }
 }

@@ -84,6 +84,7 @@ class Selector:
         self.trim_tail = trim_tail
         self.source, self.engine, self.retries = source, engine, retries
         self.asr, self.model, self.rows, self.anchor = recognizer, None, [], None
+        self.fixed = None
 
     def inspect(self, path, text):
         info = acoustic(path)
@@ -107,7 +108,8 @@ class Selector:
                 break
             if self.model is None:
                 self.model = voice.load_model(self.engine)
-            samples, rate = voice.synth(self.engine,cue["text"],"hi",speaker,style,model=self.model)
+            samples, rate = voice.synth(self.engine,cue["text"],"hi",speaker,style,model=self.model,
+                                         **(dict(fixed=self.fixed) if self.fixed else {}))
             take = raw.with_name(f"{raw.stem}-retry-{attempt+1}.wav")
             voice.export(samples,rate,take)
             if rate != checks[0]["rate"]:

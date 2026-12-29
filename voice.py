@@ -1,4 +1,6 @@
 """Local-only speech adapters for VoxCPM2 and Kokoro ONNX."""
+from hashlib import sha256
+import json
 from pathlib import Path
 import os
 import tempfile
@@ -20,7 +22,16 @@ def load_model(engine):
                                    local_files_only=True, load_denoiser=False, optimize=False)
 
 
-def synth(engine, text, language, speaker=None, style=None, *, model=None):
+def reference(name):
+    """A fixed speaker from voices/: the sound, the words said in it, and a digest for the cache."""
+    listed = json.loads((ROOT/"voices/voices.json").read_text(encoding="utf-8"))
+    path = ROOT/"voices"/str(name)
+    if name not in listed or path.is_symlink() or not path.is_file():
+        raise ValueError("Unknown fixed voice: " + str(name))
+    return dict(file=str(path), text=listed[name]["text"], digest=sha256(path.read_bytes()).hexdigest()[:16])
+
+
+def synth(engine, text, language, speaker=None, style=None, *, model=None, fixed=None):
     if model is None:
         model = load_model(engine)
     if engine == "kokoro":
@@ -28,6 +39,13 @@ def synth(engine, text, language, speaker=None, style=None, *, model=None):
         if voice not in model.get_voices():
             raise ValueError("Voice not installed: " + voice)
         return model.create(text, voice=voice, lang=language)
+    if fixed:
+        # The same recording is both the speaker and the sentence before this one, so every line
+        # is said by one person. A style description would be read aloud here.
+        speech = model.generate(text=text, prompt_wav_path=fixed["file"], prompt_text=fixed["text"],
+                                reference_wav_path=fixed["file"], inference_timesteps=10,
+                                cfg_value=2.0, max_len=600)
+        return speech, model.tts_model.sample_rate
     speech = model.generate(text=f"({style}){text}" if style else text,
                             inference_timesteps=10, cfg_value=2.0, max_len=600)
     return speech, model.tts_model.sample_rate

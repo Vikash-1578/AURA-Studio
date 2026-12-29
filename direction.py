@@ -21,6 +21,7 @@ PRESETS = ("veriova", "biz-blitz")
 STYLE = "Warm male Hindi documentary narrator"
 LEVEL_DBFS = -20.0  # spoken level each cue is matched to before its delivery gain
 FPS = 30  # video rate the storyboard is timed in
+DRIFT = .3  # octaves a line may move from the fixed speaker before it is said again
 LEVEL_LIMIT = 12.0  # most a single cue may be moved to reach it
 
 
@@ -44,8 +45,8 @@ def pronounce(text, table):
 def speech(engine, profile):
     """Resolve the speaker, style prefix and processing for one channel profile."""
     profile = dict(profile or {})
-    if set(profile) - {"speaker", "style", "level", "process"}:
-        raise ValueError("A voice profile takes speaker, style, level and process")
+    if set(profile) - {"speaker", "style", "level", "process", "reference"}:
+        raise ValueError("A voice profile takes speaker, style, level, process and reference")
     speaker, style = profile.get("speaker"), profile.get("style")
     if speaker is not None and (not isinstance(speaker, str)
                                 or not re.fullmatch("[a-z]{2}_[a-z]+", speaker)):
@@ -57,9 +58,32 @@ def speech(engine, profile):
     preset = profile.get("process")
     if preset is not None and preset not in PRESETS:
         raise ValueError("Process with a known channel preset")
-    return dict(speaker=speaker if engine == "kokoro" else None,
-                style=(style or STYLE).strip() if engine == "voxcpm2" else None,
-                level=profile.get("level", True), process=preset)
+    result = dict(speaker=speaker if engine == "kokoro" else None,
+                  style=(style or STYLE).strip() if engine == "voxcpm2" else None,
+                  level=profile.get("level", True), process=preset)
+    if engine == "voxcpm2" and profile.get("reference"):
+        voice.reference(profile["reference"])
+        result.update(style=None, reference=profile["reference"])
+    return result
+
+
+def steady(make, raw, expected, tries=3):
+    """Keep the take closest to the fixed speaker's pitch. Stops at the first good one."""
+    import voice_qa
+    best = None
+    for n in range(tries):
+        take = raw.with_name(f"{raw.stem}-try-{n}.wav")
+        hz = make(take)
+        pitch = voice_qa.acoustic(take)["pitch_hz"]
+        off = abs(math.log2(pitch/expected)) if pitch and expected else 0
+        if best is None or off < best[0]:
+            best = off, take, hz
+        if off <= DRIFT:
+            break
+    best[1].replace(raw)
+    for left in raw.parent.glob(f"{raw.stem}-try-*.wav"):
+        left.unlink()
+    return best[2], round(best[0], 3)
 
 
 def validate(cues):
@@ -84,6 +108,13 @@ def render(engine, script, folder, *, selector=None, profile=None, cache=None):
     voiced = speech(engine, profile)
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     model = None
+    fixed = voice.reference(voiced["reference"]) if voiced.get("reference") else None
+    if fixed:
+        import voice_qa
+        expected = voice_qa.acoustic(fixed["file"])["pitch_hz"]
+        if selector is not None:
+            selector.fixed = fixed
+    drift = {}
     dest.parent.mkdir(parents=True, exist_ok=True)
     chunks, flats, timeline, reused, cursor, rate = [], [], [], [], 0, None
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
@@ -91,13 +122,14 @@ def render(engine, script, folder, *, selector=None, profile=None, cache=None):
         out.mkdir()
         for i, cue in enumerate(cues, 1):
             hint, tempo, gain = MODES[cue["delivery"]]
-            style = f"{voiced['style']}, {hint}" if engine == "voxcpm2" else None
+            style = f"{voiced['style']}, {hint}" if voiced["style"] else None
             raw = out/f"line-{i:02}.wav"
             if selector is None:
                 name = None
                 if cache:
                     import scene_cache
-                    name = scene_cache.take(engine, cue["text"].strip(), voiced["speaker"], style)
+                    name = scene_cache.take(engine, cue["text"].strip(), voiced["speaker"],
+                                            "fixed:"+fixed["digest"] if fixed else style)
                 if cache and cache.get(name, raw):
                     reused.append(i)
                     with wave.open(str(raw), "rb") as w:
@@ -107,9 +139,16 @@ def render(engine, script, folder, *, selector=None, profile=None, cache=None):
                         model = model or voice.load_model(engine)
                     except ImportError as exc:
                         raise ValueError("Missing speech dependency: " + str(exc)) from exc
-                    samples, hz = voice.synth(engine, cue["text"].strip(), "hi",
-                                              speaker=voiced["speaker"], style=style, model=model)
-                    voice.export(samples, hz, raw)
+                    def say(target):
+                        extra = dict(fixed=fixed) if fixed else {}
+                        samples, hz = voice.synth(engine, cue["text"].strip(), "hi", speaker=voiced["speaker"],
+                                                  style=style, model=model, **extra)
+                        voice.export(samples, hz, target)
+                        return hz
+                    if fixed:
+                        hz, drift[i] = steady(say, raw, expected)
+                    else:
+                        hz = say(raw)
                     if cache:
                         cache.put(name, raw)
             else:
@@ -169,6 +208,9 @@ def render(engine, script, folder, *, selector=None, profile=None, cache=None):
                 (out/name).unlink()
             result["processed"] = dict(file="directed-processed.wav",
                                        preset=voiced["process"], eq=eq)
+        if fixed:
+            # Octaves from the fixed speaker. A line above DRIFT needs a listen.
+            result["drift"] = drift
         if cache:
             result["reused_takes"] = reused
         if selector is not None:

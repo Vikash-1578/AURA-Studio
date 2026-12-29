@@ -377,6 +377,9 @@ def main():
     if (ROOT/"papercraft").is_dir():
         import papercraft
         papercraft.register(cmd.add_parser("papercraft", help="paper collage films in forty-two styles"))
+    if (ROOT/"reel").is_dir():
+        import reel
+        reel.register(cmd.add_parser("reel", help="a finished reel: several looks, captions and the channel's ending"))
     if (ROOT/"casefile").is_dir():
         papercraft.register(cmd.add_parser("casefile", help="black-and-white case-file films in twenty-nine shots"))
     if (ROOT/"mapfilm").is_dir():
@@ -432,6 +435,9 @@ def main():
     revise.add_argument("--until", choices=planner.STEPS, default="qa")
     cmd.add_parser("cache", help="show the size of the reusable scene store")
     a = parser.parse_args()
+    if a.op == "reel":
+        import reel
+        return reel.command(a)
     if a.op == "money":
         import money
         return money.command(a)
@@ -542,6 +548,8 @@ def dispatch(a):
         profile = {}
         if getattr(a, "channel", None):
             profile = dict(read(ROOT / "channels" / (a.channel + ".json")).get("voice") or {})
+        if profile.get("reference") and a.engine == "voxcpm2" and getattr(a, "style", None):
+            raise ValueError("This channel has one fixed voice. Leave --style out, or the speaker changes on every line.")
         for field in ("speaker", "style"):
             if getattr(a, field, None):
                 profile[field] = getattr(a, field)
