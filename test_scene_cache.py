@@ -161,7 +161,8 @@ class Keys(Case):
         self.assertTrue(store.get(sc.key(n=2), self.root/"c"))
 
     def test_can_be_switched_off(self):
-        with patch.dict(os.environ, AURA_CACHE="off"):
+        # Restoring the whole process environment drops empty Git values on Windows.
+        with patch.object(sc, "os", SimpleNamespace(environ={"AURA_CACHE": "off"})):
             self.assertIsNone(sc.default())
 
 
