@@ -20,6 +20,7 @@ def lesson_files(name):
 
 
 SUITES = {
+    "illustration": ("test_illustration", ("reel/illustrate.py", "reel/light_art.py", "reel/casting.py", "reel/__init__.py")),
     "visual-research": ("test_scout", ("reel/commons.py", "reel/vision.py", "reel/scout.py", "reel/casting.py", "reel/__init__.py")),
     "visual-casting": ("test_casting", ("reel/casting.py", "reel/__init__.py", "reel/draw.py", "fieldwork.py")),
     "prompts": ("test_prompts", ("prompts/__init__.py","prompts/README.md","prompts/INDEX.md") + tuple("prompts/cards/"+f+".txt" for f in ("paper","casefile","map","money-brands","money-cartoon","money-charts","money-cinema","money-flow","money-papers","money-sketch","tech-ai","tech-code","tech-data","tech-git","tech-hardware","tech-quiz","tech-retro","tech-screen","tech-security","tech-system","tech-terminal","tech-title","tech-tools","tech-web"))),

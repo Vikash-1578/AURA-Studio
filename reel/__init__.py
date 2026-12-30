@@ -20,7 +20,7 @@ import papercraft
 import fieldwork
 
 ROOT = Path(__file__).resolve().parent.parent
-PLATE_LOOKS = ("photo", "loupe", "scope")
+PLATE_LOOKS = ("photo", "loupe", "scope", "print", "panorama")
 FPS = 30
 GREY = {"casefile"}                # looks that are black and white by design
 FASTEST, SLOWEST = .7, 3.2         # seconds a photograph or clip may stay
@@ -343,6 +343,15 @@ def credits(brief):
 
 def register(parser):
     sub = parser.add_subparsers(dest="action", required=True)
+    art = sub.add_parser("illustrate", help="Create a script-matched illustration library")
+    art.add_argument("brief", type=Path)
+    art.add_argument("output", type=Path)
+    art.add_argument("--voice", type=Path)
+    art.add_argument("--variants", type=int, choices=(1, 2, 3), default=1)
+    provider = art.add_mutually_exclusive_group()
+    provider.add_argument("--model", type=Path)
+    provider.add_argument("--art", type=Path)
+    provider.add_argument("--prompts-only", action="store_true")
     scout = sub.add_parser("scout", help="Find and inspect public visuals for a script")
     scout.add_argument("brief", type=Path)
     scout.add_argument("output", type=Path)
@@ -365,6 +374,10 @@ def command(a):
         from reel.scout import scout
         lines = plan(cues(a.voice)[0]) if a.voice else brief["beats"]
         return scout(brief, lines, a.output, a.online)
+    if a.action == "illustrate":
+        from reel.illustrate import export, script_cues
+        spoken = cues(a.voice)[0] if a.voice else script_cues(brief)
+        return export(brief, spoken, a.output, a.art, a.model, a.prompts_only, a.variants)
     spoken, data = cues(a.voice)
     if a.action == "plan":
         return dict(parts=plan(spoken), ending=spoken[-1]["text"], seconds=round(spoken[-1]["end"]+.9, 2))

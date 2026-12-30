@@ -117,7 +117,21 @@ class Painter:
             edge = cv2.merge([(np.clip(edge, 0, 1)*255).astype(np.uint8)[:, None].repeat(W, 1)]*3)
             middle = cv2.multiply(window(image, W, h, zoom, x, y), edge, scale=1/255)
             frame[top:top+h] = cv2.add(middle, cv2.multiply(frame[top:top+h], 255-edge, scale=1/255))
-        if s.get("layout") == "loupe":
+        if s.get("layout") == "print":
+            canvas = np.full_like(frame, (211, 229, 238))
+            # A mounted vertical plate with a narrow double rule.
+            canvas[138:1710, 96:984] = cv2.resize(frame, (888, 1572), interpolation=cv2.INTER_AREA)
+            for margin in (12, 20):
+                cv2.rectangle(canvas, (96-margin, 138-margin), (984+margin, 1710+margin), (40, 58, 62), 2)
+            frame = canvas
+        elif s.get("layout") == "panorama":
+            backdrop = cv2.resize(frame, (72, 128))
+            backdrop = cv2.resize(cv2.GaussianBlur(backdrop, (0, 0), 5), (W, H))
+            frame = cv2.convertScaleAbs(backdrop, alpha=.32)
+            frame[356:1286] = window(image, W, 930, 1.12, .2+.6*ease(p), y)
+            for edge in (350, 1290):
+                cv2.line(frame, (0, edge), (W, edge), (161, 200, 215), 2)
+        elif s.get("layout") == "loupe":
             radius = 388
             cx, cy = W//2, 826
             lens = window(image, W, H, zoom*(1.26+.14*ease(p)), x, y)

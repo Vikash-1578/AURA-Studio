@@ -119,3 +119,42 @@ With a voice folder the script supplies channel, for, mood and optional Roman ca
 - The metadata filter accepts CC0 and selected CC BY versions with matching links and authors. Set no_attribution to true for CC0-only external selections. Inspect the source page, creator, edits, attribution and other rights before publication. Copy the credits returned by reel check into the publication description when required.
 - CLIP compares the portrait crop to the subject and three generic controls. Seven horizontal positions are considered for wide images. Video scoring samples three moments of the requested interval. Cosine scores are heuristics, not confidence percentages. The model cannot certify a historical event, identity, licence or scientific claim.
 - An unambiguous percentage can produce an original proportion diagram. An explicit year interval can produce a timeline when no suitable file is available. Review the number, meaning and dates against independent evidence. Unsupported gaps stay open. Do not treat the resulting library as approval. Check the actual cut with reel check and reel still.
+
+## Original illustrations from a script
+
+Use **illustrate** when an illustration is appropriate. Preserve real evidence when a line requires a photograph, real person, archival event, or verifiable map. Review each illustration as a depiction, never as a source.
+
+1. Pass the normal channel brief and --voice for exact cue timings. Without a recording, provide a beats array containing text and optional seconds (default 2.5). In script-only mode every beat gets a visual. In voice mode the last CTA stays separate.
+2. AURA plans prompts, seeds and framing from the script. Signal, response, chemical-reaction, rhythm and synchrony metaphors can be drawn locally with OpenCV. Their pulses and particles are illustrative. Set literal to true on any line that should skip this matching.
+3. For other subjects choose a trusted installed Diffusers directory with --model or use --prompts-only to get jobs.json. In the second workflow generate the missing stills with your image tool and supply those original PNGs as 01.png, 02.png, etc. The numbers refer to the original voice lines. Never give --art a folder of unverified web media.
+4. With --model, --variants 2 or 3 ranks different seeds by local CLIP cosine similarity. Use python -m reel.vision to install its separate pinned weights first. Inspect the winning composition yourself. Highest relative similarity cannot guarantee a good depiction. The manifest records the scores.
+5. Keep outputs, models and voice takes outside Git. The optional local generator needs torch, accelerate, diffusers, transformers and safetensors. For example, install the FP16 safetensors and pipeline configs from nota-ai/bk-sdm-tiny revision 0364108e53b7f7f4d2585e817a0b7a83dc261cfa under .aura-local/models/bk-sdm-tiny. Check model terms for your intended use. Generation uses local files only. Give an English topic and English visual directions when working with Hindi lines and English models.
+
+```json
+{
+  "channel":"veriova", "for":"youtube", "topic":"Winter harbour",
+  "beats":[{"text":"A lighthouse above basalt cliffs."}],
+  "directions":{"1":{"visual":"A white lighthouse in a winter storm at sunset","literal":true}}
+}
+```
+
+```sh
+python aura.py reel illustrate script.json ../draft --prompts-only
+python aura.py reel illustrate script.json ../local --model .aura-local/models/bk-sdm-tiny --variants 2
+python aura.py reel illustrate film.json ../plates --voice ../voice --art ../originals
+python aura.py reel direct ../plates/library.json ../cut.json --voice ../voice --media ../plates
+```
+
+Use check, still and render as above on a complete reel. Single-beat jobs are for concept previews. Recreate the illustration library when changing timed motion. If a selected image is inaccurate, change its visual direction and generate a new output folder.
+
+### Reproduce the firefly example
+
+The tracked example contains the script, source URLs, art direction and timing only. The original reviewed version used four separately generated paintings and five native motion illustrations. The commands below use your local model for those four paintings, so results differ. Review generated insect anatomy before use.
+
+```sh
+python aura.py direct-voice kokoro examples/fireflies-voice.json ../firefly-voice --channel veriova
+python aura.py reel illustrate examples/fireflies-illustration.json ../firefly-art --voice ../firefly-voice --model .aura-local/models/bk-sdm-tiny --variants 2
+python aura.py reel direct ../firefly-art/library.json ../firefly-cut.json --voice ../firefly-voice --media ../firefly-art
+python aura.py reel check ../firefly-cut.json --voice ../firefly-voice --media ../firefly-art
+python aura.py reel still ../firefly-cut.json ../firefly-proof.jpg --voice ../firefly-voice --media ../firefly-art
+```

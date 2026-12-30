@@ -1,0 +1,76 @@
+{
+  "channel": "veriova",
+  "for": "youtube",
+  "topic": "How fireflies communicate at night",
+  "captions": [
+    "Jugnu kyun chamakte hain?",
+    "Ye roshni ek ishaara hai.",
+    "Inke pet mein ek khaas ang hai.",
+    "Rasayanik kriya se roshni banti hai.",
+    "Kai jugnu aise saathi talaashte hain.",
+    "Chamakne ka dhang alag ho sakti hai.",
+    "Kabhi maada bhi jawaab mein chamakti hai.",
+    "Kuch jugnu ek saath chamakte hain.",
+    "Tumne ye nazaara dekha hai?",
+    "Like, comment aur subscribe."
+  ],
+  "directions": {
+    "1": {
+      "visual": "One firefly beetle perched on a dewy blade of grass, glowing abdominal tip"
+    },
+    "3": {
+      "visual": "Ventral view of luminous terminal abdominal segments of a firefly beetle"
+    },
+    "5": {
+      "visual": "Two fireflies exchanging light signals across a meadow"
+    },
+    "9": {
+      "visual": "Midnight forest and moonlit stream, ferns silhouetted on the banks"
+    }
+  },
+  "beats": [
+    {
+      "text": "जुगनू क्यों चमकते हैं?",
+      "seconds": 1.833
+    },
+    {
+      "text": "ये रोशनी एक इशारा है।",
+      "seconds": 2.033
+    },
+    {
+      "text": "इनके पेट में एक खास अंग है।",
+      "seconds": 2.367
+    },
+    {
+      "text": "रासायनिक क्रिया से रोशनी बनती है।",
+      "seconds": 2.833
+    },
+    {
+      "text": "कई जुगनू ऐसे साथी तलाशते हैं।",
+      "seconds": 2.767
+    },
+    {
+      "text": "चमकने का ढंग अलग हो सकता है।",
+      "seconds": 2.767
+    },
+    {
+      "text": "कभी मादा भी जवाब में चमकती है।",
+      "seconds": 2.867
+    },
+    {
+      "text": "कुछ जुगनू एक साथ चमकते हैं।",
+      "seconds": 2.5
+    },
+    {
+      "text": "तुमने ये नज़ारा देखा है?",
+      "seconds": 2.233
+    }
+  ],
+  "sources": {
+    "nps": "https://www.nps.gov/cong/learn/nature/synchronous-fireflies-at-congaree.htm",
+    "psu": "https://extension.psu.edu/natures-quiet-fireworks",
+    "smokies": "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+    "cu": "https://www.colorado.edu/cs/2023/02/17/talking-fireflies-orit-peleg-receives-career-award-and-alfred-p-sloan-fellowship"
+  },
+  "note": "Illustration preview only. Signals are illustrative. Retain the separate fact review for production."
+}
