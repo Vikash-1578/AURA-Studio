@@ -337,11 +337,17 @@ def sheet(spec, output):
 def credits(brief):
     rows = brief.get("credits") or {}
     return [f"{rows[n]['title']} by {rows[n]['author']}, {rows[n]['licence']}, {rows[n]['source']}"
+            + (" ("+rows[n]["license_url"]+", cropped for vertical edit)" if rows[n].get("license_url") else "")
             for n in sorted({n for p in brief["parts"] for n in used(p, brief)})]
 
 
 def register(parser):
     sub = parser.add_subparsers(dest="action", required=True)
+    scout = sub.add_parser("scout", help="Find and inspect public visuals for a script")
+    scout.add_argument("brief", type=Path)
+    scout.add_argument("output", type=Path)
+    scout.add_argument("--online", action="store_true")
+    scout.add_argument("--voice", type=Path)
     for name, note in (("direct", "cast local media against narration"), ("plan", "how many seconds each line gives its pictures"), ("check", "every rule the brief breaks"),
                        ("still", "a contact sheet with captions and ending"), ("render", "the finished reel")):
         p = sub.add_parser(name, help=note)
@@ -355,6 +361,10 @@ def register(parser):
 
 def command(a):
     brief = json.loads(a.brief.read_text(encoding="utf-8"))
+    if a.action == "scout":
+        from reel.scout import scout
+        lines = plan(cues(a.voice)[0]) if a.voice else brief["beats"]
+        return scout(brief, lines, a.output, a.online)
     spoken, data = cues(a.voice)
     if a.action == "plan":
         return dict(parts=plan(spoken), ending=spoken[-1]["text"], seconds=round(spoken[-1]["end"]+.9, 2))

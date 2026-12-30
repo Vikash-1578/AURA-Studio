@@ -93,3 +93,29 @@ Library example showing one record. Add enough distinct files for every spoken l
 - For Hindi narration supply a top-level captions list of Roman transliterations, one per voice cue including the question and CTA. Selection still uses the original text. Caption timing can be estimated from cue duration.
 - The bounded search retains up to 128 partial sequences, reserves unique matches and prevents file reuse by digest. The normal reel rules still apply, including three looks and 0.7 to 3.2 seconds per single shot. Longer beats need manual splits.
 - Inspect decisions, alternatives, close-score review flags and rejected files. Crop resolution and sampled contrast are technical checks. Verify factual relevance, rights and pacing yourself. When coverage fails, add reviewed media or revise the brief. Re-run direct to a new file after changing the voice timeline.
+
+## Visual research before direct
+
+Install optional dependencies in the active environment if absent (NumPy, OpenCV, Pillow, onnxruntime, tokenizers and FFmpeg). The first command downloads and hash-checks about 156 MB of Xenova CLIP ViT-B/32 files into the ignored local model directory. The model runs locally.
+
+```sh
+python -m reel.vision
+python aura.py reel scout script.json ../candidates --voice voice --online
+python aura.py reel direct ../candidates/library.json cut.json --voice voice --media ../candidates
+```
+
+With a voice folder the script supplies channel, for, mood and optional Roman captions. Timings and original words come from the recording except its closing CTA. Without voice use a beats list. For example, this short intake test does not meet the separate minimum duration for a finished reel.
+
+```json
+{"channel":"veriova","for":"youtube","beats":[
+  {"text":"लाल पांडा कैसा दिखता है?","seconds":2.5},
+  {"text":"The red panda in close-up","seconds":2.4},
+  {"text":"What does 75% look like?","seconds":2.8}
+]}
+```
+
+- Use a new output folder outside Git. Only use public subjects. Online discovery sends extracted phrases (potentially a whole short line) to Wikipedia and Wikimedia Commons. Hindi lookup needs an English article link. Pronouns, uncommon names and abstract sentences may need rewriting.
+- Up to 30 beats. The search considers JPEG and WebM, downloads up to five attempts per subject, with a 90 MB per-file cap. Repeated subjects share results within one run. The library includes candidate URLs, licence metadata, source hashes, selection reasons and review gaps. Keep downloads out of source control.
+- The metadata filter accepts CC0 and selected CC BY versions with matching links and authors. Set no_attribution to true for CC0-only external selections. Inspect the source page, creator, edits, attribution and other rights before publication. Copy the credits returned by reel check into the publication description when required.
+- CLIP compares the portrait crop to the subject and three generic controls. Seven horizontal positions are considered for wide images. Video scoring samples three moments of the requested interval. Cosine scores are heuristics, not confidence percentages. The model cannot certify a historical event, identity, licence or scientific claim.
+- An unambiguous percentage can produce an original proportion diagram. An explicit year interval can produce a timeline when no suitable file is available. Review the number, meaning and dates against independent evidence. Unsupported gaps stay open. Do not treat the resulting library as approval. Check the actual cut with reel check and reel still.

@@ -64,6 +64,10 @@ def candidates(line, pool):
             roles.add(role)
     options = []
     for item in pool:
+        if item.get("cue") is not None and (item["cue"] != line["line"] or item["tags"] != [text]):
+            continue
+        if item.get("movie") and item.get("reviewed_seconds") and abs(item["reviewed_seconds"]-line["seconds"]) > .034:
+            continue
         matches = hits(text, item["tags"])
         if not matches or hits(text, item.get("avoid", [])):
             continue
@@ -129,8 +133,15 @@ def direct(library, spoken, media):
         a = pick["asset"]
         name = a["file"]
         shot = {"clip" if a["duration"] is not None else "photo": name, "sha256": a["sha256"]}
+        if "focus" in a:
+            focus = a["focus"]
+            if not isinstance(focus, list) or len(focus) != 2 or not all(isinstance(f, (int, float)) and 0 <= f <= 1 for f in focus):
+                raise ValueError("Expected normalized x/y focus")
+            shot["focus"] = focus
         out["parts"].append(dict(line=i, look=a["look"], shots=[shot]))
         out["credits"][name] = dict(title=a["heading"], author=a["credit"], licence=a["license"], source=a["origin"])
+        if a.get("license_url"):
+            out["credits"][name]["license_url"] = a["license_url"]
         out["decisions"].append(dict(line=i, selected=name, matched=pick["matched"], roles=pick["roles"],
                                      score=pick["score"], alternatives=[x["asset"]["file"] for x in row if x is not pick][:3],
                                      review=any(abs(x["score"]-pick["score"]) < .5 for x in row if x is not pick)))
