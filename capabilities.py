@@ -20,6 +20,7 @@ def lesson_files(name):
 
 
 SUITES = {
+    'visual-continuity': ("test_continuity", ("reel/continuity.py", "reel/firefly.py", "reel/illustrate.py", "reel/casting.py", "reel/__init__.py", "reel/draw.py")),
     "illustration": ("test_illustration", ("reel/illustrate.py", "reel/light_art.py", "reel/casting.py", "reel/__init__.py")),
     "visual-research": ("test_scout", ("reel/commons.py", "reel/vision.py", "reel/scout.py", "reel/casting.py", "reel/__init__.py")),
     "visual-casting": ("test_casting", ("reel/casting.py", "reel/__init__.py", "reel/draw.py", "fieldwork.py")),

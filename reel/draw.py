@@ -117,6 +117,9 @@ class Painter:
             edge = cv2.merge([(np.clip(edge, 0, 1)*255).astype(np.uint8)[:, None].repeat(W, 1)]*3)
             middle = cv2.multiply(window(image, W, h, zoom, x, y), edge, scale=1/255)
             frame[top:top+h] = cv2.add(middle, cv2.multiply(frame[top:top+h], 255-edge, scale=1/255))
+        if "firefly" in s:
+            from reel.firefly import draw
+            frame = draw(frame, s["firefly"], t-s["a"])
         if s.get("layout") == "print":
             canvas = np.full_like(frame, (211, 229, 238))
             # A mounted vertical plate with a narrow double rule.

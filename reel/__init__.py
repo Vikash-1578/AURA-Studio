@@ -263,7 +263,7 @@ def build(brief, spoken, words, media, folder, workers=2, draw=True):
         extra = dict(capY=y) if y else {}
         if part.get("look", "photo") in PLATE_LOOKS:
             for j, (s, long) in enumerate(zip(part["shots"], shares(len(part["shots"]), [s.get("seconds") for s in part["shots"]], line["seconds"]))):
-                shot = {k: s[k] for k in ("zoom", "focus", "to", "crop", "grade", "full", "height", "top", "dim") if k in s}
+                shot = {k: s[k] for k in ("zoom", "focus", "to", "crop", "grade", "full", "height", "top", "dim", "firefly") if k in s}
                 shot.update(extra, a=t, b=t+long, layout=part.get("look", "photo"))
                 if s.get("clip"):
                     frames(media/s["clip"], folder/f"clip-{n}-{j}", s.get("at", 0), long+.1)

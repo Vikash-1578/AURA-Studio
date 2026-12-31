@@ -158,3 +158,15 @@ python aura.py reel direct ../firefly-art/library.json ../firefly-cut.json --voi
 python aura.py reel check ../firefly-cut.json --voice ../firefly-voice --media ../firefly-art
 python aura.py reel still ../firefly-cut.json ../firefly-proof.jpg --voice ../firefly-voice --media ../firefly-art
 ```
+
+### Keep a subject consistent across local illustrations
+
+For the same voice and workflow above, replace the illustration step with
+
+```sh
+python aura.py reel illustrate examples/fireflies-continuity.json ../firefly-art --voice ../firefly-voice --model .aura-local/models/bk-sdm-tiny --variants 3
+```
+
+Use a fresh output folder. Set `continuity` globally or per direction to a key in `subjects`. Each profile needs a visual `identity` and can include `anatomy` and `avoid` text. The local model path requires the vision scorer even for one variant. It ranks candidates against the shot and subject, then compares later shots to the first accepted image in that group using image similarity and colour. Review the scores, exclusions and images in the output. A poor first image can bias a whole sequence. These heuristics cannot verify anatomy.
+
+The example generates forest backgrounds. Its optional `firefly_views` selects a hand-authored animated beetle illustration by cue number. Only illustrated shots support the overlay. Its leg and antenna counts come from a fixed rig. Other subjects require their own structural controls or visual review. The glow and flash timing are illustrative.

@@ -7,6 +7,7 @@ import tempfile
 
 import fieldwork
 from reel import casting, plan
+from reel.continuity import Continuity, condition
 
 RULES = [
     ("chorus", ["synchronized", "in unison", "एक साथ चमकते"]),
@@ -66,6 +67,7 @@ def jobs(brief, spoken):
         seed = int(hashlib.sha256(f"{i}/{prompt}".encode()).hexdigest()[:8], 16)
         out.append(dict(row, prompt=prompt, seed=seed, motion=treatment, look=direction.get("look", look),
                         target=f"{i:02d}.png"))
+        condition(brief, direction, out[-1])
     # Preserve meaningful framing. Only introduce mounting or panorama when needed.
     for i, job in enumerate(out):
         if i >= 2 and out[i-1]["look"] == out[i-2]["look"] == job["look"]:
@@ -103,7 +105,7 @@ def local_generator(model):
     if gpu:
         pipe.enable_model_cpu_offload()
     def create(job, path):
-        result = pipe(prompt=job["prompt"], height=960, width=544, num_inference_steps=25,
+        result = pipe(prompt=job["prompt"], negative_prompt=job.get("negative_prompt"), height=960, width=544, num_inference_steps=25,
                       generator=torch.Generator(device="cpu").manual_seed(job["seed"]))
         if getattr(result, "nsfw_content_detected", None) and any(result.nsfw_content_detected):
             raise RejectedImage(f"Model rejected artwork on line {job['line']}")
@@ -122,9 +124,12 @@ def export(brief, spoken, output, art=None, model=None, prompts_only=False, vari
         raise ValueError("Choose a fresh output folder")
     dest.parent.mkdir(parents=True, exist_ok=True)
     manifest = {k: brief[k] for k in ("channel", "for", "captions", "mood") if k in brief}
+    if "firefly_views" in brief:
+        manifest["firefly_views"] = brief["firefly_views"]
     manifest.update(assets=[], jobs=queue)
     generator = vision = None
     used = set()
+    continuity = Continuity()
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         folder = Path(tmp)/"art"
         folder.mkdir()
@@ -144,7 +149,7 @@ def export(brief, spoken, output, art=None, model=None, prompts_only=False, vari
             elif model:
                 if generator is None:
                     generator = local_generator(model)
-                if variants == 1:
+                if variants == 1 and "continuity" not in job:
                     generator(job, file)
                 else:
                     from reel.vision import Vision
@@ -152,7 +157,7 @@ def export(brief, spoken, output, art=None, model=None, prompts_only=False, vari
                     if vision is None:
                         vision = Vision()
                     target = vision.prompt(job["prompt"])
-                    scores = []
+                    scores, metrics = [], {}
                     for n in range(variants):
                         seed = (job["seed"]+n) % (2**32)
                         candidate = Path(tmp)/f"v{n}.png"
@@ -164,12 +169,27 @@ def export(brief, spoken, output, art=None, model=None, prompts_only=False, vari
                         im = cv2.imread(str(candidate))
                         if im is None or cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).std() < 6:
                             continue
-                        scores.append((float(vision.encode(im)@target), seed, candidate))
+                        embedding = vision.encode(im)
+                        rank = cosine = float(embedding@target)
+                        if "continuity" in job:
+                            try:
+                                rank, evidence, anchor = continuity.rank(vision, job, im, embedding, cosine)
+                            except ValueError as error:
+                                job.setdefault("excluded", []).append(dict(seed=seed, reason=str(error)))
+                                continue
+                            metrics[seed] = (evidence, anchor)
+                        scores.append((rank, seed, candidate))
                     if not scores:
                         raise ValueError(f"No usable output on line {i}")
                     score, seed, winner = max(scores)
-                    job.update(chosen_seed=seed, cosine=score,
-                               scores=[dict(seed=b, cosine=a) for a, b, _ in scores])
+                    if metrics:
+                        evidence, anchor = metrics[seed]
+                        continuity.anchors.setdefault(job["continuity"], anchor)
+                        job.update(chosen_seed=seed, cosine=evidence["prompt"],
+                                   scores=[dict(seed=b, **metrics[b][0]) for _, b, _ in scores])
+                    else:
+                        job.update(chosen_seed=seed, cosine=score,
+                                   scores=[dict(seed=b, cosine=a) for a, b, _ in scores])
                     shutil.copyfile(winner, file)
                 origin = "Local generation / "+Path(model).name
             else:

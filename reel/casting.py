@@ -115,6 +115,11 @@ def choose(lines, pool):
 
 
 def direct(library, spoken, media):
+    from reel.firefly import VIEWS
+    figures = library.get("firefly_views", {})
+    if not isinstance(figures, dict) or any(k not in {str(i) for i in range(1, len(spoken))} or v not in VIEWS
+                                            for k, v in figures.items()):
+        raise ValueError("Invalid firefly cue or view")
     pool, rejected = [], []
     for item in library["assets"]:
         if not isinstance(item, dict) or not item.get("file") or not item.get("tags"):
@@ -133,6 +138,10 @@ def direct(library, spoken, media):
         a = pick["asset"]
         name = a["file"]
         shot = {"clip" if a["duration"] is not None else "photo": name, "sha256": a["sha256"]}
+        if str(i) in figures:
+            if a.get("kind") != "illustration":
+                raise ValueError("Never overlay a reconstruction on documentary evidence")
+            shot["firefly"] = figures[str(i)]
         if "focus" in a:
             focus = a["focus"]
             if not isinstance(focus, list) or len(focus) != 2 or not all(isinstance(f, (int, float)) and 0 <= f <= 1 for f in focus):
